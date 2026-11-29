@@ -1032,6 +1032,7 @@ html:not(.dark) {
             { text: 'Glide四级缓存', link: '/Android/Glide四级缓存' },
             { text: '从重复请求到SingleFlight', link: '/Android/从重复请求到SingleFlight' },
             { text: 'SavedStateRegistry与进程重建状态恢复机制', link: '/Android/SavedStateRegistry与进程重建状态恢复机制' },
+            { text: 'WindowInsets 与 Edge-to-Edge 适配实战', link: '/Android/WindowInsets与Edge-to-Edge适配实战' },
           ],
         },
         {

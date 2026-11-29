@@ -1,13 +1,14 @@
 ---
 title: 标签：android
-description: 与「android」相关的文章共 149 篇
+description: 与「android」相关的文章共 150 篇
 hideArticleMeta: true
 ---
 
 # 标签：android
 
-共 **149** 篇文章：
+共 **150** 篇文章：
 
+- [WindowInsets 与 Edge-to-Edge 适配实战](/Android/WindowInsets与Edge-to-Edge适配实战) — 解析 Android 15/16 强制 Edge-to-Edge 后的 WindowInsets 分发机制与常见遮挡问题，涵盖 enableEdgeToEdge、ViewGroup 兄弟视图消费陷阱、installCompatInsetsDispatch 修复、Compose Scaffold 消费链以及 IME 键盘动画联动。
 - [R8 全模式优化、Keep 规则陷阱与包体积瘦身实战](/Android/R8全模式优化与Keep规则实战) — 剖析 AGP 8.0 默认开启 R8 Full Mode 后的代码裁剪、优化与混淆机制，拆解 Signature 泛型擦除、反射崩溃及宽泛 Keep 规则导致的包体积膨胀问题，结合 keepattributes、条件规则 -if、资源严格裁剪及 apkanalyzer 排查给出可落地的治理方案。
 - [Compose Snapshot 状态系统与重组优化实战](/Android/Compose/ComposeSnapshot与重组优化) — 深入剖析 Jetpack Compose Snapshot 状态快照与重组优化机制。涵盖 StateRecord 多版本隔离、RecomposeScope 作用域划分与 inline 容器陷阱、编译器稳定性推断与 Strong Skipping Mode，以及延迟状态读取和 Compiler Metrics 排查方案。
 - [SavedStateRegistry 与进程重建状态恢复机制](/Android/SavedStateRegistry与进程重建状态恢复机制) — 在日常 Android 业务开发中，很多工程师都有过这样的经历：订单填写页或搜索筛选页明明已经用上了 Jetpack ViewModel，在本地测试旋转屏幕、切换深浅色模式时，界面上的状态都能稳稳保留，没有任何异常。 可一旦应用上线，

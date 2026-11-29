@@ -8,7 +8,7 @@ hideArticleMeta: true
 
 Android 开发相关文章，涵盖 Jetpack、Framework 源码、性能优化与 Compose 等主题。
 
-本分类共 150 篇文章。以下目录可直接打开正文；其他主题见[全部文章目录](/archives.html)。
+本分类共 151 篇文章。以下目录可直接打开正文；其他主题见[全部文章目录](/archives.html)。
 
 - [安卓常见的内存泄漏点](/Android/%E5%AE%89%E5%8D%93%E5%B8%B8%E8%A7%81%E7%9A%84%E5%86%85%E5%AD%98%E6%B3%84%E6%BC%8F%E7%82%B9.html) — 内存泄漏是指在应用程序运行过程中，由于程序错误或设计不佳，导致无用的内存对象无法被系统及时释放，从而造成内存资源的浪费和应用性能下降的现象。内存泄漏会导致应用程序占用大量的内存资源，降低系统性能，增加系统崩溃的风险，严重影响用户体验，甚至导致应用被系统强制关闭?
 - [安卓常见架构](/Android/%E5%AE%89%E5%8D%93%E5%B8%B8%E8%A7%81%E6%9E%B6%E6%9E%84.html) — 在安卓开发中，常见的架构主要有以下几种，每种架构都有其特点、优缺点以及适用场景。以下是它们的详细介绍：
@@ -155,6 +155,7 @@ Android 开发相关文章，涵盖 Jetpack、Framework 源码、性能优化与
 - [ViewTree的遍历](/Android/ViewTree%E7%9A%84%E9%81%8D%E5%8E%86.html) — 如果整个UI界面只是由单一的View对象来描述的，那么它既可以占据整个屏幕空间，也可以有选择地在屏幕上任何一片区域上显示。不过这种理想的情况是不存在的。通常我们面对的View层级都比较深，涉及的view对象比较多。此时系统就要综合来考虑各个view提出的需求。?
 - [Vsync机制](/Android/Vsync%E6%9C%BA%E5%88%B6.html) — VSYNC（Vertical Synchronization，垂直同步）是一种图形显示技术，用于在显示屏刷新内容时避免屏幕撕裂（Screen Tearing）现象。它通过将显示设备的刷新率与 GPU（图形处理器）的帧生成速度同步来实现。
 - [Watchdog](/Android/Watchdog.html) — Watchdog的中文的“看门狗”，有保护的意思。最早引入Watchdog是在单片机系统中，Linux也引入了Watchdog，在Linux内核下，当Watchdog启动后，便设定了一个定时器，如果在超时时间内没有对/dev/Watchdog进行写操作，则会导?
+- [WindowInsets 与 Edge-to-Edge 适配实战](/Android/WindowInsets%E4%B8%8EEdge-to-Edge%E9%80%82%E9%85%8D%E5%AE%9E%E6%88%98.html) — 解析 Android 15/16 强制 Edge-to-Edge 后的 WindowInsets 分发机制与常见遮挡问题，涵盖 enableEdgeToEdge、ViewGroup 兄弟视图消费陷阱、installCompatInsetsDispatch 修复、Compose Scaffold 消费链以及 IME 键盘动画联动。
 - [WindowManagerService（WMS）](/Android/WindowManagerService.html) — 从计算机的IO系统角度分析，WMS至少要完成两个功能：
 - [WMS中窗口的注册](/Android/WMS%E4%B8%AD%E7%AA%97%E5%8F%A3%E7%9A%84%E6%B3%A8%E5%86%8C.html) — 首先先要明确一下PhoneWindow的概念和作用：其继承自Window类，表达了窗口的一种约束机制；而WMS中的Window则是一个抽象的概念，其有一个WindowState用于描述状态。可以简单理解为：PhoneWindow是应用进程端对于“窗口”的描述，?
 - [WorkManager](/Android/WorkManager.html) — WorkManager 是一种用于启动永久性工作的Jetpack的API。持久性工作是指能够在应用和系统重启后仍然保持工作调度状态的工作。

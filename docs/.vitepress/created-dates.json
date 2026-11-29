@@ -559,5 +559,7 @@
   "Android/Android Doze与应用待机机制.md": "2026-11-26",
   "Android/ANR底层剖析：Input超时、同步屏障泄漏与优先级反转.md": "2026-11-26",
   "Android/ART Monitor锁膨胀、Linux Futex挂起与优先级反转.md": "2026-11-26",
-  "Android/ART并发复制GC、CMC机制与线程安全点停顿.md": "2026-11-26"
+  "Android/ART并发复制GC、CMC机制与线程安全点停顿.md": "2026-11-26",
+  "tags/Snapshot/index.md": "2026-11-27",
+  "tags/重组优化/index.md": "2026-11-27"
 }
