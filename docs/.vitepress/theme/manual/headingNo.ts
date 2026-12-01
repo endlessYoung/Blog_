@@ -10,10 +10,13 @@ export function isManualNo(text: string) {
 
 // `numbered` says the article numbers its headings by hand. Without it,
 // "2.0 版本的变化" is a title, not section 2.0.
-export function stripManualNo(text: string, numbered: boolean) {
+// `more` says the title goes on after `text`, as in "1.1 `targetSdk` 35", where
+// the number is a text node of its own. Otherwise a text that is nothing but a
+// number is the whole title and stays.
+export function stripManualNo(text: string, numbered: boolean, more = false) {
   let next = text.replace(PUNCT, '')
   if (next === text && numbered) next = text.replace(SPACED, '')
-  return next.trim() ? next : text
+  return more || next.trim() ? next : text
 }
 
 function firstText(el: HTMLElement) {
@@ -26,10 +29,11 @@ function firstText(el: HTMLElement) {
 function stripManual(el: HTMLElement, numbered: boolean) {
   const node = firstText(el)
   if (!node?.textContent) return
-  const next = stripManualNo(node.textContent, numbered)
-  if (next === node.textContent) return
-  const rest = (el.textContent || '').replace(node.textContent, next)
-  if (rest.replace(/[\u200b#]/g, '').trim()) node.textContent = next
+  // What follows the first text: inline code, a link, more text. The anchor
+  // link holds only a zero-width space or "#", which does not count.
+  const tail = (el.textContent || '').replace(node.textContent, '').replace(/[\u200b#]/g, '').trim()
+  const next = stripManualNo(node.textContent, numbered, tail !== '')
+  if (next !== node.textContent) node.textContent = next
 }
 
 export interface HeadingMark {

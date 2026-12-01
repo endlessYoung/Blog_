@@ -29,6 +29,11 @@ assert.equal(stripManualNo('认知重构', true), '认知重构')
 assert.equal(stripManualNo('1.', false), '1.')
 assert.equal(stripManualNo('1.1 ', true), '1.1 ')
 
+// When the title goes on after this text, as in "1.1 `targetSdk` 35", the number goes.
+assert.equal(stripManualNo('1.1 ', true, true), '')
+assert.equal(stripManualNo('1. ', false, true), '')
+assert.equal(stripManualNo('1.1 ', false, true), '1.1 ')
+
 assert.equal(isManualNo('1. 认知重构'), true)
 assert.equal(isManualNo('1.1 从 AIDL'), true)
 assert.equal(isManualNo('一、回归算法'), true)
