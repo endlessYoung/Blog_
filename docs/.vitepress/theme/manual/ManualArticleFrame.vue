@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, provide, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, provide, ref, watch } from 'vue'
 import { useData, useRoute, withBase } from 'vitepress'
 import { buildManualCatalog, findManualArticle, normPath } from '../reading/catalog'
 import ManualRuler from './ManualRuler.vue'
@@ -24,6 +24,8 @@ const minutes = ref(0)
 const heads = ref<Head[]>([])
 const sideList = ref<HTMLElement | null>(null)
 const panelEl = ref<HTMLElement | null>(null)
+const toolsMark = ref<HTMLElement | null>(null)
+const stuck = ref(false)
 const openChapter = ref('')
 const motion = ref(false)
 const swapping = ref(false)
@@ -150,10 +152,25 @@ watch(() => route.path, () => {
   panel.value = null
   measure()
 })
+// The toolbar is clear while it sits in the page and only gets a backing once
+// it is pinned under the topbar. The mark is a zero-height line just above it.
+let pin: IntersectionObserver | undefined
+function watchPin() {
+  const mark = toolsMark.value
+  if (!mark || typeof IntersectionObserver === 'undefined') return
+  const top = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ey-top')) || 56
+  pin = new IntersectionObserver(([entry]) => {
+    stuck.value = !entry.isIntersecting && entry.boundingClientRect.top <= top
+  }, { rootMargin: `-${top}px 0px 0px 0px` })
+  pin.observe(mark)
+}
+
 onMounted(() => {
   measure()
+  watchPin()
   requestAnimationFrame(() => { motion.value = true })
 })
+onUnmounted(() => pin?.disconnect())
 </script>
 
 <template>
@@ -174,9 +191,31 @@ onMounted(() => {
       </div>
     </header>
 
-    <div class="a-tools">
-      <button v-if="hit" type="button" class="a-tool-chap" :class="{ on: panel === 'chapter' }" @click="toggle('chapter')">本章</button>
-      <button v-if="heads.length" type="button" :class="{ on: panel === 'outline' }" @click="toggle('outline')">大纲</button>
+    <i ref="toolsMark" class="a-tools-mark" aria-hidden="true" />
+    <div class="a-tools" :class="{ stuck }">
+      <button
+        v-if="hit"
+        type="button"
+        class="a-tool-chap"
+        :class="{ on: panel === 'chapter' }"
+        :aria-expanded="panel === 'chapter'"
+        @click="toggle('chapter')"
+      >
+        <span>本章</span>
+        <span class="a-tool-count">{{ pad(hit.index) }}/{{ pad(hit.total) }}</span>
+        <i class="a-tool-sign" aria-hidden="true" />
+      </button>
+      <button
+        v-if="heads.length"
+        type="button"
+        :class="{ on: panel === 'outline' }"
+        :aria-expanded="panel === 'outline'"
+        @click="toggle('outline')"
+      >
+        <span>大纲</span>
+        <span class="a-tool-count">{{ pad(heads.length) }}</span>
+        <i class="a-tool-sign" aria-hidden="true" />
+      </button>
     </div>
     <div v-if="panel === 'outline'" class="a-drawer">
       <button

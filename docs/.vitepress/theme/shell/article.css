@@ -5,6 +5,8 @@ html.manual {
   --art-rail: 248px;
   --art-side: 264px;
   --art-gap: 48px;
+  /* Height of the narrow-screen toolbar, rule included; the drawers pin right under it. */
+  --art-tools: 45px;
   --tone-tip: var(--accent);
   --tone-info: var(--man-fg-3);
   --tone-warn: #d99a00;
@@ -252,37 +254,91 @@ html.manual {
 }
 
 /* Narrow-screen toolbar and drawers */
+.a-tools-mark { display: block; height: 0; }
+
 .a-tools {
   display: none;
-  gap: 8px;
   position: sticky;
   top: var(--ey-top);
   z-index: 6;
-  padding: 10px 0;
-  background: color-mix(in srgb, var(--man-bg) 92%, transparent);
   border-bottom: 1px solid var(--man-line);
 }
 
-.a-tools button {
-  height: 32px;
-  padding: 0 14px;
-  border: 1px solid var(--man-line-2);
-  background: transparent;
-  color: var(--man-fg-2);
-  font: 500 11px/1 var(--man-mono);
-  letter-spacing: .1em;
-  cursor: pointer;
+/* The backing shows only while the bar is pinned under the topbar, so the page grid runs through it at rest. */
+.a-tools::before {
+  content: '';
+  position: absolute;
+  inset: 0 calc(var(--man-pad) * -1) -1px;
+  z-index: -1;
+  border-bottom: 1px solid var(--man-line);
+  background: color-mix(in srgb, var(--man-bg) 86%, transparent);
+  backdrop-filter: blur(12px) saturate(1.2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--man-snap);
 }
 
-.a-tools button.on,
-.a-tools button:hover {
-  border-color: var(--man-fg);
-  color: var(--man-fg);
+.a-tools.stuck::before { opacity: 1; }
+
+.a-tools button {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  height: 44px;
+  padding: 0 16px 0 0;
+  border: 0;
+  background: transparent;
+  color: var(--man-fg-2);
+  font: 500 12px/1 var(--man-mono);
+  letter-spacing: .1em;
+  cursor: pointer;
+  transition: color var(--man-tick);
 }
+
+.a-tools button + button {
+  padding: 0 0 0 16px;
+  border-left: 1px solid var(--man-line);
+}
+
+.a-tool-count {
+  color: var(--man-fg-3);
+  letter-spacing: .04em;
+  transition: color var(--man-tick);
+}
+
+.a-tool-sign {
+  position: relative;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-left: auto;
+}
+
+.a-tool-sign::before,
+.a-tool-sign::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 10px;
+  height: 1.5px;
+  margin-top: -.75px;
+  background: currentColor;
+  transition: transform var(--man-snap) var(--man-ease);
+}
+
+.a-tool-sign::after { transform: rotate(90deg); }
+.a-tools button.on .a-tool-sign::after { transform: rotate(0deg); }
+
+.a-tools button.on,
+.a-tools button:hover { color: var(--man-fg); }
+.a-tools button.on .a-tool-count { color: var(--accent); }
 
 .a-drawer {
   position: sticky;
-  top: calc(var(--ey-top) + 53px);
+  top: calc(var(--ey-top) + var(--art-tools));
   z-index: 6;
   max-height: 60vh;
   overflow: auto;
@@ -1074,6 +1130,7 @@ html.manual [data-waline] .wl-power { font-family: var(--man-mono); font-size: 1
 
 @media (min-width: 901px) {
   .a-tools .a-tool-chap { display: none; }
+  .a-tools .a-tool-chap + button { padding-left: 0; border-left: 0; }
 }
 
 @media (max-width: 900px) {
@@ -1088,7 +1145,7 @@ html.manual [data-waline] .wl-power { font-family: var(--man-mono); font-size: 1
     display: block;
     grid-row: 1;
     position: sticky;
-    top: calc(var(--ey-top) + 53px);
+    top: calc(var(--ey-top) + var(--art-tools));
     z-index: 6;
     background: var(--man-bg);
     border-bottom: 1px solid var(--man-fg);
