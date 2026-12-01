@@ -1034,6 +1034,7 @@ html:not(.dark) {
             { text: 'SavedStateRegistry与进程重建状态恢复机制', link: '/Android/SavedStateRegistry与进程重建状态恢复机制' },
             { text: 'WindowInsets 与 Edge-to-Edge 适配实战', link: '/Android/WindowInsets与Edge-to-Edge适配实战' },
             { text: 'Android 生命周期与 Flow 协同实战', link: '/Android/Android生命周期与Flow协同实战' },
+            { text: 'Predictive Back 与 OnBackPressedDispatcher 实战', link: '/Android/PredictiveBack预测性返回与OnBackPressedDispatcher实战' },
           ],
         },
         {

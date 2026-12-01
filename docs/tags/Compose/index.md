@@ -1,13 +1,14 @@
 ---
 title: 标签：Compose
-description: 与「Compose」相关的文章共 7 篇
+description: 与「Compose」相关的文章共 8 篇
 hideArticleMeta: true
 ---
 
 # 标签：Compose
 
-共 **7** 篇文章：
+共 **8** 篇文章：
 
+- [Predictive Back 预测性返回手势与 OnBackPressedDispatcher 实战](/Android/PredictiveBack预测性返回与OnBackPressedDispatcher实战) — 解析 Android 13-16 预测性返回机制与 OnBackPressedDispatcher 原理，涵盖 targetSdk 36 兼容变更、hasEnabledCallbacks 动画冲突、BackEventCompat 进度动画、Fragment 与 Compose 协同及 Dialog 迁移。
 - [Android 生命周期与 Flow 协同：repeatOnLifecycle、WhileSubscribed 与一次性事件防丢实战](/Android/Android生命周期与Flow协同实战) — 解析 Android 生命周期与 Kotlin Flow 协同中的后台资源泄漏与事件丢失问题，涵盖 launchWhenStarted 弃用原因、repeatOnLifecycle 状态机、WhileSubscribed(5000) 防抖机制、Channel 一次性事件投递及 Turbine 单测。
 - [WindowInsets 与 Edge-to-Edge 适配实战](/Android/WindowInsets与Edge-to-Edge适配实战) — 解析 Android 15/16 强制 Edge-to-Edge 后的 WindowInsets 分发机制与常见遮挡问题，涵盖 enableEdgeToEdge、ViewGroup 兄弟视图消费陷阱、installCompatInsetsDispatch 修复、Compose Scaffold 消费链以及 IME 键盘动画联动。
 - [Compose Snapshot 状态系统与重组优化实战](/Android/Compose/ComposeSnapshot与重组优化) — 深入剖析 Jetpack Compose Snapshot 状态快照与重组优化机制。涵盖 StateRecord 多版本隔离、RecomposeScope 作用域划分与 inline 容器陷阱、编译器稳定性推断与 Strong Skipping Mode，以及延迟状态读取和 Compiler Metrics 排查方案。
