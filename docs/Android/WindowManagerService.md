@@ -11,6 +11,7 @@ created: 2024-07-26
 ## 1. WMS的功能概述
 
 从计算机的IO系统角度分析，WMS至少要完成两个功能：
+
 1. 全局的窗口管理（output）窗口管理属于输出的部分，应用程序的显示请求在SurfaceFlinger和WMS的协助下有序地输出给物理屏幕或者其他显示设备。
 2. 全局的事件管理派发（input）事件派发属于WMS的输入功能。这同时也是WMS区别于SurfaceFlinger的一个重要因素，因为后者只做有关于显示的事情，而WMS则还要兼顾到对输入事件的派发。WMS的事件源包括但不限于：键盘、屏幕触控与点按事件等等。
 
@@ -45,7 +46,8 @@ WMS由SystemServer负责启动，就意味着WMS的启动时机相对较晚，�
 WMS的启动过程发生在Android系统的启动阶段，由 `SystemServer` 进程负责启动。SystemServer进程负责启动所有核心的系统服务。WMS是在SystemServer的 `startOtherServices()` 方法中启动的。WindowManagerService没有继承与SystemService，而是直接继承了`IWindowManager.Stub`接口。WMS通过 `WindowManagerService.main` 方法创建，这个方法会实例化 `WindowManagerService` 对象注册到 `ServiceManager` 中，并调用其构造函数实现初始化，这样其他服务就能通过 ServiceManager 获取 WMS 的引用。
 
 ::: code-group
-``` java
+
+```java
 // frameworks/base/services/java/com/android/server/SystemServer.java
 
     private void startOtherServices(@NonNull TimingsTraceAndSlog t) {
@@ -67,6 +69,7 @@ WMS的启动过程发生在Android系统的启动阶段，由 `SystemServer` 进
         context.getResources().updateConfiguration(config, metrics);
     }
 ```
+
 :::
 
 ### 1.1 WMS#main()创建WMS对象
@@ -74,7 +77,8 @@ WMS的启动过程发生在Android系统的启动阶段，由 `SystemServer` 进
 在执行main()方法后，最终会在android.display线程去创建WMS的实例：
 
 ::: code-group
-``` java
+
+```java
 // frameworks/base/services/core/java/com/android/server/wm/WindowManagerService.java
 
     public static WindowManagerService main(final Context context, final InputManagerService im,
@@ -101,7 +105,7 @@ WMS的启动过程发生在Android系统的启动阶段，由 `SystemServer` 进
                         atm, transactionFactory, surfaceFactory, surfaceControlFactory), 0);
         return sInstance;
     }
-------------------------
+
     private WindowManagerService(Context context, InputManagerService inputManager,
             boolean showBootMsgs, boolean onlyCore, WindowManagerPolicy policy,
             ActivityTaskManagerService atm, Supplier<SurfaceControl.Transaction> transactionFactory,
@@ -140,6 +144,7 @@ WMS的启动过程发生在Android系统的启动阶段，由 `SystemServer` 进
     }
 
 ```
+
 :::
 
 构造方法中，创建了WMS所用到的多个对象。
@@ -149,7 +154,8 @@ WMS的启动过程发生在Android系统的启动阶段，由 `SystemServer` 进
 执行onInitReady()方法进行初始化：
 
 ::: code-group
-``` java
+
+```java
  // frameworks/base/services/core/java/com/android/server/policy/PhoneWindowManager.java
 
     public void onInitReady() {
@@ -160,7 +166,7 @@ WMS的启动过程发生在Android系统的启动阶段，由 `SystemServer` 进
         createWatermark();
         showEmulatorDisplayOverlayIfNeeded();
     }
--------------------------------------
+
     private void initPolicy() {
         UiThread.getHandler().runWithScissors(new Runnable() {
             @Override
@@ -171,12 +177,14 @@ WMS的启动过程发生在Android系统的启动阶段，由 `SystemServer` 进
         }, 0);
     }
 ```
+
 :::
 
 在 `android.ui` 线程中调用 `WindowManagerPolicy#init()` 方法进行初始化，其中 `WindowManagerPolicy` 就是 `SystemServer.java` 中`WindowManagerService.main()` 方法传进来的 `PhoneWindowManager`。
 
 ::: code-group
-``` java
+
+```java
 // frameworks/base/services/core/java/com/android/server/policy/PhoneWindowManager.java
 
     public void init(Context context, IWindowManager windowManager,
@@ -188,6 +196,7 @@ WMS的启动过程发生在Android系统的启动阶段，由 `SystemServer` 进
     }
 
 ```
+
 :::
 
 这个方法中做了大量的初始化操作。**PhoneWindowManager继承于WindowManagerPolicy**，是WMS中管理窗口过程中的一个策略类，窗口的显示、事件的派发等都受到PhoneWindowManager中的策略影响。mWindowManager和mWindowManagerFuncs都是WMS对象本身。
@@ -203,28 +212,32 @@ initPolicy方法和WMS的main方法的实现类似，它的具体实现在PhoneW
 这个方法用来向IMS中设置InputManagerCallback回调：
 
 ::: code-group
-``` java
+
+```java
 // frameworks/base/services/core/java/com/android/server/input/InputManagerService.java
 
     public void setWindowManagerCallbacks(WindowManagerCallbacks callbacks) {
         mWindowManagerCallbacks = callbacks;
     }
 ```
+
 :::
 
 `InputManagerCallback` 对象在WMS加载时完成创建：
 
 ::: code-group
-``` java
+
+```java
 // frameworks/base/services/core/java/com/android/server/wm/WindowManagerService.java
 
     // 创建InputManagerCallback对象
     final InputManagerCallback mInputManagerCallback = new InputManagerCallback(this);
-------------------------------
+
     public InputManagerCallback getInputManagerCallback() {
         return mInputManagerCallback;
     }
 ```
+
 :::
 
 InputManagerCallback接口用于接受IMS中的回调，如input事件派发过程中发生的ANR等，就是通过该接口向WMS中传递。
@@ -234,7 +247,8 @@ InputManagerCallback接口用于接受IMS中的回调，如input事件派发过�
 这个方法用来进行Display相关配置的第一次更新：
 
 ::: code-group
-``` java
+
+```java
 // frameworks/base/services/core/java/com/android/server/wm/WindowManagerService.java
 
     public void displayReady() {
@@ -262,6 +276,7 @@ InputManagerCallback接口用于接受IMS中的回调，如input事件派发过�
         }
     }
 ```
+
 :::
 
 这里通过 `DisplayContent#reconfigureDisplayLocked()` 更新 `DisplayContent` 相关配置。
@@ -271,7 +286,8 @@ InputManagerCallback接口用于接受IMS中的回调，如input事件派发过�
 这个方法的执行，表示system_server启动完成，WMS中会分别执行其他组件的systemReady()方法：
 
 ::: code-group
-``` java
+
+```java
 // frameworks/base/services/core/java/com/android/server/policy/PhoneWindowManager.java
 
     public void systemReady() {
@@ -303,6 +319,7 @@ InputManagerCallback接口用于接受IMS中的回调，如input事件派发过�
         }
     }
 ```
+
 :::
 
 ### 1.6 WMS#computeNewConfiguration()
@@ -310,7 +327,8 @@ InputManagerCallback接口用于接受IMS中的回调，如input事件派发过�
 这个方法是启动过程中执行的最后一个方法，用来更新全局配置状态：
 
 ::: code-group
-``` java
+
+```java
 // frameworks/base/services/core/java/com/android/server/wm/WindowManagerService.java
 
     public Configuration computeNewConfiguration(int displayId) {
@@ -329,18 +347,13 @@ InputManagerCallback接口用于接受IMS中的回调，如input事件派发过�
         return config;
     }
 ```
+
 :::
 
-在该方法中，会根据逻辑屏id，获得对应的DisplayContent对象来进行配置的更新，并在更新完成后，设置给对应Context的Resource对象。 
+在该方法中，会根据逻辑屏id，获得对应的DisplayContent对象来进行配置的更新，并在更新完成后，设置给对应Context的Resource对象。
 
 ## 2. 初始化DisplayManagerService
 
 WMS在启动时会初始化 `DisplayManagerService` ，其负责管理设备的显示资源，包括多个屏幕、显示模式等。
 
-## 3. 
-
-
-
-
-
-
+## 3.
