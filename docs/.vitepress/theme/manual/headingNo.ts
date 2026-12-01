@@ -1,14 +1,35 @@
-const MANUAL = /^(?:\d+(?:\.\d+)*|[一二三四五六七八九十百]+)[.、．]\s*/
+// "1. x", "1.1. x", "一、x". The lookahead stops the number from being split,
+// so "1.1 x" is not read as "1." followed by "1 x".
+const PUNCT = /^(?:\d+(?:\.\d+)*(?!\.?\d)|[一二三四五六七八九十百]+)[.、．]+\s*/
+// "1.1 x": a multi-level number followed only by a space.
+const SPACED = /^\d+(?:\.\d+)+\s+/
 
-function stripManual(el: HTMLElement) {
+export function isManualNo(text: string) {
+  return PUNCT.test(text) || SPACED.test(text)
+}
+
+// `numbered` says the article numbers its headings by hand. Without it,
+// "2.0 版本的变化" is a title, not section 2.0.
+export function stripManualNo(text: string, numbered: boolean) {
+  let next = text.replace(PUNCT, '')
+  if (next === text && numbered) next = text.replace(SPACED, '')
+  return next.trim() ? next : text
+}
+
+function firstText(el: HTMLElement) {
   const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
   let node = walker.nextNode()
   while (node && !(node.textContent || '').trim()) node = walker.nextNode()
+  return node
+}
+
+function stripManual(el: HTMLElement, numbered: boolean) {
+  const node = firstText(el)
   if (!node?.textContent) return
-  const next = node.textContent.replace(MANUAL, '')
+  const next = stripManualNo(node.textContent, numbered)
   if (next === node.textContent) return
   const rest = (el.textContent || '').replace(node.textContent, next)
-  if (rest.trim()) node.textContent = next
+  if (rest.replace(/[\u200b#]/g, '').trim()) node.textContent = next
 }
 
 export interface HeadingMark {
@@ -26,6 +47,8 @@ export function markHeadings(root: ParentNode): HeadingMark[] {
   const heads = [...root.querySelectorAll<HTMLElement>('h2, h3, h4, h5')]
   const min = heads.reduce((n, el) => Math.min(n, Number(el.tagName.slice(1))), 5)
   const counts = [0, 0, 0, 0]
+  // A later pass over already-stripped headings finds none, and has nothing left to strip.
+  const numbered = heads.filter((el) => isManualNo((firstText(el)?.textContent || '').trimStart())).length >= 2
   return heads.map((el, i) => {
     const depth = Math.min(3, Number(el.tagName.slice(1)) - min)
     for (let d = 0; d < depth; d++) if (counts[d] === 0) counts[d] = 1
@@ -34,7 +57,7 @@ export function markHeadings(root: ParentNode): HeadingMark[] {
     const no = counts.slice(0, depth + 1).join('.')
     if (!el.id) el.id = `sec-${i}`
     el.dataset.no = no
-    stripManual(el)
+    stripManual(el, numbered)
     return {
       el,
       id: el.id,
