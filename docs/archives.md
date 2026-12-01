@@ -8,7 +8,9 @@ hideArticleMeta: true
 
 这里按主题列出本站已开放索引的文章。可以直接打开文章，也可以通过[标签目录](/tags/)查找相关内容。尚未完成的占位笔记不列入本目录。
 
-## 数据结构和算法
+## 数据结构与算法
+
+[数据结构与算法分类目录](/数据结构和算法/)
 
 - [常见的排序方法](/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E5%92%8C%E7%AE%97%E6%B3%95/%E5%B8%B8%E8%A7%81%E7%9A%84%E6%8E%92%E5%BA%8F%E6%96%B9%E6%B3%95.html) — 围绕同一数组对比冒泡、选择、插入、快排和堆排序。聚焦比较基准、交换代价、区间扩展方式与工程选型。
 - [二分查找](/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E5%92%8C%E7%AE%97%E6%B3%95/%E4%BA%8C%E5%88%86%E6%9F%A5%E6%89%BE.html) — 二分搜索（Binary Search）是一种在有序数组或列表中查找目标值的高效算法，其时间复杂度是 O(log n)。以下是一些经典的二分搜索题目及其示例：
@@ -163,7 +165,7 @@ hideArticleMeta: true
 - [Jetpack Compose 状态管理详解](/Android/Compose/ComposeStateManagement.html) — 在 Jetpack Compose 中，状态 (State) 是驱动 UI 更新的核心。与传统的 View 体系不同，Compose 是声明式的：UI 是状态的函数。当应用的状态发生变化时，Compose 会重新执行受影响的 Composable 函数（这个过程称为重组），从而更新 UI。
 - [JobScheduler](/Android/JobScheduler.html) — JobScheduler 是 Android 5.0（API 21）引入的系统级后台任务调度 API，旨在帮助开发者以低功耗、系统友好的方式执行后台任务。它提供条件触发、持久化、系统统一调度等机制，是 Google 在 Doze 模式、App Standby?
 - [JobService](/Android/Jobservice.html) — JobService 是一个安卓系统组件，继承自Sevice（实际为系统托管的特殊服务），用于在满足任务条件时由系统唤醒并运行。是 JobScheduler 派发任务时调用的组件，用于执行具体的后台逻辑。
-- [LeakCanary原理分析](/Android/LeakCanary%E5%8E%9F%E7%90%86%E5%88%86%E6%9E%90.html) — | 模块 | 核心组件/类 | 功能关联 | | ------------ | ------------------------------ | -------------------- | | 监控模块 | ActivityDestroyWatcher |?
+- [LeakCanary原理分析](/Android/LeakCanary%E5%8E%9F%E7%90%86%E5%88%86%E6%9E%90.html) — 深入解析 LeakCanary 的架构组成与内存泄漏检测核心原理，涵盖弱引用、ReferenceQueue、主动触发 GC、HeapDump 堆转储与 Shark 泄漏路径分析。
 - [Linux Kswapd 水位线、ZRAM 压缩惩罚与 Direct Reclaim 停顿](/Android/Linux%20Kswapd%E6%B0%B4%E4%BD%8D%E7%BA%BF%E3%80%81ZRAM%E5%8E%8B%E7%BC%A9%E6%83%A9%E7%BD%9A%E4%B8%8EDirect%20Reclaim%E5%81%9C%E9%A1%BF.html) — 在 Android 应用的性能工程与高刷体验治理中，流畅度永远是技术团队最为看重的核心指标之一。在很多工程师的直觉模型中，内存与卡顿之间的因果链条通常非常单一： “只要应用没有发生剧烈的 Java 堆内存泄漏，内存占用没有触碰系统设定的单进程上限，
 - [LiveData](/Android/LiveData.html) — LiveData 是一个持有可观察数据的类，它可以感知组件的生命周期（如 Activity 和 Fragment）。LiveData 能自动管理观察者（即观察数据变化的对象），并确保数据只在可见的 UI 组件上更新，避免内存泄漏。
 - [Looper死循环为什么不会导致应用卡死](/Android/Looper%E6%AD%BB%E5%BE%AA%E7%8E%AF%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%8D%E4%BC%9A%E5%AF%BC%E8%87%B4%E5%BA%94%E7%94%A8%E5%8D%A1%E6%AD%BB.html) — 导致卡死的是在Ui线程中执行耗时操作导致界面出现掉帧，甚至ANR，Looper.loop()这个操作本身不会导致这个情况。
@@ -214,10 +216,14 @@ hideArticleMeta: true
 
 ## C++
 
+[C++分类目录](/C++/)
+
 - [模板](/C%2B%2B/%E6%A8%A1%E6%9D%BF.html) — 在 C++ 中，模板（Template）是一种参数化的类型，它允许在不知道具体类型的情况下定义类或函数。模板可以用于创建泛型类（可以用于多种数据类型的类）或者泛型函数。这使得代码更加灵活和可重用。 函数模板允许在编写一个函数时使用一个或多个类型参数，这些类型参?
 - [头文件的声明规范](/C%2B%2B/%E5%A4%B4%E6%96%87%E4%BB%B6%E7%9A%84%E5%A3%B0%E6%98%8E%E8%A7%84%E8%8C%83.html)
 
 ## Flutter
+
+[Flutter分类目录](/Flutter/)
 
 - [dart语言简介](/Flutter/dart%E8%AF%AD%E8%A8%80%E7%AE%80%E4%BB%8B.html) — Object 是 Dart 所有对象的根基类，也就是说在 Dart 中所有类型都是Object的子类(包括Function和Null)，所以任何类型的数据都可以赋值给Object声明的对象。 dynamic与Object声明的变量都可以赋值任意对象，且后期可以?
 
@@ -286,8 +292,12 @@ hideArticleMeta: true
 
 ## Python
 
+[Python分类目录](/Python/)
+
 - [numpy的常用方法](/Python/numpy%E7%9A%84%E5%B8%B8%E7%94%A8%E6%96%B9%E6%B3%95.html)
 
 ## SQL
+
+[SQL分类目录](/SQL/)
 
 - [SQL简介](/SQL/SQL%E5%9F%BA%E7%A1%80/SQL%E7%AE%80%E4%BB%8B.html) — SQL（Structured Query Language）是一种用于管理和操作关系数据库的标准语言，包括数据查询、数据插入、数据更新、数据删除、数据库结构创建和修改等功能。

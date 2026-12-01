@@ -62,7 +62,7 @@ function collectLinks(items: SidebarItem[] | undefined): SeriesItem[] {
 }
 
 function normalize(link: string): string {
-  return link.replace(/^\/+|\/+$/g, '').toLowerCase()
+  return link.replace(/^\/+|\/+$/g, '').replace(/\.html$/i, '').toLowerCase()
 }
 
 const series = computed<{ title: string; prev: SeriesItem | null; next: SeriesItem | null; index: number; total: number } | null>(() => {

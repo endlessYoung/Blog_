@@ -115,7 +115,7 @@ Android 开发相关文章，涵盖 Jetpack、Framework 源码、性能优化与
 - [Jetpack Compose 状态管理详解](/Android/Compose/ComposeStateManagement.html) — 在 Jetpack Compose 中，状态 (State) 是驱动 UI 更新的核心。与传统的 View 体系不同，Compose 是声明式的：UI 是状态的函数。当应用的状态发生变化时，Compose 会重新执行受影响的 Composable 函数（这个过程称为重组），从而更新 UI。
 - [JobScheduler](/Android/JobScheduler.html) — JobScheduler 是 Android 5.0（API 21）引入的系统级后台任务调度 API，旨在帮助开发者以低功耗、系统友好的方式执行后台任务。它提供条件触发、持久化、系统统一调度等机制，是 Google 在 Doze 模式、App Standby?
 - [JobService](/Android/Jobservice.html) — JobService 是一个安卓系统组件，继承自Sevice（实际为系统托管的特殊服务），用于在满足任务条件时由系统唤醒并运行。是 JobScheduler 派发任务时调用的组件，用于执行具体的后台逻辑。
-- [LeakCanary原理分析](/Android/LeakCanary%E5%8E%9F%E7%90%86%E5%88%86%E6%9E%90.html) — | 模块 | 核心组件/类 | 功能关联 | | ------------ | ------------------------------ | -------------------- | | 监控模块 | ActivityDestroyWatcher |?
+- [LeakCanary原理分析](/Android/LeakCanary%E5%8E%9F%E7%90%86%E5%88%86%E6%9E%90.html) — 深入解析 LeakCanary 的架构组成与内存泄漏检测核心原理，涵盖弱引用、ReferenceQueue、主动触发 GC、HeapDump 堆转储与 Shark 泄漏路径分析。
 - [Linux Kswapd 水位线、ZRAM 压缩惩罚与 Direct Reclaim 停顿](/Android/Linux%20Kswapd%E6%B0%B4%E4%BD%8D%E7%BA%BF%E3%80%81ZRAM%E5%8E%8B%E7%BC%A9%E6%83%A9%E7%BD%9A%E4%B8%8EDirect%20Reclaim%E5%81%9C%E9%A1%BF.html) — 在 Android 应用的性能工程与高刷体验治理中，流畅度永远是技术团队最为看重的核心指标之一。在很多工程师的直觉模型中，内存与卡顿之间的因果链条通常非常单一： “只要应用没有发生剧烈的 Java 堆内存泄漏，内存占用没有触碰系统设定的单进程上限，
 - [LiveData](/Android/LiveData.html) — LiveData 是一个持有可观察数据的类，它可以感知组件的生命周期（如 Activity 和 Fragment）。LiveData 能自动管理观察者（即观察数据变化的对象），并确保数据只在可见的 UI 组件上更新，避免内存泄漏。
 - [Looper死循环为什么不会导致应用卡死](/Android/Looper%E6%AD%BB%E5%BE%AA%E7%8E%AF%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%8D%E4%BC%9A%E5%AF%BC%E8%87%B4%E5%BA%94%E7%94%A8%E5%8D%A1%E6%AD%BB.html) — 导致卡死的是在Ui线程中执行耗时操作导致界面出现掉帧，甚至ANR，Looper.loop()这个操作本身不会导致这个情况。

@@ -1,6 +1,6 @@
 import { createMarkdownRenderer, defineConfig, HeadConfig, SiteData } from 'vitepress'
 import markdownItKatex from 'markdown-it-katex'
-import { readFileSync, readdirSync, statSync, writeFileSync } from 'fs'
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'fs'
 import { join, relative } from 'path'
 import { Feed } from 'feed'
 import { stampManualHtml } from '../../scripts/stamp-manual-html.mjs'
@@ -116,32 +116,127 @@ function composeDescription(written: string, excerpt: string): string {
 }
 
 /** Descriptions used in meta tags. Short frontmatter is extended from the article body. */
+const srcDirPath = join(__dirname, '..')
+const allMarkdownMeta = listMarkdownFiles(srcDirPath).map((file) => {
+  const rel = relative(srcDirPath, file).replace(/\\/g, '/')
+  const fm = parseArticleFrontmatter(file)
+  return { file, rel, fm }
+})
+
+// Pre-populate noindexPages from all markdown frontmatter before nav/sidebar/sitemap run.
+for (const entry of allMarkdownMeta) {
+  if (entry.fm.noindex) noindexPages.add(pagePath(entry.rel))
+}
+
+// Track directories that actually have an index.md so BreadcrumbList never emits 404 directory URLs.
+const existingIndexDirs = new Set<string>()
+for (const entry of allMarkdownMeta) {
+  if (entry.rel.endsWith('/index.md')) {
+    existingIndexDirs.add(entry.rel.slice(0, -'/index.md'.length))
+  }
+}
+
+// Exclude thin tag pages (<3 articles) that are not linked in docs/tags/index.md from build and sitemap.
+const thinTagExcludes: string[] = (() => {
+  const tagsRoot = join(srcDirPath, 'tags')
+  const indexMd = join(tagsRoot, 'index.md')
+  if (!existsSync(tagsRoot) || !existsSync(indexMd)) return []
+  const indexText = readFileSync(indexMd, 'utf-8')
+  const activeDirs = new Set(
+    [...indexText.matchAll(/\]\(\/tags\/([^/)]+)\/\)/g)].map((m) => {
+      try { return decodeURIComponent(m[1]).toLowerCase() } catch { return m[1].toLowerCase() }
+    })
+  )
+  const excludes: string[] = []
+  for (const entry of readdirSync(tagsRoot, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue
+    if (!activeDirs.has(entry.name.toLowerCase())) {
+      excludes.push(`tags/${entry.name}/**`)
+    }
+  }
+  return excludes
+})()
+
+function isNoindexLink(link?: string): boolean {
+  if (!link || !link.startsWith('/')) return false
+  const clean = link.split('#')[0].split('?')[0]
+  if (clean === '/' || clean.endsWith('/')) return false
+  let decoded = clean
+  try { decoded = decodeURIComponent(clean) } catch {}
+  const withExt = /\.(md|html)$/i.test(decoded) ? decoded : `${decoded}.html`
+  return noindexPages.has(pagePath(withExt))
+}
+
+function canonicalLink(link: string): string {
+  if (!link || !link.startsWith('/') || link.startsWith('//')) return link
+  const [pathPart, rest = ''] = link.split(/(?=[?#])/)
+  if (pathPart === '/' || pathPart.endsWith('/') || pathPart.endsWith('.html')) return link
+  const stripped = pathPart.replace(/^\//, '')
+  if (existingIndexDirs.has(stripped)) return `${pathPart}/${rest}`
+  return `${pathPart}.html${rest}`
+}
+
+function sanitizeNavItems(items: any[]): any[] {
+  const out: any[] = []
+  for (const item of items) {
+    if (Array.isArray(item.items)) {
+      const children = sanitizeNavItems(item.items)
+      if (!children.length) continue
+      const link = item.link && !isNoindexLink(item.link)
+        ? canonicalLink(item.link)
+        : children[0]?.link
+      out.push({ ...item, ...(link ? { link } : {}), items: children })
+    } else {
+      if (isNoindexLink(item.link)) continue
+      out.push({ ...item, ...(item.link ? { link: canonicalLink(item.link) } : {}) })
+    }
+  }
+  return out
+}
+
+function sanitizeSidebarItems(items: any[]): any[] {
+  const out: any[] = []
+  for (const item of items) {
+    if (Array.isArray(item.items)) {
+      const children = sanitizeSidebarItems(item.items)
+      if (!children.length) continue
+      out.push({ ...item, items: children })
+    } else {
+      if (isNoindexLink(item.link)) continue
+      out.push({ ...item, ...(item.link ? { link: canonicalLink(item.link) } : {}) })
+    }
+  }
+  return out
+}
+
+function sanitizeSidebar(sidebar: Record<string, any[]>): Record<string, any[]> {
+  const out: Record<string, any[]> = {}
+  for (const [prefix, groups] of Object.entries(sidebar)) {
+    out[prefix] = sanitizeSidebarItems(groups)
+  }
+  return out
+}
+
 const articleDescriptions: Record<string, string> = (() => {
-  const srcDir = join(__dirname, '..')
   const map: Record<string, string> = {}
-  for (const file of listMarkdownFiles(srcDir)) {
-    const rel = relative(srcDir, file).replace(/\\/g, '/').replace(/\.md$/, '')
-    const fm = parseArticleFrontmatter(file)
+  for (const { file, rel, fm } of allMarkdownMeta) {
+    const key = rel.replace(/\.md$/, '')
     const desc = composeDescription(String(fm.description || ''), extractExcerpt(file))
-    if (desc) map[rel] = desc
+    if (desc) map[key] = desc
   }
   return map
 })()
 
 /** relativePath -> up to 4 related articles (tag intersection + same category). */
 const relatedIndex: Record<string, RelatedEntry[]> = (() => {
-  const srcDir = join(__dirname, '..')
-  const files = listMarkdownFiles(srcDir).map((file) => {
-    const fm = parseArticleFrontmatter(file)
-    return {
-      rel: relative(srcDir, file).replace(/\\/g, '/'),
-      title: String(fm.title || '').trim(),
-      tags: Array.isArray(fm.tags) ? (fm.tags as string[]).map((t) => String(t).trim().toLowerCase()) : [],
-      categories: Array.isArray(fm.categories) ? (fm.categories as string[]).map((c) => String(c).trim()) : [],
-      noindex: !!fm.noindex,
-      created: String(fm.created || fm.date || ''),
-    }
-  })
+  const files = allMarkdownMeta.map(({ rel, fm }) => ({
+    rel,
+    title: String(fm.title || '').trim(),
+    tags: Array.isArray(fm.tags) ? (fm.tags as string[]).map((t) => String(t).trim().toLowerCase()) : [],
+    categories: Array.isArray(fm.categories) ? (fm.categories as string[]).map((c) => String(c).trim()) : [],
+    noindex: !!fm.noindex,
+    created: String(fm.created || fm.date || ''),
+  }))
 
   const index: Record<string, RelatedEntry[]> = {}
   for (const a of files) {
@@ -158,7 +253,7 @@ const relatedIndex: Record<string, RelatedEntry[]> = (() => {
     scored.sort((x, y) => y.score - x.score || y.b.created.localeCompare(x.b.created) || x.b.title.localeCompare(y.b.title))
     index[a.rel] = scored.slice(0, 4).map((s) => ({
       title: s.b.title,
-      link: '/' + s.b.rel.replace(/(?:(^|\/)index)?\.md$/, '$1'),
+      link: '/' + pagePath(s.b.rel),
       meta: s.b.categories[0] || '',
     }))
   }
@@ -175,28 +270,22 @@ interface HomeCategory {
 }
 
 const HOME_CATEGORY_DEFS: { title: string; icon: string; dirs: string[]; link: string }[] = [
-  { title: '移动开发', icon: '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>', dirs: ['Android', 'Kotlin', 'Flutter'], link: '/Android/Android简介' },
-  { title: 'AI 与智能体', icon: '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.7L19.6 10l-5.7 1.9L12 17.6l-1.9-5.7L4.4 10l5.7-1.9z"/><path d="M19 15l.9 2.6 2.6.9-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9z"/></svg>', dirs: ['Ai', 'Agent'], link: '/Ai/监督学习入门' },
-  { title: '后端技术', icon: '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>', dirs: ['Java', 'Python', 'SQL'], link: '/Java/Integer1000与100的比较' },
-  { title: '系统与底层', icon: '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>', dirs: ['C', 'C++', 'Linux'], link: '/C++/头文件的声明规范' },
-  { title: '前端与脚本', icon: '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>', dirs: ['JS', 'Common'], link: '/JS/1' },
-  { title: '算法与数据结构', icon: '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>', dirs: ['数据结构和算法'], link: '/数据结构和算法/合并数组' },
+  { title: '移动开发', icon: '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>', dirs: ['Android', 'Kotlin', 'Flutter'], link: '/Android/Android简介.html' },
+  { title: 'AI 与智能体', icon: '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.7L19.6 10l-5.7 1.9L12 17.6l-1.9-5.7L4.4 10l5.7-1.9z"/><path d="M19 15l.9 2.6 2.6.9-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9z"/></svg>', dirs: ['Ai', 'Agent'], link: '/Ai/监督学习入门.html' },
+  { title: '后端技术', icon: '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>', dirs: ['Java', 'Python', 'SQL'], link: '/Java/Integer1000与100的比较.html' },
+  { title: '系统与底层', icon: '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>', dirs: ['C', 'C++', 'Linux'], link: '/C++/头文件的声明规范.html' },
+  { title: '算法与数据结构', icon: '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>', dirs: ['数据结构和算法'], link: '/数据结构和算法/合并数组.html' },
 ]
 
 const homeCategories: HomeCategory[] = HOME_CATEGORY_DEFS.map((def) => {
-  const srcDir = join(__dirname, '..')
-  const files = listMarkdownFiles(srcDir)
-    .map((file) => {
-      const rel = relative(srcDir, file).replace(/\\/g, '/')
-      const fm = parseArticleFrontmatter(file)
-      return {
-        rel,
-        title: String(fm.title || '').trim(),
-        created: String(fm.created || fm.date || createdDates[rel] || ''),
-        noindex: !!fm.noindex,
-      }
-    })
-    .filter((a) => a.title && !/index\.md$/i.test(a.rel))
+  const files = allMarkdownMeta
+    .map(({ rel, fm }) => ({
+      rel,
+      title: String(fm.title || '').trim(),
+      created: String(fm.created || fm.date || createdDates[rel] || ''),
+      noindex: !!fm.noindex,
+    }))
+    .filter((a) => !a.noindex && a.title && !/index\.md$/i.test(a.rel))
     .filter((a) => !/^\d+\.md$/.test(a.rel.split('/').pop() || ''))
     .filter((a) => def.dirs.some((d) => a.rel.startsWith(d + '/')))
   const articles = files
@@ -204,10 +293,10 @@ const homeCategories: HomeCategory[] = HOME_CATEGORY_DEFS.map((def) => {
     .slice(0, 4)
     .map((a) => ({
       title: a.title,
-      link: '/' + a.rel.replace(/(?:(^|\/)index)?\.md$/, '$1'),
+      link: '/' + pagePath(a.rel),
     }))
-  return { title: def.title, icon: def.icon, link: def.link, count: files.length, articles }
-})
+  return { title: def.title, icon: def.icon, link: canonicalLink(def.link), count: files.length, articles }
+}).filter((cat) => cat.count > 0)
 const customElements = [
   'math',
   'maction',
@@ -350,6 +439,7 @@ export default defineConfig({
   description: "这是endlessyoung的个人博客",
   // Cyberpunk / Sci-Fi：默认深色。Hero 霓虹渐变标题与霓虹按钮通过 --vp-home-hero-* / --vp-button-brand-*（见 theme/custom.css）
   appearance: 'dark',
+  srcExclude: [...thinTagExcludes],
   sitemap: {
     // 根域名结尾带 /
     hostname: 'https://endlessyoung.top/',
@@ -508,15 +598,14 @@ html:not(.dark) {
     ['meta', { name: 'msvalidate.01', content: 'C134079F38DF28B5CB2B9AE952C0CBC7' }],
     ['meta', { name: 'google-site-verification', content: 'bNLBnwMb4Bl-KmTweCSRTZaLa4ZRD2Z7YgqTjpUU-Hw' }],
     ['meta', { name: 'baidu-site-verification', content: 'codeva-ujwJIEN0rV' }],
-    ['meta', { name: 'robots', content: 'index, follow' }],
     // Open Graph (global fallbacks; per-page overrides in transformHead)
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:locale', content: 'zh_CN' }],
     ['meta', { property: 'og:site_name', content: "Endlessyoung's Blog" }],
-    ['meta', { property: 'og:image', content: 'https://endlessyoung.top/index.png' }],
+    ['meta', { property: 'og:image', content: 'https://endlessyoung.top/logo-neon.png' }],
     // Twitter Card
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-    ['meta', { name: 'twitter:image', content: 'https://endlessyoung.top/index.png' }],
+    ['meta', { name: 'twitter:image', content: 'https://endlessyoung.top/logo-neon.png' }],
   ],
   transformPageData(pageData) {
     const fm = pageData.frontmatter as Record<string, any> | undefined
@@ -558,6 +647,7 @@ html:not(.dark) {
     const lastUpdatedTs = typeof ctx.pageData.lastUpdated === 'number' ? ctx.pageData.lastUpdated : 0
     const dateModified = lastUpdatedTs ? new Date(lastUpdatedTs).toISOString() : (created ? new Date(created).toISOString() : '')
     const head: HeadConfig[] = [
+      ['meta', { name: 'robots', content: 'index, follow' }],
       ['link', { rel: 'canonical', href: url }],
       ['meta', { name: 'description', content: ogDescription }],
       ['meta', { property: 'og:url', content: url }],
@@ -591,7 +681,7 @@ html:not(.dark) {
           '@type': 'WebPage',
           '@id': url
         },
-        image: `${siteUrl}${base}index.png`,
+        image: `${siteUrl}${base}logo-neon.png`,
         author: {
           '@type': 'Person',
           name: 'Endless Young',
@@ -612,7 +702,7 @@ html:not(.dark) {
       if (dateModified) articleSchema.dateModified = dateModified
       head.push(['script', { type: 'application/ld+json' }, JSON.stringify(articleSchema)])
 
-      // BreadcrumbList schema
+      // BreadcrumbList schema (only emit directory levels that actually have an index page)
       const pathParts = cleanKey.split('/').filter(Boolean)
       if (pathParts.length > 0) {
         const breadcrumbItems = [
@@ -623,17 +713,25 @@ html:not(.dark) {
             item: `${siteUrl}${base}`
           }
         ]
-        let currentPath = `${siteUrl}${base}`
-        for (let i = 0; i < pathParts.length; i++) {
+        let dirAccum = ''
+        for (let i = 0; i < pathParts.length - 1; i++) {
           const part = pathParts[i]
-          currentPath += (i === pathParts.length - 1 ? `${part}.html` : `${part}/`)
+          dirAccum = dirAccum ? `${dirAccum}/${part}` : part
+          if (!existingIndexDirs.has(dirAccum)) continue
+          const encodedDir = dirAccum.split('/').map(encodeURIComponent).join('/')
           breadcrumbItems.push({
             '@type': 'ListItem',
-            position: i + 2,
-            name: (i === pathParts.length - 1 && fm?.title) ? fm.title : part,
-            item: currentPath
+            position: breadcrumbItems.length + 1,
+            name: part,
+            item: `${siteUrl}${base}${encodedDir}/`
           })
         }
+        breadcrumbItems.push({
+          '@type': 'ListItem',
+          position: breadcrumbItems.length + 1,
+          name: fm?.title || pathParts[pathParts.length - 1],
+          item: url
+        })
         head.push(['script', { type: 'application/ld+json' }, JSON.stringify({
           '@context': 'https://schema.org',
           '@type': 'BreadcrumbList',
@@ -659,7 +757,7 @@ html:not(.dark) {
       id: feedUrl,
       link: feedUrl,
       language: 'zh-CN',
-      image: `${siteUrl}${base}index.png`,
+      image: `${siteUrl}${base}logo-neon.png`,
       favicon: `${siteUrl}${base}favicon.ico`,
       copyright: `© ${new Date().getFullYear()} Endless Young`,
       author: { name: 'Endless Young', link: feedUrl },
@@ -679,7 +777,7 @@ html:not(.dark) {
       const plain = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
       articles.push({
         title,
-        url: feedUrl + rel.replace(/\.md$/, '.html'),
+        url: feedUrl + rel.replace(/\.md$/, '.html').split('/').map(encodeURIComponent).join('/'),
         created,
         html,
         excerpt: String(fm.description || '').trim() || plain.slice(0, 200),
@@ -738,45 +836,44 @@ html:not(.dark) {
         '//unpkg.com/@waline/emojis@1.2.0/tieba',
       ]
     },
-    nav: [
+    nav: sanitizeNavItems([
       {
         text: '移动开发',
-        link: '/Android/Android简介',
+        link: '/Android/Android简介.html',
         items: [
-          { text: 'Android', link: '/Android/Android简介' },
-          { text: 'Kotlin', link: '/Kotlin/集合' },
-          { text: 'Flutter', link: '/Flutter/dart语言简介' },
+          { text: 'Android', link: '/Android/Android简介.html' },
+          { text: 'Kotlin', link: '/Kotlin/集合.html' },
+          { text: 'Flutter', link: '/Flutter/dart语言简介.html' },
         ],
       },
       {
         text: '编程语言',
-        link: '/Java/Integer1000与100的比较',
+        link: '/Java/Integer1000与100的比较.html',
         items: [
-          { text: 'Java', link: '/Java/Integer1000与100的比较' },
-          { text: 'Python', link: '/Python/numpy的常用方法' },
-          { text: 'JavaScript', link: '/JS/1' },
-          { text: 'C++', link: '/C++/头文件的声明规范' },
+          { text: 'Java', link: '/Java/Integer1000与100的比较.html' },
+          { text: 'Python', link: '/Python/numpy的常用方法.html' },
+          { text: 'C++', link: '/C++/头文件的声明规范.html' },
         ],
       },
       {
         text: 'AI 与智能体',
-        link: '/Ai/监督学习入门',
+        link: '/Ai/监督学习入门.html',
         items: [
-          { text: 'AI', link: '/Ai/监督学习入门' },
-          { text: 'Agent', link: '/Agent/基础概念' },
+          { text: 'AI', link: '/Ai/监督学习入门.html' },
+          { text: 'Agent', link: '/Agent/Chunking.html' },
         ],
       },
       {
         text: '数据与系统',
-        link: '/数据结构和算法/合并数组',
+        link: '/数据结构和算法/合并数组.html',
         items: [
-          { text: '数据结构', link: '/数据结构和算法/合并数组' },
-          { text: 'SQL', link: '/SQL/全文搜索' },
+          { text: '数据结构', link: '/数据结构和算法/合并数组.html' },
+          { text: 'SQL', link: '/SQL/SQL基础/SQL简介.html' },
         ],
       },
-    ],
+    ]),
 
-    sidebar: {
+    sidebar: sanitizeSidebar({
       '/Android/': [
         {
           text: 'Android基础',
@@ -1315,7 +1412,7 @@ html:not(.dark) {
         },
       ],
       '/Linux/': [],
-    },
+    }),
 
     socialLinks: [
       { icon: 'github', link: 'https://github.com/endlessYoung' },

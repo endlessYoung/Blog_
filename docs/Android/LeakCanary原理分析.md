@@ -1,6 +1,6 @@
 ---
 title: LeakCanary原理分析
-description: "| 模块 | 核心组件/类 | 功能关联 | | ------------ | ------------------------------ | -------------------- | | 监控模块 | ActivityDestroyWatcher |?"
+description: 深入解析 LeakCanary 的架构组成与内存泄漏检测核心原理，涵盖弱引用、ReferenceQueue、主动触发 GC、HeapDump 堆转储与 Shark 泄漏路径分析。
 categories: [Android]
 tags: [android, LeakCanary]
 created: 2025-02-21
@@ -11,6 +11,7 @@ created: 2025-02-21
 ## 1. LeakCanary的组成：
 
 ### **总结架构层级**
+
 | 模块         | 核心组件/类                    | 功能关联             |
 | ------------ | ------------------------------ | -------------------- |
 | 监控模块     | ActivityDestroyWatcher         | 监听组件生命周期     |
@@ -28,10 +29,12 @@ created: 2025-02-21
 ![alt text](image-93.png)
 
 举一个通俗的比喻：你在快递站寄出了一个包裹（Activity/Fragment），正常的流程应该是：
+
 1. 你寄出后，快递员（GC）来及时取走（回收内存）
 2. 如果有包裹长时间未被取走（内存泄漏），就发出报警。
 
 在这个过程中，`LeakCanary` 的检测机制就像快递站的监控系统：
+
 - 标记包裹：每个包裹贴上[弱引用]标签（容易被撕掉，代表容易被回收）
 - 定期检查：过段时间检查标签是否还在（未被回收）
 - 报警分析：如果标签仍在，说明快递员没来取（GC未回收），触发报警并分析原因。
@@ -42,8 +45,9 @@ created: 2025-02-21
 
 1. 标记阶段：监听销毁 + 创建弱引用
    - 监听对象的销毁：通过 `ActivityLifecycleCallbacks` 监听Activity/Fragment的 `onDestory()` 事件
-::: code-group
-``` kotlin
+     ::: code-group
+
+```kotlin
 // Application
 @HiltAndroidApp
 class LeakCanaryApp : Application() {
@@ -79,9 +83,11 @@ class ActivityProviderCallbacks : ActivityLifecycleCallbacks {
   override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) = Unit
 }
 ```
+
 :::
 
-   - 创建弱引用标记：在对象销毁时，`LeakCanary` 会为它创建一个带有唯一标识的弱引用，并关联到一个引用队列（`ReferenceQueue`）
+- 创建弱引用标记：在对象销毁时，`LeakCanary` 会为它创建一个带有唯一标识的弱引用，并关联到一个引用队列（`ReferenceQueue`）
+
 2. 追踪阶段：延迟检查 + 强制GC
    - 延迟等待：销毁后等待5秒（让GC有机会回收对象）
    - 主动触发GC：若发现弱引用未进入队列（未被回收），手动触发一次GC再次确认。
@@ -92,4 +98,4 @@ class ActivityProviderCallbacks : ActivityLifecycleCallbacks {
 4. 通知栏发送可视化路径：发送通知提醒开发者存在内存泄漏，并展示泄漏路径。
 
 源码解析详见：
-[LeakCanary源码分析](LeakCanary源码分析.md "可选标题")
+源码解析：LeakCanary 源码分析（整理中）。

@@ -40,7 +40,8 @@ function parseFrontmatter(text) {
 }
 
 function pageLink(rel) {
-  return '/' + rel.replace(/\\/g, '/').replace(/(?:(^|\/)index)?\.md$/, '$1')
+  const normalized = rel.replace(/\\/g, '/').replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '.html')
+  return '/' + normalized.split('/').map(encodeURIComponent).join('/')
 }
 
 const INDEX_STOP = new Set([
@@ -90,37 +91,30 @@ for (const a of articles) {
     tagMap.get(key).items.push(a)
   }
 }
-const tags = [...tagMap.values()]
-for (const t of tags) {
+const MIN_TAG_ARTICLES = 3
+const allTags = [...tagMap.values()]
+for (const t of allTags) {
   t.items.sort((a, b) => b.created.localeCompare(a.created) || a.title.localeCompare(b.title))
 }
-tags.sort((a, b) => b.items.length - a.items.length || a.name.localeCompare(b.name))
+allTags.sort((a, b) => b.items.length - a.items.length || a.name.localeCompare(b.name))
+// Only emit standalone indexable tag hubs with enough articles to avoid thin-page crawl budget dilution.
+const tags = allTags.filter((t) => t.items.length >= MIN_TAG_ARTICLES)
 
-// Remove stale generated tag dirs.
-if (fs.existsSync(tagsDir)) {
-  for (const entry of fs.readdirSync(tagsDir)) {
-    if (entry === 'index.md') continue
-    const full = path.join(tagsDir, entry)
-    if (!tagMap.has(entry.toLowerCase()) && fs.statSync(full).isDirectory()) {
-      fs.rmSync(full, { recursive: true, force: true })
-    }
-  }
-}
 fs.mkdirSync(tagsDir, { recursive: true })
 
 // Overview page.
 const overview = [
   '---',
   'title: 标签',
-  'description: 按标签浏览全部文章',
+  'description: 按核心技术标签浏览全部文章',
   'hideArticleMeta: true',
   '---',
   '',
   '# 标签',
   '',
-  `共 **${tags.length}** 个标签，**${articles.length}** 篇文章：`,
+  `共 **${tags.length}** 个核心标签（收录 ${MIN_TAG_ARTICLES} 篇及以上文章），覆盖 **${articles.length}** 篇文章：`,
   '',
-  ...tags.map((t) => `- [${t.name}（${t.items.length}）](/tags/${sanitizeDir(t.name)}/)`),
+  ...tags.map((t) => `- [${t.name}（${t.items.length}）](/tags/${encodeURIComponent(sanitizeDir(t.name))}/)`),
   '',
 ].join('\n')
 fs.writeFileSync(path.join(tagsDir, 'index.md'), overview, 'utf-8')
@@ -146,4 +140,4 @@ for (const t of tags) {
   fs.writeFileSync(path.join(dir, 'index.md'), lines.join('\n'), 'utf-8')
 }
 
-console.log(`tags: ${tags.length} groups, ${articles.length} articles indexed`)
+console.log(`tags: ${tags.length} hubs (${allTags.length - tags.length} thin tags skipped), ${articles.length} articles indexed`)

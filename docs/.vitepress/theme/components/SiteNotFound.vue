@@ -66,12 +66,11 @@ interface HomeCategory {
 }
 
 const FALLBACK_DIRS: HomeCategory[] = [
-  { title: '移动开发', link: '/Android/Android简介' },
-  { title: 'AI 与智能体', link: '/Ai/监督学习入门' },
-  { title: '后端技术', link: '/Java/Integer1000与100的比较' },
-  { title: '系统与底层', link: '/C/1' },
-  { title: '前端与脚本', link: '/JS/1' },
-  { title: '算法与数据结构', link: '/数据结构和算法/合并数组' },
+  { title: '移动开发', link: '/Android/Android简介.html' },
+  { title: 'AI 与智能体', link: '/Ai/监督学习入门.html' },
+  { title: '后端技术', link: '/Java/Integer1000与100的比较.html' },
+  { title: '系统与底层', link: '/C++/头文件的声明规范.html' },
+  { title: '算法与数据结构', link: '/数据结构和算法/合并数组.html' },
 ]
 
 const route = useRoute()
