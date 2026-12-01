@@ -1,4 +1,4 @@
-import { provide, type Ref } from 'vue'
+import { nextTick, provide, type Ref } from 'vue'
 import { world } from './reading/world'
 import { springEase } from './spatial/spring'
 import { dropFrames } from './fluid/drops'
@@ -31,39 +31,71 @@ export function provideAnimatedAppearanceToggle(
       revealTheme(apply, nextDark)
       return
     }
-    const bg = nextDark ? '#111214' : '#fafaf8'
-    const ov = document.createElement('div')
-    ov.className = 'manual-flip'
-    for (let i = 0; i < 12; i++) {
-      const column = document.createElement('i')
-      column.style.background = bg
-      ov.append(column)
-    }
-    document.body.append(ov)
-    const ease = 'cubic-bezier(.16, 1, .3, 1)'
-    const frames: Keyframe[] = [{ transform: 'rotateY(-92deg)' }, { transform: 'none' }]
-    const anims = [...ov.children].map((column, index) =>
-      (column as HTMLElement).animate(frames, {
-        duration: 360,
-        delay: index * 30,
-        easing: ease,
-        fill: 'backwards',
-      }),
-    )
-    Promise.all(anims.map((anim) => anim.finished))
-      .then(() => {
-        apply()
-        return ov.animate(
-          [{ opacity: 1 }, { opacity: 0 }],
-          { duration: 260, easing: 'ease-out', fill: 'forwards' },
-        ).finished
-      })
-      .then(() => ov.remove())
-      .catch(() => {
-        apply()
-        ov.remove()
-      })
+    flipTheme(apply, nextDark)
   })
+}
+
+let flipping = false
+
+// Resolves once the new colours have been painted under the cover. The timeout
+// covers a hidden tab, where animation frames do not fire.
+function painted() {
+  return new Promise<void>((resolve) => {
+    const timer = setTimeout(resolve, 120)
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      clearTimeout(timer)
+      resolve()
+    }))
+  })
+}
+
+function flipTheme(apply: () => void, nextDark: boolean) {
+  // A second click during the flip would stack a cover and toggle twice.
+  if (flipping) return
+  flipping = true
+  const bg = nextDark ? '#111214' : '#fafaf8'
+  const ov = document.createElement('div')
+  ov.className = 'manual-flip'
+  for (let i = 0; i < 12; i++) {
+    const column = document.createElement('i')
+    column.style.background = bg
+    ov.append(column)
+  }
+  document.body.append(ov)
+  // Each column carries its own perspective, so it starts edge-on wherever it
+  // sits. A shared vanishing point showed the right-hand columns from frame one.
+  const frames: Keyframe[] = [
+    { transform: 'perspective(1200px) rotateY(-90deg)' },
+    { transform: 'perspective(1200px) rotateY(0deg)' },
+  ]
+  const anims = [...ov.children].map((column, index) =>
+    (column as HTMLElement).animate(frames, {
+      duration: 280,
+      delay: index * 18,
+      easing: 'cubic-bezier(.16, 1, .3, 1)',
+      fill: 'backwards',
+    }),
+  )
+  let applied = false
+  Promise.all(anims.map((anim) => anim.finished))
+    .then(() => {
+      ov.style.background = bg
+      applied = true
+      apply()
+      return nextTick()
+    })
+    .then(painted)
+    .then(() => ov.animate(
+      [{ opacity: 1 }, { opacity: 0 }],
+      { duration: 150, easing: 'ease-out', fill: 'forwards' },
+    ).finished)
+    .catch(() => {
+      if (!applied) apply()
+    })
+    .finally(() => {
+      ov.remove()
+      flipping = false
+    })
 }
 
 function inkTheme(apply: () => void) {

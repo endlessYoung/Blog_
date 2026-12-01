@@ -448,9 +448,11 @@ html.manual .manual-flip {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   pointer-events: none;
-  perspective: 1200px;
+  overflow: hidden;
 }
+/* One pixel of overlap keeps a hairline of the page from showing between settled columns. */
 html.manual .manual-flip i {
+  width: calc(100% + 1px);
   height: 100%;
   transform-origin: left center;
   backface-visibility: hidden;
