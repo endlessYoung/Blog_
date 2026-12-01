@@ -689,10 +689,11 @@ html.manual .m-prose div[class*='language-'] code {
 html.manual .m-prose div[class*='language-'].line-numbers-mode { padding-left: 0; }
 html.manual .m-prose div[class*='language-'].line-numbers-mode pre { margin-left: 44px; }
 
+/* The gutter starts under the 36px header, so its rule never crosses the language label. */
 html.manual .m-prose div[class*='language-'] .line-numbers-wrapper {
-  top: 0;
+  top: 36px;
   width: 44px;
-  padding-top: 52px;
+  padding-top: 16px;
   padding-right: 10px;
   box-sizing: border-box;
   border-right: 1px solid var(--man-line);
@@ -753,6 +754,7 @@ html.manual .m-prose .vp-code-group div[class*='language-'] > button.copy.copied
 html.manual .m-prose .vp-code-group div[class*='language-'] > button.copy:hover.copied { top: -37px; }
 html.manual .m-prose .vp-code-group div[class*='language-'] pre,
 html.manual .m-prose .vp-code-group div[class*='language-'] .line-numbers-wrapper { padding-top: 16px; }
+html.manual .m-prose .vp-code-group div[class*='language-'] .line-numbers-wrapper { top: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   html.manual .m-prose div[class*='language-'] > button.copy,
