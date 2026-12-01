@@ -9,7 +9,7 @@ import ManualOdo from './ManualOdo.vue'
 import ManualGallery from './ManualGallery.vue'
 import ManualCategoryCover from './ManualCategoryCover.vue'
 import { FIG_DEFS, type FigKind } from './figures'
-import { EASE_OUT, playMastheadIntro, reducedMotion, rollOdo, shouldPlayIntro } from './motion'
+import { EASE_OUT, playMastheadIntro, reducedMotion, rollOdoOnce, shouldPlayIntro } from './motion'
 
 const props = defineProps<{ previousPath?: string; unreadCount?: number }>()
 const emit = defineEmits<{ openUpdates: [] }>()
@@ -117,10 +117,24 @@ function observeOpenCatalog() {
   root.querySelectorAll<HTMLAnchorElement>('.part.open a.art-link').forEach((link) => catalogIo?.observe(link))
 }
 
-function togglePart(part: ManualPart) {
-  const opening = openId.value !== part.id
-  openId.value = opening ? part.id : null
-  selectCategory(opening ? part.categories[0] : undefined)
+// Changes the catalog and keeps `anchor` where it was in the viewport. Closing a
+// long part shortens the page at once, the browser then clamps the scroll
+// position, and the row that was just clicked would end up far off screen.
+function holdPlace(anchor: HTMLElement, change: () => void) {
+  const before = anchor.getBoundingClientRect().top
+  change()
+  nextTick(() => {
+    const shift = anchor.getBoundingClientRect().top - before
+    if (Math.abs(shift) >= 1) window.scrollBy({ top: shift, behavior: 'instant' })
+  })
+}
+
+function togglePart(event: Event, part: ManualPart) {
+  holdPlace(event.currentTarget as HTMLElement, () => {
+    const opening = openId.value !== part.id
+    openId.value = opening ? part.id : null
+    selectCategory(opening ? part.categories[0] : undefined)
+  })
 }
 
 function selectCategory(category?: ManualCategory) {
@@ -134,7 +148,7 @@ function selectCategory(category?: ManualCategory) {
 
 function onPartEnter(event: Event, part: ManualPart) {
   const count = (event.currentTarget as HTMLElement).querySelector<HTMLElement>('.part-count')
-  if (count) rollOdo(count)
+  if (count) rollOdoOnce(`part-${part.id}`, count)
   partPreview.value = part
   window.clearTimeout(partWarm)
   partWarm = window.setTimeout(() => warmChapters(part.categories[0].chapters, 4), 120)
@@ -283,7 +297,7 @@ onUnmounted(() => {
               type="button"
               :data-part="part.id"
               :aria-expanded="openId === part.id"
-              @click="togglePart(part)"
+              @click="togglePart($event, part)"
               @mouseenter="onPartEnter($event, part)"
               @focus="onPartEnter($event, part)"
             >
@@ -382,12 +396,10 @@ onUnmounted(() => {
     <ManualGallery :cards="figs" />
 
     <section class="block wrap" id="changelog">
-      <header class="block-head block-head-split">
-        <div class="block-head-main">
-          <span class="mono block-num">§ C</span>
-          <h2>更新日志</h2>
-        </div>
-        <button type="button" class="log-panel-trigger mono" @click="emit('openUpdates')">打开完整更新面板 →</button>
+      <header class="block-head">
+        <span class="mono block-num">§ C</span>
+        <h2>更新日志</h2>
+        <button type="button" class="log-panel-trigger mono" @click="emit('openUpdates')">全部更新<span class="log-panel-arrow" aria-hidden="true">→</span></button>
       </header>
       <ol class="log">
         <li v-for="row in logs" :key="row.article.num">
@@ -520,29 +532,40 @@ onUnmounted(() => {
   font-size: 11px;
   opacity: 0.75;
 }
-.block-head-split {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-}
-.block-head-main {
+/* The trigger is the third cell of the head grid: mark, title, then this at the right end of the row.
+   It reads as a text link, like the other mono labels, not as a boxed button. */
+.log-panel-trigger {
+  justify-self: end;
   display: inline-flex;
   align-items: baseline;
-  gap: 16px;
-}
-.log-panel-trigger {
-  padding: 5px 10px;
-  border: 1px solid var(--man-line-2);
+  gap: 8px;
+  padding: 0;
+  border: 0;
   background: transparent;
   color: var(--man-fg-2);
   font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
   cursor: pointer;
-  transition: border-color var(--man-tick), color var(--man-tick);
+  transition: color var(--man-tick);
 }
-.log-panel-trigger:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+.log-panel-arrow {
+  letter-spacing: 0;
+  transition: transform var(--man-snap) var(--man-ease);
+}
+.log-panel-trigger:hover,
+.log-panel-trigger:focus-visible { color: var(--accent); }
+.log-panel-trigger:hover .log-panel-arrow,
+.log-panel-trigger:focus-visible .log-panel-arrow { transform: translateX(4px); }
+/* In one column the trigger shares the first line with the section mark; the title keeps a line of its own.
+   The padding only enlarges the touch area. */
+@media (max-width: 900px) {
+  .log-panel-trigger {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 10px 0 10px 12px;
+    margin: -10px 0;
+  }
 }
 
 .mh-updates-badge {

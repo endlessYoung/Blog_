@@ -37,6 +37,16 @@ export function rollOdo(el: HTMLElement, delay = 0) {
   })
 }
 
+const rolled = new Set<string>()
+
+// Rolls a counter the first time `key` asks for it. Later calls do nothing
+// until the page is reloaded, so coming back to the home page does not replay it.
+export function rollOdoOnce(key: string, el: HTMLElement) {
+  if (rolled.has(key)) return
+  rolled.add(key)
+  rollOdo(el)
+}
+
 export function shouldPlayIntro() {
   if (reducedMotion()) return false
   try {
