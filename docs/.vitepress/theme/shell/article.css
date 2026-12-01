@@ -528,6 +528,11 @@ html.manual .m-prose table {
   cursor: zoom-in;
 }
 .m-prose .mermaid svg { max-width: 100%; height: auto; }
+/* Mermaid sizes each node before the chart enters the article, at its own font
+   size and line height. Prose paragraph rules would enlarge the text afterwards
+   and the node boxes would clip it. */
+.m-prose .mermaid p,
+.m-prose .mermaid li { font-size: inherit; line-height: inherit; }
 
 /* Callouts: a tone-colored top rule and a mono title per type */
 .m-prose .custom-block {
