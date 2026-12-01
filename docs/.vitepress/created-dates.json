@@ -569,5 +569,8 @@
   "Android/R8全模式优化与Keep规则实战.md": "2026-11-28",
   "Android/WindowInsets与Edge-to-Edge适配实战.md": "2026-11-29",
   "tags/Edge-to-Edge/index.md": "2026-11-29",
-  "tags/ProGuard/index.md": "2026-11-28"
+  "tags/ProGuard/index.md": "2026-11-28",
+  "Android/PredictiveBack预测性返回与OnBackPressedDispatcher实战.md": "2026-12-01",
+  "tags/OnBackPressedDispatcher/index.md": "2026-12-01",
+  "tags/Predictive-Back/index.md": "2026-12-01"
 }
