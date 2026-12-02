@@ -1243,6 +1243,7 @@ html:not(.dark) {
             { text: '评估与监控', link: '/Agent/评估监控' },
             { text: '可观测性', link: '/Agent/可观测性' },
             { text: 'Agent 安全', link: '/Agent/Agent安全' },
+            { text: 'Context Engineering 与上下文压缩实战', link: '/Agent/AgentContextEngineering与上下文压缩实战' },
           ],
         },
       ],

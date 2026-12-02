@@ -1,12 +1,13 @@
 ---
 title: 标签：agent
-description: 与「agent」相关的文章共 2 篇
+description: 与「agent」相关的文章共 3 篇
 hideArticleMeta: true
 ---
 
 # 标签：agent
 
-共 **2** 篇文章：
+共 **3** 篇文章：
 
-- [Chunking](/Agent/Chunking)
-- [Embedding：AI 如何把世界变成一张数字地图](/Agent/Embedding) — 从猫、狗和汽车的向量表示出发，解释 Embedding 如何学习语义距离，以及向量维度、相似度与训练目标之间的关系。
+- [Agent Context Engineering：KV Cache 前缀稳定、工具结果裁剪与上下文压缩实战](/Agent/AgentContextEngineering%E4%B8%8E%E4%B8%8A%E4%B8%8B%E6%96%87%E5%8E%8B%E7%BC%A9%E5%AE%9E%E6%88%98.html) — 剖析长程 AI Agent 的上下文腐烂与 KV Cache 缓存失效问题，详解前缀缓存三段式分层、append-only 历史设计、工具输出头尾保留与磁盘落盘卸载、Observation Masking 与结构化 Compaction 策略取舍，并给出 Python 预算控制实现。
+- [Chunking](/Agent/Chunking.html)
+- [Embedding：AI 如何把世界变成一张数字地图](/Agent/Embedding.html) — 从猫、狗和汽车的向量表示出发，解释 Embedding 如何学习语义距离，以及向量维度、相似度与训练目标之间的关系。

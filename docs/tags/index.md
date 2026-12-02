@@ -6,7 +6,7 @@ hideArticleMeta: true
 
 # 标签
 
-共 **20** 个核心标签（收录 3 篇及以上文章），覆盖 **243** 篇文章：
+共 **21** 个核心标签（收录 3 篇及以上文章），覆盖 **244** 篇文章：
 
 - [android（152）](/tags/android/)
 - [kotlin（32）](/tags/kotlin/)
@@ -23,6 +23,7 @@ hideArticleMeta: true
 - [Handler（4）](/tags/Handler/)
 - [Service（4）](/tags/Service/)
 - [图形渲染（3）](/tags/%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93/)
+- [agent（3）](/tags/agent/)
 - [AMS（3）](/tags/AMS/)
 - [Binder（3）](/tags/Binder/)
 - [UI（3）](/tags/UI/)
