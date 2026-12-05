@@ -1,13 +1,14 @@
 ---
 title: 标签：java
-description: 与「java」相关的文章共 23 篇
+description: 与「java」相关的文章共 24 篇
 hideArticleMeta: true
 ---
 
 # 标签：java
 
-共 **23** 篇文章：
+共 **24** 篇文章：
 
+- [Java 虚拟线程底层机制、Pinning 排查与高并发迁移实战](/Java/Java%E8%99%9A%E6%8B%9F%E7%BA%BF%E7%A8%8B%E5%BA%95%E5%B1%82%E6%9C%BA%E5%88%B6%E4%B8%8EPinning%E6%8E%92%E6%9F%A5%E5%AE%9E%E6%88%98.html) — 剖析 Java 虚拟线程（Virtual Threads）的 Continuation 栈帧切分与 ForkJoinPool FIFO 调度机制，对比 JDK 21 与 JDK 24（JEP 491）下 synchronized 锁钉住行为变化，并给出 JFR 监控、jcmd 线程转储、ScopedValue 替代 ThreadLocal 及 Semaphore 限流实战方案。
 - [ForkJoinPool](/Java/ForkJoinPool.html) — 把大任务分成小任务，分而治之；让每个线程都有本地任务队列，空闲线程可以“偷”别的线程的任务来做（Work Stealing）
 - [双亲委派机制](/Java/%E5%8F%8C%E4%BA%B2%E5%A7%94%E6%B4%BE%E6%9C%BA%E5%88%B6.html) — 双亲委派机制 是Java类加载器（ClassLoader）的核心工作机制，它通过层次化的类加载模型保障了Java程序的稳定性和安全性。
 - [线程池核心线程空闲时处于什么状态](/Java/%E7%BA%BF%E7%A8%8B%E6%B1%A0%E6%A0%B8%E5%BF%83%E7%BA%BF%E7%A8%8B%E7%A9%BA%E9%97%B2%E6%97%B6%E5%A4%84%E4%BA%8E%E4%BB%80%E4%B9%88%E7%8A%B6%E6%80%81.html) — 在线程池中，核心线程在空闲时的状态取决于线程池的配置，尤其是线程池的 keepAliveTime 和相关的线程管理策略。

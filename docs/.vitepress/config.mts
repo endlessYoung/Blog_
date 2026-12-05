@@ -1298,6 +1298,7 @@ html:not(.dark) {
             { text: 'CompletableFuture', link: '/Java/CompletableFuture' },
             { text: 'volatile和synchronize的区别', link: '/Java/volatile和synchronize的区别' },
             { text: '线程池核心线程空闲时处于什么状态', link: '/Java/线程池核心线程空闲时处于什么状态' },
+            { text: 'Java 虚拟线程底层机制与 Pinning 排查实战', link: '/Java/Java虚拟线程底层机制与Pinning排查实战' },
           ],
         },
         {

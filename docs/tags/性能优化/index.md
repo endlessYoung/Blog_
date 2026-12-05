@@ -1,13 +1,14 @@
 ---
 title: 标签：性能优化
-description: 与「性能优化」相关的文章共 6 篇
+description: 与「性能优化」相关的文章共 7 篇
 hideArticleMeta: true
 ---
 
 # 标签：性能优化
 
-共 **6** 篇文章：
+共 **7** 篇文章：
 
+- [Java 虚拟线程底层机制、Pinning 排查与高并发迁移实战](/Java/Java%E8%99%9A%E6%8B%9F%E7%BA%BF%E7%A8%8B%E5%BA%95%E5%B1%82%E6%9C%BA%E5%88%B6%E4%B8%8EPinning%E6%8E%92%E6%9F%A5%E5%AE%9E%E6%88%98.html) — 剖析 Java 虚拟线程（Virtual Threads）的 Continuation 栈帧切分与 ForkJoinPool FIFO 调度机制，对比 JDK 21 与 JDK 24（JEP 491）下 synchronized 锁钉住行为变化，并给出 JFR 监控、jcmd 线程转储、ScopedValue 替代 ThreadLocal 及 Semaphore 限流实战方案。
 - [R8 全模式优化、Keep 规则陷阱与包体积瘦身实战](/Android/R8%E5%85%A8%E6%A8%A1%E5%BC%8F%E4%BC%98%E5%8C%96%E4%B8%8EKeep%E8%A7%84%E5%88%99%E5%AE%9E%E6%88%98.html) — 剖析 AGP 8.0 默认开启 R8 Full Mode 后的代码裁剪、优化与混淆机制，拆解 Signature 泛型擦除、反射崩溃及宽泛 Keep 规则导致的包体积膨胀问题，结合 keepattributes、条件规则 -if、资源严格裁剪及 apkanalyzer 排查给出可落地的治理方案。
 - [Compose Snapshot 状态系统与重组优化实战](/Android/Compose/ComposeSnapshot%E4%B8%8E%E9%87%8D%E7%BB%84%E4%BC%98%E5%8C%96.html) — 深入剖析 Jetpack Compose Snapshot 状态快照与重组优化机制。涵盖 StateRecord 多版本隔离、RecomposeScope 作用域划分与 inline 容器陷阱、编译器稳定性推断与 Strong Skipping Mode，以及延迟状态读取和 Compiler Metrics 排查方案。
 - [ART 并发复制 GC、CMC 机制与线程安全点停顿](/Android/ART%E5%B9%B6%E5%8F%91%E5%A4%8D%E5%88%B6GC%E3%80%81CMC%E6%9C%BA%E5%88%B6%E4%B8%8E%E7%BA%BF%E7%A8%8B%E5%AE%89%E5%85%A8%E7%82%B9%E5%81%9C%E9%A1%BF.html) — 在 Android 现代移动端应用的高性能演进过程中，流畅度治理始终是各工程团队的核心关注点。当我们翻开系统监控日志或在线 APM 告警，常能看到类似这样的反常现象： 界面在列表滑动或动画展开时出现了肉眼可见的顿挫与跳帧，系统丢帧指标亮起红灯。然而开发者检索日志，
