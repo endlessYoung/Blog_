@@ -578,5 +578,6 @@
   "Python/index.md": "2026-12-02",
   "SQL/index.md": "2026-12-02",
   "数据结构和算法/index.md": "2026-12-02",
-  "Agent/AgentContextEngineering与上下文压缩实战.md": "2026-12-02"
+  "Agent/AgentContextEngineering与上下文压缩实战.md": "2026-12-02",
+  "Java/Java虚拟线程底层机制与Pinning排查实战.md": "2026-12-05"
 }

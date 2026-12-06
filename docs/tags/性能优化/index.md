@@ -1,13 +1,14 @@
 ---
 title: 标签：性能优化
-description: 与「性能优化」相关的文章共 7 篇
+description: 与「性能优化」相关的文章共 8 篇
 hideArticleMeta: true
 ---
 
 # 标签：性能优化
 
-共 **7** 篇文章：
+共 **8** 篇文章：
 
+- [Kotlin 结构化并发、取消协作与异常传播底层实战](/Kotlin/Kotlin%E7%BB%93%E6%9E%84%E5%8C%96%E5%B9%B6%E5%8F%91%E4%B8%8E%E5%8F%96%E6%B6%88%E5%8D%8F%E4%BD%9C%E6%9C%BA%E5%88%B6%E5%AE%9E%E6%88%98.html) — 深入剖析 Kotlin 协程结构化并发与 Job 树状态机，拆解 CancellationException 被吞、launch(SupervisorJob()) 失效、finally 挂起清理与 NonCancellable 边界、async 异常传播及回调取消协作机制，附聚合单测。
 - [Java 虚拟线程底层机制、Pinning 排查与高并发迁移实战](/Java/Java%E8%99%9A%E6%8B%9F%E7%BA%BF%E7%A8%8B%E5%BA%95%E5%B1%82%E6%9C%BA%E5%88%B6%E4%B8%8EPinning%E6%8E%92%E6%9F%A5%E5%AE%9E%E6%88%98.html) — 剖析 Java 虚拟线程（Virtual Threads）的 Continuation 栈帧切分与 ForkJoinPool FIFO 调度机制，对比 JDK 21 与 JDK 24（JEP 491）下 synchronized 锁钉住行为变化，并给出 JFR 监控、jcmd 线程转储、ScopedValue 替代 ThreadLocal 及 Semaphore 限流实战方案。
 - [R8 全模式优化、Keep 规则陷阱与包体积瘦身实战](/Android/R8%E5%85%A8%E6%A8%A1%E5%BC%8F%E4%BC%98%E5%8C%96%E4%B8%8EKeep%E8%A7%84%E5%88%99%E5%AE%9E%E6%88%98.html) — 剖析 AGP 8.0 默认开启 R8 Full Mode 后的代码裁剪、优化与混淆机制，拆解 Signature 泛型擦除、反射崩溃及宽泛 Keep 规则导致的包体积膨胀问题，结合 keepattributes、条件规则 -if、资源严格裁剪及 apkanalyzer 排查给出可落地的治理方案。
 - [Compose Snapshot 状态系统与重组优化实战](/Android/Compose/ComposeSnapshot%E4%B8%8E%E9%87%8D%E7%BB%84%E4%BC%98%E5%8C%96.html) — 深入剖析 Jetpack Compose Snapshot 状态快照与重组优化机制。涵盖 StateRecord 多版本隔离、RecomposeScope 作用域划分与 inline 容器陷阱、编译器稳定性推断与 Strong Skipping Mode，以及延迟状态读取和 Compiler Metrics 排查方案。

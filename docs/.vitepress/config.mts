@@ -1372,6 +1372,7 @@ html:not(.dark) {
             { text: '协程生命周期', link: '/Kotlin/协程生命周期' },
             { text: 'Flow', link: '/Kotlin/Flow' },
             { text: 'CoroutineScheduler底层编排', link: '/Kotlin/CoroutineScheduler底层编排' },
+            { text: '结构化并发与取消协作实战', link: '/Kotlin/Kotlin结构化并发与取消协作机制实战' },
           ],
         },
       ],

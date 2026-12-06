@@ -8,7 +8,7 @@ hideArticleMeta: true
 
 Kotlin 学习笔记，涵盖语法、协程、Flow 与实战应用等主题。
 
-本分类共 30 篇文章。以下目录可直接打开正文；其他主题见[全部文章目录](/archives.html)。
+本分类共 31 篇文章。以下目录可直接打开正文；其他主题见[全部文章目录](/archives.html)。
 
 - [操作符重载](/Kotlin/%E6%93%8D%E4%BD%9C%E7%AC%A6%E9%87%8D%E8%BD%BD.html) — 在Kotlin中，操作符重载（Operator Overloading）允许你为类定义或修改运算符的行为。通过定义特定的函数，你可以自定义一些常见的运算符（如 +, -, *, / 等）的行为。Kotlin使用operator关键字来标记这些函数，以表明它们是?
 - [拆解 CoroutineScheduler：少量 CPU 线程如何支撑十万协程](/Kotlin/CoroutineScheduler%E5%BA%95%E5%B1%82%E7%BC%96%E6%8E%92.html) — 很多人在初学 Kotlin 协程时，都听过这样一句宣传语：“协程是轻量级线程，一台设备能轻松并发运行数十万个协程。” 然而只要稍加探究源码，就会发现一个令人困惑的矛盾事实： 在 Dispatchers.Default 调度器底层，线程池的线程数其实默认就等于设备的 CPU 核心数。
@@ -36,6 +36,7 @@ Kotlin 学习笔记，涵盖语法、协程、Flow 与实战应用等主题。
 - [Channel](/Kotlin/Channel.html) — Channel 是一种热流（Hot Stream） 的通信机制，类似于Go语言中的channel。它允许协程之间进行数据传递和同步。Channel可以被多个生产者和消费者共享，支持双向通信。
 - [coroutineContext](/Kotlin/coroutineContext.html) — coroutineContext 是一个 CoroutineContext 类型的对象，它是一个不可变的集合，能够存储和访问协程的多个不同上下文元素。每个元素在协程执行时都有特定的作用，允许你灵活控制协程的行为。
 - [Flow](/Kotlin/Flow.html) — kotlin的 Flow 是kotlin协程库的一部分，用于处理异步数据流。类似于RxJava的observable，但是基于Kotlin协程，提供了更简洁的处理异步数据流的方式。
+- [Kotlin 结构化并发、取消协作与异常传播底层实战](/Kotlin/Kotlin%E7%BB%93%E6%9E%84%E5%8C%96%E5%B9%B6%E5%8F%91%E4%B8%8E%E5%8F%96%E6%B6%88%E5%8D%8F%E4%BD%9C%E6%9C%BA%E5%88%B6%E5%AE%9E%E6%88%98.html) — 深入剖析 Kotlin 协程结构化并发与 Job 树状态机，拆解 CancellationException 被吞、launch(SupervisorJob()) 失效、finally 挂起清理与 NonCancellable 边界、async 异常传播及回调取消协作机制，附聚合单测。
 - [kotlin中的挂起函数](/Kotlin/Kotlin%E4%B8%AD%E7%9A%84%E6%8C%82%E8%B5%B7%E5%87%BD%E6%95%B0.html) — 在Kotlin中，可以使用suspend关键字标记函数，以指示它们可以被暂停和恢复。这些函数是长时间运行的函数，可以在协程中使用，是协程生态系统的核心部分。 许多库（如retrofit、room）在其API中使用这些挂起函数从网络或数据库加载数据。
 - [Mutex](/Kotlin/Mutex.html) — Mutex 是一个轻量级的同步原语，是kt协程中用于实现互斥锁的工具，它通过确保同一时刻只有一个协程能访问某个资源，避免竟态条件和数据不一致的问题。工作原理类似于传统的线程互斥锁。是协程级别的，不会阻塞线程，而是挂起当前协程直到锁被释放。
 - [Object关键字](/Kotlin/Object%E5%85%B3%E9%94%AE%E5%AD%97.html) — object 关键字在 Kotlin 中用于定义单例对象，即只有一个实例的类。它为该实例的全局访问点的创建提供了便利。
