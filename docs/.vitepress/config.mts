@@ -1230,6 +1230,7 @@ html:not(.dark) {
             { text: 'RAG', link: '/Agent/RAG' },
             { text: 'Chunking', link: '/Agent/Chunking' },
             { text: 'Embedding', link: '/Agent/Embedding' },
+            { text: 'RAG 混合检索与 Rerank 重排实战', link: '/Agent/RAG混合检索与Rerank重排实战' },
             { text: 'Agent Skill', link: '/Agent/Skill' },
             { text: 'Tool Use', link: '/Agent/ToolUse' },
           ],
