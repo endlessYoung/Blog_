@@ -580,5 +580,7 @@
   "数据结构和算法/index.md": "2026-12-02",
   "Agent/AgentContextEngineering与上下文压缩实战.md": "2026-12-02",
   "Java/Java虚拟线程底层机制与Pinning排查实战.md": "2026-12-05",
-  "Kotlin/Kotlin结构化并发与取消协作机制实战.md": "2026-12-06"
+  "Kotlin/Kotlin结构化并发与取消协作机制实战.md": "2026-12-06",
+  "Agent/RAG混合检索与Rerank重排实战.md": "2026-12-07",
+  "Android/PendingIntent跨进程令牌与匹配机制.md": "2026-12-11"
 }

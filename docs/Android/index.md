@@ -8,7 +8,7 @@ hideArticleMeta: true
 
 Android 开发相关文章，涵盖 Jetpack、Framework 源码、性能优化与 Compose 等主题。
 
-本分类共 153 篇文章。以下目录可直接打开正文；其他主题见[全部文章目录](/archives.html)。
+本分类共 154 篇文章。以下目录可直接打开正文；其他主题见[全部文章目录](/archives.html)。
 
 - [安卓常见的内存泄漏点](/Android/%E5%AE%89%E5%8D%93%E5%B8%B8%E8%A7%81%E7%9A%84%E5%86%85%E5%AD%98%E6%B3%84%E6%BC%8F%E7%82%B9.html) — 内存泄漏是指在应用程序运行过程中，由于程序错误或设计不佳，导致无用的内存对象无法被系统及时释放，从而造成内存资源的浪费和应用性能下降的现象。内存泄漏会导致应用程序占用大量的内存资源，降低系统性能，增加系统崩溃的风险，严重影响用户体验，甚至导致应用被系统强制关闭?
 - [安卓常见架构](/Android/%E5%AE%89%E5%8D%93%E5%B8%B8%E8%A7%81%E6%9E%B6%E6%9E%84.html) — 在安卓开发中，常见的架构主要有以下几种，每种架构都有其特点、优缺点以及适用场景。以下是它们的详细介绍：
@@ -39,6 +39,7 @@ Android 开发相关文章，涵盖 Jetpack、Framework 源码、性能优化与
 - [事件分发机制](/Android/%E4%BA%8B%E4%BB%B6%E5%88%86%E5%8F%91%E6%9C%BA%E5%88%B6.html) — 要了解事件分发，那我们先说说什么是事件，其实这里的事件指的就是点击事件，当用户触摸屏幕的时候，将会产生点击事件（Touch事件） Touch事件的相关细节（发生触摸的位置、时间等）被封装成MotionEvent对象
 - [事件总线EventBus](/Android/%E4%BA%8B%E4%BB%B6%E6%80%BB%E7%BA%BFEventBus.html) — EventBus 是一个开源的 Android 库，用于简化组件之间的通信和解耦。它实现了发布/订阅模式（Publish/Subscribe），允许不同组件在应用内部通过事件进行通信，而不需要显式地持有对方的引用。以下是关于 EventBus 的基本介绍和如何?
 - [图形渲染](/Android/%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93.html) — 画布是一种绘图 Surface，用于对照位图或 Surface 对象来处理实际位合成。Canvas 包含关于位图、线条、圆形、矩形、文字等的标准计算机绘制方法，并与位图或 Surface 相关联。画布是在屏幕上绘制 2D 对象的最简便方法。基类为 Canvas?
+- [为什么两条通知打开了同一个页面：PendingIntent 的匹配碰撞与令牌契约](/Android/PendingIntent%E8%B7%A8%E8%BF%9B%E7%A8%8B%E4%BB%A4%E7%89%8C%E4%B8%8E%E5%8C%B9%E9%85%8D%E6%9C%BA%E5%88%B6.html) — 从两条通知打开同一页面的故障切入，剖析 PendingIntent 在 system_server 中的令牌与权限委托机制，拆解 Intent.filterEquals 忽略 extras 引发的匹配碰撞，并梳理 Android 12 至 15 的可变性约束、后台启动限制与验证方案。
 - [为什么主线程可以直接new Handler](/Android/%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%BB%E7%BA%BF%E7%A8%8B%E5%8F%AF%E4%BB%A5%E7%9B%B4%E6%8E%A5new%20Handler.html) — 在 Android 中，Handler 是用来处理线程之间的消息通信和异步操作的一个重要工具，通常它用于在非主线程（如后台线程）中发送消息或执行任务，并确保这些任务最终在主线程中执行。对于 Handler 的使用，有一个重要的问题是为什么在 主线程 中可以直接?
 - [相机扭曲的解决办法](/Android/%E7%9B%B8%E6%9C%BA%E6%89%AD%E6%9B%B2%E7%9A%84%E8%A7%A3%E5%86%B3%E5%8A%9E%E6%B3%95.html) — 发生相机扭曲的主要原因是surfaceview的宽高比与相机输出图像的最佳宽高比不一致，相机输出图像适配surfaceview的时候被拉伸导致的扭曲。
 - [渲染机制](/Android/%E6%B8%B2%E6%9F%93%E6%9C%BA%E5%88%B6.html) — 在 View 涉及到 UI 更新的方法中，几乎都会在最后调用 View#invalidate() 或者 View#requestLayout()：

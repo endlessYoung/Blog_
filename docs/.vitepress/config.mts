@@ -1132,6 +1132,7 @@ html:not(.dark) {
             { text: 'WindowInsets 与 Edge-to-Edge 适配实战', link: '/Android/WindowInsets与Edge-to-Edge适配实战' },
             { text: 'Android 生命周期与 Flow 协同实战', link: '/Android/Android生命周期与Flow协同实战' },
             { text: 'Predictive Back 与 OnBackPressedDispatcher 实战', link: '/Android/PredictiveBack预测性返回与OnBackPressedDispatcher实战' },
+            { text: 'PendingIntent 跨进程令牌与匹配机制', link: '/Android/PendingIntent跨进程令牌与匹配机制' },
           ],
         },
         {
