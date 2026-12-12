@@ -61,25 +61,7 @@ final HashMap<PendingIntentRecord.Key, WeakReference<PendingIntentRecord>> mInte
 
 `PendingIntentRecord.sendInner()` 用一次经典的 Binder 身份切换解决了这个问题：
 
-```mermaid
-sequenceDiagram
-    participant App as "业务 App 进程"
-    participant PIC as "PendingIntentController (system_server)"
-    participant NMS as "NotificationManagerService"
-    participant UI as "SystemUI 进程"
-    participant ATMS as "ActivityTaskManagerService"
-
-    App->>PIC: "getActivity(requestCode, intent, flags)"
-    PIC-->>App: "返回 PendingIntent (IIntentSender 代理)"
-    App->>NMS: "notify(id, notification + PendingIntent)"
-    Note over App: "即使此时业务 App 进程被系统回收"
-    NMS->>UI: "下发通知数据与 IIntentSender 句柄"
-    UI->>PIC: "用户点击 -> PendingIntent.send()"
-    Note over PIC: "Binder.clearCallingIdentity() 切换为创建方 UID"
-    PIC->>ATMS: "以业务 App 的 UID 与权限发起 startActivity"
-    Note over PIC: "Binder.restoreCallingIdentity() 恢复调用方身份"
-    ATMS-->>App: "拉起进程并启动目标 Activity (含非导出组件)"
-```
+![PendingIntent 跨进程令牌与权限委托链路](./assets/pending-intent/pending-intent-ipc-token.jpg)
 
 在 `PendingIntentRecord.sendInner()` 内部，系统在关键调用前执行 `Binder.clearCallingIdentity()`，将当前 Binder 线程的调用者 UID/PID 临时剥离，转而以创建该 `PendingIntentRecord` 时记录下来的 `uid` 和 `callingPackage` 去执行 `startActivity`、`sendBroadcast` 或 `startService`，结束后再通过 `Binder.restoreCallingIdentity()` 还原。
 
@@ -155,18 +137,7 @@ fun buildOrderNotification(context: Context, orderId: String): Notification {
 
 在 `PendingIntentController.getIntentSender()` 中，系统会先把 `FLAG_CANCEL_CURRENT`、`FLAG_NO_CREATE`、`FLAG_UPDATE_CURRENT` 从 `Key.flags` 中剥离再查表，查到已有记录后按不同分支处理：
 
-```mermaid
-flowchart TD
-    A["调用 PendingIntent.getActivity(requestCode, intent, flags)"] --> B["构造 Key (剥离 UPDATE / CANCEL / NO_CREATE 控制位)"]
-    B --> C{"mIntentSenderRecords 是否命中?"}
-    C -- "未命中" --> D{"是否包含 FLAG_NO_CREATE?"}
-    D -- "是" --> E["直接返回 null"]
-    D -- "否" --> F["新建 PendingIntentRecord 并存入哈希表"]
-    C -- "命中已有 Record" --> G{"检查控制 Flag"}
-    G -- "FLAG_CANCEL_CURRENT" --> H["将旧 Record 标记 canceled 并从表移除，再新建一条 Record"]
-    G -- "FLAG_UPDATE_CURRENT" --> I["复用原 Record 实例，仅原地替换其 intent 中的 extras"]
-    G -- "未传上述两项 (如仅 FLAG_IMMUTABLE)" --> J["原样返回旧 Record，本次新传入的 extras 被静默丢弃"]
-```
+![PendingIntent 查表碰撞与控制 Flag 行为分化](./assets/pending-intent/pending-intent-flag-collision.jpg)
 
 这直接解释了开篇提到的三种诡异表现：
 
