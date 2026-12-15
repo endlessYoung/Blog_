@@ -1172,6 +1172,7 @@ html:not(.dark) {
             { text: '代价函数', link: '/Ai/代价函数' },
             { text: '极限森林', link: '/Ai/极限森林' },
             { text: '欠拟合和过拟合', link: '/Ai/欠拟合和过拟合' },
+            { text: 'KV Cache、GQA 与 PagedAttention', link: '/Ai/KVCache与PagedAttention推理机制' },
           ],
         },
         {

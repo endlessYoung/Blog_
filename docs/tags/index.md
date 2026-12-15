@@ -6,13 +6,13 @@ hideArticleMeta: true
 
 # 标签
 
-共 **24** 个核心标签（收录 3 篇及以上文章），覆盖 **248** 篇文章：
+共 **24** 个核心标签（收录 3 篇及以上文章），覆盖 **249** 篇文章：
 
 - [android（153）](/tags/android/)
 - [kotlin（33）](/tags/kotlin/)
-- [ai（26）](/tags/ai/)
+- [ai（27）](/tags/ai/)
 - [java（24）](/tags/java/)
-- [性能优化（8）](/tags/%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/)
+- [性能优化（9）](/tags/%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/)
 - [Compose（8）](/tags/Compose/)
 - [Activity（6）](/tags/Activity/)
 - [Fragment（6）](/tags/Fragment/)

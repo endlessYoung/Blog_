@@ -1,13 +1,14 @@
 ---
 title: 标签：ai
-description: 与「ai」相关的文章共 26 篇
+description: 与「ai」相关的文章共 27 篇
 hideArticleMeta: true
 ---
 
 # 标签：ai
 
-共 **26** 篇文章：
+共 **27** 篇文章：
 
+- [KV Cache、GQA 与 PagedAttention：大模型推理的显存与带宽边界](/Ai/KVCache%E4%B8%8EPagedAttention%E6%8E%A8%E7%90%86%E6%9C%BA%E5%88%B6.html) — 剖析大模型推理为何在解码阶段先撞上显存带宽墙，推导 KV Cache 显存占用与 Roofline 算术强度边界，拆解 MHA、GQA 与 MLA 的架构压缩原理，并结合 PagedAttention 分页块表、前缀缓存与 Chunked Prefill 给出工程量化与指标排查方法。
 - [生成式AI导论：从“文字接龙”说起](/Ai/AI%E5%AF%BC%E8%AE%BA/%E7%94%9F%E4%BA%A7%E5%BC%8FAI%E7%9A%84%E6%9C%AC%E8%B4%A8.html) — LLM（大型语言模型，如 ChatGPT、Gemini、Claude、DeepSeek 等）的核心机制其实非常简单——就是文字接龙。
 - [极限森林](/Ai/%E6%9E%81%E9%99%90%E6%A3%AE%E6%9E%97.html) — 极限森林（Extremely Randomized Trees），也称为Extra-Trees，是一种集成学习方法，类似于随机森林。它在随机森林的基础上做了一些改进，以进一步增加模型的随机性。
 - [数据降维](/Ai/%E6%95%B0%E6%8D%AE%E9%99%8D%E7%BB%B4.html) — 数据降维是指通过保留数据集中最重要的特征信息，将数据从高维空间转换为低维空间的过程。数据降维旨在减少数据集的维度，同时尽可能地保留原始数据的信息，以便于可视化、压缩和加速机器学习算法的训练和预测。

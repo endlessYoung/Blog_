@@ -55,6 +55,7 @@ hideArticleMeta: true
 - [DESCAN](/Ai/DESCAN.html) — DBSCAN（Density-Based Spatial Clustering of Applications with Noise）是一种密度聚类算法，它基于数据点的密度来发现任意形状的簇，并能够识别噪声数据点。DBSCAN 将密度定义为某个点周围的邻域内的?
 - [Hard sigmoid和soft sigmoid](/Ai/Hard%20sigmoid%E5%92%8Csoft%20sigmoid.html) — Hard sigmoid 和 soft sigmoid 是两种不同的激活函数，它们在神经网络中常被用作替代的激活函数。
 - [K-means](/Ai/K-means.html) — K-means 聚类算法是一种常用的基于距离的无监督学习算法，用于将数据集分成 K 个不同的簇。它试图通过最小化数据点与所属簇中心的距离来划分数据，使得每个数据点都属于与其最近的簇。
+- [KV Cache、GQA 与 PagedAttention：大模型推理的显存与带宽边界](/Ai/KVCache%E4%B8%8EPagedAttention%E6%8E%A8%E7%90%86%E6%9C%BA%E5%88%B6.html) — 剖析大模型推理为何在解码阶段先撞上显存带宽墙，推导 KV Cache 显存占用与 Roofline 算术强度边界，拆解 MHA、GQA 与 MLA 的架构压缩原理，并结合 PagedAttention 分页块表、前缀缓存与 Chunked Prefill 给出工程量化与指标排查方法。
 - [Lasso回归](/Ai/Lasso%E5%9B%9E%E5%BD%92.html) — 套索回归（Lasso Regression，全称为Least Absolute Shrinkage and Selection Operator回归）是一种线性模型的正则化方法，用于估计回归模型的系数。它是Ridge回归的一个扩展，同样旨在解决多重共线性问题、?
 - [Rectified Linear Unit](/Ai/Rectified%20Linear%20Unit.html) — Rectified Linear Unit (ReLU) 是一种常用的神经网络激活函数，它在深度学习中被广泛应用。
 
