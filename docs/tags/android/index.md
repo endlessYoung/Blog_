@@ -1,13 +1,14 @@
 ---
 title: 标签：android
-description: 与「android」相关的文章共 153 篇
+description: 与「android」相关的文章共 154 篇
 hideArticleMeta: true
 ---
 
 # 标签：android
 
-共 **153** 篇文章：
+共 **154** 篇文章：
 
+- [Compose 与 View 混排的生命周期对齐：ViewCompositionStrategy、视图池与 AndroidView 复用](/Android/Compose/Compose%E4%B8%8EView%E6%B7%B7%E6%8E%92%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%E4%B8%8E%E5%A4%8D%E7%94%A8%E6%9C%BA%E5%88%B6.html) — 拆解 ComposeView 嵌入 Fragment、RecyclerView 时的生命周期错位根因，对比 ViewCompositionStrategy 四种销毁策略与 PoolingContainer 机制，剖析 LazyColumn 中 AndroidView 的 onReset/onRelease 复用路径，并给出嵌套滚动、WindowInsets 与单测验证方案。
 - [为什么两条通知打开了同一个页面：PendingIntent 的匹配碰撞与令牌契约](/Android/PendingIntent%E8%B7%A8%E8%BF%9B%E7%A8%8B%E4%BB%A4%E7%89%8C%E4%B8%8E%E5%8C%B9%E9%85%8D%E6%9C%BA%E5%88%B6.html) — 从两条通知打开同一页面的故障切入，剖析 PendingIntent 在 system_server 中的令牌与权限委托机制，拆解 Intent.filterEquals 忽略 extras 引发的匹配碰撞，并梳理 Android 12 至 15 的可变性约束、后台启动限制与验证方案。
 - [Predictive Back 预测性返回手势与 OnBackPressedDispatcher 实战](/Android/PredictiveBack%E9%A2%84%E6%B5%8B%E6%80%A7%E8%BF%94%E5%9B%9E%E4%B8%8EOnBackPressedDispatcher%E5%AE%9E%E6%88%98.html) — 解析 Android 13-16 预测性返回机制与 OnBackPressedDispatcher 原理，涵盖 targetSdk 36 兼容变更、hasEnabledCallbacks 动画冲突、BackEventCompat 进度动画、Fragment 与 Compose 协同及 Dialog 迁移。
 - [Android 生命周期与 Flow 协同：repeatOnLifecycle、WhileSubscribed 与一次性事件防丢实战](/Android/Android%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%E4%B8%8EFlow%E5%8D%8F%E5%90%8C%E5%AE%9E%E6%88%98.html) — 解析 Android 生命周期与 Kotlin Flow 协同中的后台资源泄漏与事件丢失问题，涵盖 launchWhenStarted 弃用原因、repeatOnLifecycle 状态机、WhileSubscribed(5000) 防抖机制、Channel 一次性事件投递及 Turbine 单测。

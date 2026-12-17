@@ -953,6 +953,7 @@ html:not(.dark) {
             { text: 'Compose 状态管理', link: '/Android/Compose/ComposeStateManagement' },
             { text: 'Compose 布局系统 & Modifier', link: '/Android/Compose/Compose布局系统 & Modifier' },
             { text: 'Compose Snapshot 状态系统与重组优化', link: '/Android/Compose/ComposeSnapshot与重组优化' },
+            { text: 'Compose 与 View 混排生命周期与复用', link: '/Android/Compose/Compose与View混排生命周期与复用机制' },
           ],
         },
         {
