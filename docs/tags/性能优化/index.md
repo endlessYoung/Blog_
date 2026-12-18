@@ -1,13 +1,14 @@
 ---
 title: 标签：性能优化
-description: 与「性能优化」相关的文章共 10 篇
+description: 与「性能优化」相关的文章共 11 篇
 hideArticleMeta: true
 ---
 
 # 标签：性能优化
 
-共 **10** 篇文章：
+共 **11** 篇文章：
 
+- [为什么堆内存还剩一半，JVM 却先触发 Full GC 或进程被强杀](/Java/JVM%E5%A0%86%E5%A4%96%E5%86%85%E5%AD%98OOM%E4%B8%8EG1%E5%A4%A7%E5%AF%B9%E8%B1%A1%E6%8E%92%E6%9F%A5.html) — 剖析堆利用率尚低时 JVM 突发 Full GC 或遭容器 OOM-Killer 强杀的两类根因：堆内 G1 Humongous 连续 Region 碎片化与 To-Space 耗尽，以及堆外 DirectByteBuffer 滞后回收、Metaspace 泄漏与 glibc Arena 膨胀，并给出 NMT、GC 日志与可复现排查路径。
 - [Compose 与 View 混排的生命周期对齐：ViewCompositionStrategy、视图池与 AndroidView 复用](/Android/Compose/Compose%E4%B8%8EView%E6%B7%B7%E6%8E%92%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%E4%B8%8E%E5%A4%8D%E7%94%A8%E6%9C%BA%E5%88%B6.html) — 拆解 ComposeView 嵌入 Fragment、RecyclerView 时的生命周期错位根因，对比 ViewCompositionStrategy 四种销毁策略与 PoolingContainer 机制，剖析 LazyColumn 中 AndroidView 的 onReset/onRelease 复用路径，并给出嵌套滚动、WindowInsets 与单测验证方案。
 - [KV Cache、GQA 与 PagedAttention：大模型推理的显存与带宽边界](/Ai/KVCache%E4%B8%8EPagedAttention%E6%8E%A8%E7%90%86%E6%9C%BA%E5%88%B6.html) — 剖析大模型推理为何在解码阶段先撞上显存带宽墙，推导 KV Cache 显存占用与 Roofline 算术强度边界，拆解 MHA、GQA 与 MLA 的架构压缩原理，并结合 PagedAttention 分页块表、前缀缓存与 Chunked Prefill 给出工程量化与指标排查方法。
 - [Kotlin 结构化并发、取消协作与异常传播底层实战](/Kotlin/Kotlin%E7%BB%93%E6%9E%84%E5%8C%96%E5%B9%B6%E5%8F%91%E4%B8%8E%E5%8F%96%E6%B6%88%E5%8D%8F%E4%BD%9C%E6%9C%BA%E5%88%B6%E5%AE%9E%E6%88%98.html) — 深入剖析 Kotlin 协程结构化并发与 Job 树状态机，拆解 CancellationException 被吞、launch(SupervisorJob()) 失效、finally 挂起清理与 NonCancellable 边界、async 异常传播及回调取消协作机制，附聚合单测。

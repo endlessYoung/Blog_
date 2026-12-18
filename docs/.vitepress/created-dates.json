@@ -583,5 +583,6 @@
   "Kotlin/Kotlin结构化并发与取消协作机制实战.md": "2026-12-06",
   "Agent/RAG混合检索与Rerank重排实战.md": "2026-12-07",
   "Android/PendingIntent跨进程令牌与匹配机制.md": "2026-12-11",
-  "Ai/KVCache与PagedAttention推理机制.md": "2026-12-15"
+  "Ai/KVCache与PagedAttention推理机制.md": "2026-12-15",
+  "Android/Compose/Compose与View混排生命周期与复用机制.md": "2026-12-17"
 }

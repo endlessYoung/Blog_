@@ -1319,6 +1319,7 @@ html:not(.dark) {
             { text: '浮动垃圾', link: '/Java/浮动垃圾' },
             { text: '三色标记算法', link: '/Java/三色标记算法' },
             { text: '双亲委派机制', link: '/Java/双亲委派机制' },
+            { text: 'JVM 堆外内存 OOM 与 G1 大对象排查', link: '/Java/JVM堆外内存OOM与G1大对象排查' },
           ],
         },
       ],
