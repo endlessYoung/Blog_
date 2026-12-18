@@ -18,7 +18,7 @@
       --olive-tint: rgba(110, 125, 79, 0.1);
       --slate-tint: rgba(91, 117, 149, 0.1);
     }
-    .plate { fill: var(--plate); stroke: var(--line); stroke-width: 1; }
+    .plate { fill: var(--plate); stroke: none; }
     .grid { fill: url(#dots); }
     .figcap { font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.1em; fill: var(--ink3); }
     .rule { stroke: var(--line); stroke-width: 1; }
@@ -55,8 +55,8 @@
     </marker>
   </defs>
 
-  <rect class="plate" x="0.5" y="0.5" width="999" height="479" rx="20"/>
-  <rect class="grid" x="1" y="1" width="998" height="478" rx="20"/>
+  <rect class="plate" x="0" y="0" width="1000" height="480"/>
+  <rect class="grid" x="0" y="0" width="1000" height="480"/>
 
   <!-- Editorial figcap -->
   <text class="figcap" x="36" y="34">FIG. 01 — 代码定位的两条路径</text>

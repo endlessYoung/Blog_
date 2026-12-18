@@ -18,7 +18,7 @@
       --olive-tint: rgba(110, 125, 79, 0.1);
       --slate-tint: rgba(91, 117, 149, 0.1);
     }
-    .plate { fill: var(--plate); stroke: var(--line); stroke-width: 1; }
+    .plate { fill: var(--plate); stroke: none; }
     .grid { fill: url(#dots); }
     .figcap { font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.1em; fill: var(--ink3); }
     .rule { stroke: var(--line); stroke-width: 1; }
@@ -52,8 +52,8 @@
     </marker>
   </defs>
 
-  <rect class="plate" x="0.5" y="0.5" width="959" height="539" rx="20"/>
-  <rect class="grid" x="1" y="1" width="958" height="538" rx="20"/>
+  <rect class="plate" x="0" y="0" width="960" height="540"/>
+  <rect class="grid" x="0" y="0" width="960" height="540"/>
 
   <!-- Editorial figcap -->
   <text class="figcap" x="36" y="34">FIG. 02 — 代码定位三层检索原语</text>

@@ -507,7 +507,7 @@ html.manual .m-prose table {
   max-width: 100%;
   margin: 24px 0;
   border: 1px solid var(--man-line);
-  border-radius: 0;
+  border-radius: 12px;
   cursor: zoom-in;
 }
 
@@ -524,6 +524,7 @@ html.manual .m-prose table {
   margin: 24px 0;
   padding: 16px;
   border: 1px solid var(--man-line-2);
+  border-radius: 12px;
   background: var(--code-bg);
   cursor: zoom-in;
 }

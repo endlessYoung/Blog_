@@ -294,7 +294,7 @@ onBeforeUnmount(() => {
   max-width: 92vw;
   max-height: 84vh;
   object-fit: contain;
-  border-radius: 8px;
+  border-radius: 12px;
   box-shadow: 0 8px 40px rgba(0, 0, 0, 0.55);
   user-select: none;
   -webkit-user-drag: none;
