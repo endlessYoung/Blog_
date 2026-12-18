@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" width="1000" height="480" role="img" aria-label="AI 代码定位的两条路径：盲扫膨胀与渐进收敛对比">
+  <title>Fig. 01 — AI 代码定位的两条路径：盲扫膨胀 vs 渐进收敛</title>
+  <style>
+    svg {
+      font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei UI', 'Segoe UI', system-ui, sans-serif;
+      --plate: #fbf9f4;
+      --node: #fffdf9;
+      --ink1: #23211c;
+      --ink2: #5d594e;
+      --ink3: #8a8578;
+      --inv: #fbf9f4;
+      --line: rgba(35, 33, 28, 0.18);
+      --lineS: rgba(35, 33, 28, 0.42);
+      --dot: rgba(35, 33, 28, 0.1);
+      --clay: #c4674a;
+      --olive: #6e7d4f;
+      --slate: #5b7595;
+      --olive-tint: rgba(110, 125, 79, 0.1);
+      --slate-tint: rgba(91, 117, 149, 0.1);
+    }
+    .plate { fill: var(--plate); stroke: var(--line); stroke-width: 1; }
+    .grid { fill: url(#dots); }
+    .figcap { font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.1em; fill: var(--ink3); }
+    .rule { stroke: var(--line); stroke-width: 1; }
+    .nk-cluster rect { fill: transparent; stroke: var(--line); stroke-width: 1.25; stroke-dasharray: 5 5; }
+    .nk-cluster-label { font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace; font-size: 9.5px; font-weight: 500; letter-spacing: 0.12em; fill: var(--ink3); }
+    .nk-note { font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace; font-size: 10px; font-weight: 500; letter-spacing: 0.04em; fill: var(--ink2); }
+    .nk-node rect { fill: var(--node); stroke: var(--lineS); stroke-width: 1.25; }
+    .nk-node--solid rect { fill: var(--ink1); stroke: var(--ink1); }
+    .nk-node--accent rect { fill: var(--clay); stroke: var(--clay); }
+    .nk-node--olive rect { fill: var(--olive-tint); stroke: var(--olive); }
+    .nk-node--slate rect { fill: var(--slate-tint); stroke: var(--slate); }
+    .nk-node--ghost rect { fill: transparent; stroke: var(--lineS); stroke-dasharray: 4 4; }
+    .nk-tag { font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace; font-size: 9px; font-weight: 500; letter-spacing: 0.12em; fill: var(--ink3); }
+    .nk-node--accent .nk-tag { fill: rgba(251, 249, 244, 0.78); }
+    .nk-label { font-size: 13.5px; font-weight: 500; fill: var(--ink1); }
+    .nk-node--solid .nk-label, .nk-node--accent .nk-label { fill: var(--inv); }
+    .nk-pill { font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.14em; fill: var(--inv); }
+    .nk-edge { fill: none; stroke: var(--lineS); stroke-width: 1.25; }
+    .nk-edge--accent { fill: none; stroke: var(--clay); stroke-width: 1.5; }
+    .nk-edge--dashed { fill: none; stroke: var(--line); stroke-width: 1.25; stroke-dasharray: 4 4; }
+    .nk-cap { font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace; font-size: 10px; font-weight: 500; letter-spacing: 0.06em; fill: var(--ink3); }
+    .nk-chip { fill: var(--plate); }
+  </style>
+
+  <defs>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="var(--dot)"/>
+    </pattern>
+    <marker id="ar-ink" viewBox="0 0 8 8" refX="6.2" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1.2 1 L6.4 4 L1.2 7" fill="none" stroke="var(--lineS)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="ar-clay" viewBox="0 0 8 8" refX="6.2" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1.2 1 L6.4 4 L1.2 7" fill="none" stroke="var(--clay)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect class="plate" x="0.5" y="0.5" width="999" height="479" rx="20"/>
+  <rect class="grid" x="1" y="1" width="998" height="478" rx="20"/>
+
+  <!-- Editorial figcap -->
+  <text class="figcap" x="36" y="34">FIG. 01 — 代码定位的两条路径</text>
+  <text class="figcap" x="964" y="34" text-anchor="end">LR · 盲扫膨胀 VS 渐进收敛</text>
+  <line class="rule" x1="36" y1="48" x2="964" y2="48"/>
+
+  <!-- Clusters -->
+  <g class="nk-cluster">
+    <text class="nk-cluster-label" x="208" y="80">PATH A · 盲扫与推测性并行（高复利税）</text>
+    <rect x="200" y="90" width="760" height="148" rx="14"/>
+  </g>
+  <g class="nk-cluster">
+    <text class="nk-cluster-label" x="208" y="276">PATH B · 渐进式收敛定位（PROGRESSIVE DISCLOSURE）</text>
+    <rect x="200" y="286" width="760" height="148" rx="14"/>
+  </g>
+
+  <!-- Fork edges from Entry Pill -->
+  <path class="nk-edge" d="M 148 246 H 164 Q 172 246 172 238 V 156 Q 172 148 180 148 H 214" marker-end="url(#ar-ink)"/>
+  <path class="nk-edge" d="M 148 246 H 164 Q 172 246 172 254 V 336 Q 172 344 180 344 H 214" marker-end="url(#ar-ink)"/>
+
+  <!-- Path A edges -->
+  <path class="nk-edge" d="M 374 148 H 404" marker-end="url(#ar-ink)"/>
+  <path class="nk-edge" d="M 564 148 H 594" marker-end="url(#ar-ink)"/>
+  <path class="nk-edge" d="M 754 148 H 784" marker-end="url(#ar-ink)"/>
+  <!-- Multi-turn prefix tax bracket -->
+  <path class="nk-edge--dashed" d="M 486 174 V 192 Q 486 200 494 200 H 858 Q 866 200 866 192 V 174"/>
+  <rect class="nk-chip" x="520" y="191" width="316" height="18" rx="4"/>
+  <text class="nk-note" x="678" y="203.5" text-anchor="middle">多轮复利税：早期读入的噪声每轮重复 Prefill</text>
+
+  <!-- Path B edges -->
+  <path class="nk-edge" d="M 374 344 H 404" marker-end="url(#ar-ink)"/>
+  <path class="nk-edge" d="M 564 344 H 594" marker-end="url(#ar-ink)"/>
+  <path class="nk-edge--accent" d="M 754 344 H 784" marker-end="url(#ar-clay)"/>
+  <!-- Path B concise note -->
+  <text class="nk-note" x="580" y="408" text-anchor="middle">先缩空间再读切片：只让高信噪比证据进入上下文窗口</text>
+
+  <!-- Entry Pill -->
+  <g class="nk-node nk-node--solid">
+    <rect x="36" y="228" width="112" height="36" rx="18"/>
+    <text class="nk-pill" x="92" y="250" text-anchor="middle">USER TASK</text>
+  </g>
+
+  <!-- Path A Nodes -->
+  <g class="nk-node nk-node--ghost">
+    <rect x="218" y="122" width="156" height="52" rx="10"/>
+    <text class="nk-tag" x="296" y="142" text-anchor="middle">BLIND WALK</text>
+    <text class="nk-label" x="296" y="159" text-anchor="middle">递归扫描全目录</text>
+  </g>
+  <g class="nk-node nk-node--ghost">
+    <rect x="408" y="122" width="156" height="52" rx="10"/>
+    <text class="nk-tag" x="486" y="142" text-anchor="middle">BULK READ</text>
+    <text class="nk-label" x="486" y="159" text-anchor="middle">并行读多个整文件</text>
+  </g>
+  <g class="nk-node nk-node--ghost">
+    <rect x="598" y="122" width="156" height="52" rx="10"/>
+    <text class="nk-tag" x="676" y="142" text-anchor="middle">CONTEXT ROT</text>
+    <text class="nk-label" x="676" y="159" text-anchor="middle">无关代码残留历史</text>
+  </g>
+  <g class="nk-node">
+    <rect x="788" y="122" width="156" height="52" rx="10"/>
+    <text class="nk-tag" x="866" y="142" text-anchor="middle">COST · 15K+ TOK</text>
+    <text class="nk-label" x="866" y="159" text-anchor="middle">改两行高额消耗</text>
+  </g>
+
+  <!-- Path B Nodes -->
+  <g class="nk-node nk-node--slate">
+    <rect x="218" y="318" width="156" height="52" rx="10"/>
+    <text class="nk-tag" x="296" y="338" text-anchor="middle">MAP</text>
+    <text class="nk-label" x="296" y="355" text-anchor="middle">查模块入口地图</text>
+  </g>
+  <g class="nk-node nk-node--slate">
+    <rect x="408" y="318" width="156" height="52" rx="10"/>
+    <text class="nk-tag" x="486" y="338" text-anchor="middle">LEXICAL</text>
+    <text class="nk-label" x="486" y="355" text-anchor="middle">rg 精准命中行号</text>
+  </g>
+  <g class="nk-node nk-node--olive">
+    <rect x="598" y="318" width="156" height="52" rx="10"/>
+    <text class="nk-tag" x="676" y="338" text-anchor="middle">SLICE READ</text>
+    <text class="nk-label" x="676" y="355" text-anchor="middle">按行切片读 40 行</text>
+  </g>
+  <g class="nk-node nk-node--accent">
+    <rect x="788" y="318" width="156" height="52" rx="10"/>
+    <text class="nk-tag" x="866" y="338" text-anchor="middle">COST · ~1.5K TOK</text>
+    <text class="nk-label" x="866" y="355" text-anchor="middle">局部替换与轻校验</text>
+  </g>
+</svg>

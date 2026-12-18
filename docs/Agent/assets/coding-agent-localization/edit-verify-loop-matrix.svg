@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="1000" height="500" role="img" aria-label="分层验证闭环与防隧道视野的三档读取边界">
+  <title>Fig. 03 — 分层验证闭环与读取深度决策边界</title>
+  <style>
+    svg {
+      font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei UI', 'Segoe UI', system-ui, sans-serif;
+      --plate: #fbf9f4;
+      --node: #fffdf9;
+      --ink1: #23211c;
+      --ink2: #5d594e;
+      --ink3: #8a8578;
+      --inv: #fbf9f4;
+      --line: rgba(35, 33, 28, 0.18);
+      --lineS: rgba(35, 33, 28, 0.42);
+      --dot: rgba(35, 33, 28, 0.1);
+      --clay: #c4674a;
+      --olive: #6e7d4f;
+      --slate: #5b7595;
+      --olive-tint: rgba(110, 125, 79, 0.1);
+      --slate-tint: rgba(91, 117, 149, 0.1);
+    }
+    .plate { fill: var(--plate); stroke: var(--line); stroke-width: 1; }
+    .grid { fill: url(#dots); }
+    .figcap { font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.1em; fill: var(--ink3); }
+    .rule { stroke: var(--line); stroke-width: 1; }
+    .section-tag { font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace; font-size: 9.5px; font-weight: 500; letter-spacing: 0.14em; fill: var(--ink3); }
+    .nk-node rect, .nk-node polygon { fill: var(--node); stroke: var(--lineS); stroke-width: 1.25; }
+    .nk-node--solid rect { fill: var(--ink1); stroke: var(--ink1); }
+    .nk-node--accent rect { fill: var(--clay); stroke: var(--clay); }
+    .nk-node--olive rect { fill: var(--olive-tint); stroke: var(--olive); }
+    .nk-node--slate rect { fill: var(--slate-tint); stroke: var(--slate); }
+    .nk-tag { font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace; font-size: 9px; font-weight: 500; letter-spacing: 0.12em; fill: var(--ink3); }
+    .nk-node--accent .nk-tag { fill: rgba(251, 249, 244, 0.78); }
+    .nk-node--solid .nk-tag { fill: rgba(251, 249, 244, 0.7); }
+    .nk-label { font-size: 13.5px; font-weight: 500; fill: var(--ink1); }
+    .nk-node--solid .nk-label, .nk-node--accent .nk-label { fill: var(--inv); }
+    .nk-sub { font-size: 12px; font-weight: 400; fill: var(--ink2); }
+    .nk-edge { fill: none; stroke: var(--lineS); stroke-width: 1.25; }
+    .nk-edge--accent { fill: none; stroke: var(--clay); stroke-width: 1.5; }
+    .nk-cap { font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace; font-size: 10px; font-weight: 500; letter-spacing: 0.06em; fill: var(--ink3); }
+    .nk-cap--clay { fill: var(--clay); }
+    .nk-chip { fill: var(--plate); }
+    .card-rule { stroke: var(--line); stroke-width: 1; }
+  </style>
+
+  <defs>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="var(--dot)"/>
+    </pattern>
+    <marker id="ar-ink" viewBox="0 0 8 8" refX="6.2" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1.2 1 L6.4 4 L1.2 7" fill="none" stroke="var(--lineS)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="ar-clay" viewBox="0 0 8 8" refX="6.2" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1.2 1 L6.4 4 L1.2 7" fill="none" stroke="var(--clay)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect class="plate" x="0.5" y="0.5" width="999" height="499" rx="20"/>
+  <rect class="grid" x="1" y="1" width="998" height="498" rx="20"/>
+
+  <!-- Editorial figcap -->
+  <text class="figcap" x="36" y="34">FIG. 03 — 分层验证闭环与读取深度边界</text>
+  <text class="figcap" x="964" y="34" text-anchor="end">TIERED VERIFY · READ DEPTH MATRIX</text>
+  <line class="rule" x1="36" y1="48" x2="964" y2="48"/>
+
+  <!-- Section A header -->
+  <text class="section-tag" x="44" y="76">A · 分层验证闭环（TIERED VERIFICATION LOOP）</text>
+
+  <!-- Section A edges -->
+  <path class="nk-edge" d="M 200 132 H 236" marker-end="url(#ar-ink)"/>
+  <path class="nk-edge" d="M 410 132 H 442" marker-end="url(#ar-ink)"/>
+  <path class="nk-edge" d="M 544 132 H 604" marker-end="url(#ar-ink)"/>
+  <path class="nk-edge" d="M 768 132 H 804" marker-end="url(#ar-ink)"/>
+  <!-- Fast retry loop back to Patch -->
+  <path class="nk-edge--accent" d="M 496 170 C 496 220, 440 226, 309 226 C 178 226, 122 220, 122 162" marker-end="url(#ar-clay)"/>
+
+  <!-- Section A chips -->
+  <g class="nk-capgroup">
+    <rect class="nk-chip" x="556" y="123" width="36" height="17" rx="4"/>
+    <text class="nk-cap" x="574" y="135" text-anchor="middle">PASS</text>
+  </g>
+  <g class="nk-capgroup">
+    <rect class="nk-chip" x="206" y="217" width="206" height="18" rx="4"/>
+    <text class="nk-cap nk-cap--clay" x="309" y="229.5" text-anchor="middle">FAIL · 秒级回退修正，不跑全构建</text>
+  </g>
+
+  <!-- Section A Nodes -->
+  <g class="nk-node nk-node--solid">
+    <rect x="44" y="106" width="156" height="52" rx="10"/>
+    <text class="nk-tag" x="122" y="126" text-anchor="middle">PATCH</text>
+    <text class="nk-label" x="122" y="143" text-anchor="middle">局部锚点替换</text>
+  </g>
+  <g class="nk-node nk-node--olive">
+    <rect x="240" y="106" width="170" height="52" rx="10"/>
+    <text class="nk-tag" x="325" y="126" text-anchor="middle">L1 · FAST CHECK</text>
+    <text class="nk-label" x="325" y="143" text-anchor="middle">单文件编译 / 单测</text>
+  </g>
+  <g class="nk-node">
+    <polygon points="496,94 544,132 496,170 448,132"/>
+    <text class="nk-label" x="496" y="136.5" text-anchor="middle">通过?</text>
+  </g>
+  <g class="nk-node nk-node--slate">
+    <rect x="608" y="106" width="160" height="52" rx="10"/>
+    <text class="nk-tag" x="688" y="126" text-anchor="middle">L2 · MODULE</text>
+    <text class="nk-label" x="688" y="143" text-anchor="middle">类型与关联测试</text>
+  </g>
+  <g class="nk-node nk-node--accent">
+    <rect x="808" y="106" width="148" height="52" rx="10"/>
+    <text class="nk-tag" x="882" y="126" text-anchor="middle">L3 · PRE-MERGE</text>
+    <text class="nk-label" x="882" y="143" text-anchor="middle">全量构建与审计</text>
+  </g>
+
+  <!-- Divider between Section A and Section B -->
+  <line class="rule" x1="44" y1="262" x2="956" y2="262"/>
+
+  <!-- Section B header -->
+  <text class="section-tag" x="44" y="290">B · 防止“隧道视野”的三档读取边界（READ DEPTH DECISION MATRIX）</text>
+
+  <!-- Tier 1 Card -->
+  <g class="nk-node nk-node--olive">
+    <rect x="44" y="308" width="284" height="156" rx="10"/>
+    <text class="nk-tag" x="186" y="332" text-anchor="middle">TIER 1 · 声明式孤立改动</text>
+    <text class="nk-label" x="186" y="354" text-anchor="middle">开关 · 文案 · 样式 Token</text>
+    <line class="card-rule" x1="68" y1="370" x2="304" y2="370"/>
+    <text class="nk-sub" x="186" y="396" text-anchor="middle">读取：grep + 40 行局部切片</text>
+    <text class="nk-sub" x="186" y="422" text-anchor="middle">校验：L1 单文件编译 / 语法检查</text>
+    <text class="nk-tag" x="186" y="446" text-anchor="middle">RISK · LOW</text>
+  </g>
+
+  <!-- Tier 2 Card -->
+  <g class="nk-node nk-node--slate">
+    <rect x="358" y="308" width="284" height="156" rx="10"/>
+    <text class="nk-tag" x="500" y="332" text-anchor="middle">TIER 2 · 单模块行为改动</text>
+    <text class="nk-label" x="500" y="354" text-anchor="middle">组件状态机 · 表单校验逻辑</text>
+    <line class="card-rule" x1="382" y1="370" x2="618" y2="370"/>
+    <text class="nk-sub" x="500" y="396" text-anchor="middle">读取：完整文件 + 直接调用契约</text>
+    <text class="nk-sub" x="500" y="422" text-anchor="middle">校验：L1 + L2 模块单测与类型</text>
+    <text class="nk-tag" x="500" y="446" text-anchor="middle">RISK · MEDIUM</text>
+  </g>
+
+  <!-- Tier 3 Card -->
+  <g class="nk-node">
+    <rect x="672" y="308" width="284" height="156" rx="10"/>
+    <text class="nk-tag" x="814" y="332" text-anchor="middle">TIER 3 · 跨模块契约改动</text>
+    <text class="nk-label" x="814" y="354" text-anchor="middle">共享状态 · Schema · 生命周期</text>
+    <line class="card-rule" x1="696" y1="370" x2="932" y2="370"/>
+    <text class="nk-sub" x="814" y="396" text-anchor="middle">读取：LSP 拉全引用与核心不变量</text>
+    <text class="nk-sub" x="814" y="422" text-anchor="middle">校验：L2 + L3 集成测试与全构建</text>
+    <text class="nk-tag" x="814" y="446" text-anchor="middle">RISK · HIGH · 禁止盲目省读</text>
+  </g>
+</svg>

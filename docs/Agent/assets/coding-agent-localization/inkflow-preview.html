@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="paper">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>inkflow · Coding Agent 快速定位与修改架构图集</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       inkflow · design tokens — paper (default) / night
+       ============================================================ */
+    :root,
+    html[data-theme='paper'] {
+      --ik-bg: #f2efe7;
+      --ik-plate: #fbf9f4;
+      --ik-node: #fffdf9;
+
+      --ik-ink-1: #23211c;
+      --ik-ink-2: #5d594e;
+      --ik-ink-3: #8a8578;
+      --ik-ink-inverse: #fbf9f4;
+
+      --ik-line: rgba(35, 33, 28, 0.18);
+      --ik-line-strong: rgba(35, 33, 28, 0.42);
+      --ik-grid-dot: rgba(35, 33, 28, 0.1);
+
+      --ik-clay: #c4674a;
+      --ik-olive: #6e7d4f;
+      --ik-slate: #5b7595;
+      --ik-plum: #8e6584;
+
+      --ik-clay-tint: rgba(196, 103, 74, 0.1);
+      --ik-olive-tint: rgba(110, 125, 79, 0.1);
+      --ik-slate-tint: rgba(91, 117, 149, 0.1);
+      --ik-plum-tint: rgba(142, 101, 132, 0.1);
+
+      --ik-serif: 'Source Serif 4', 'Songti SC', Georgia, serif;
+      --ik-sans: 'Inter', 'PingFang SC', 'Microsoft YaHei UI', system-ui, sans-serif;
+      --ik-mono: 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace;
+
+      --ik-radius-node: 10px;
+      --ik-radius-plate: 20px;
+      --ik-stroke: 1.25px;
+
+      --ik-ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --ik-tick: 220ms;
+      --ik-in-node: 700ms;
+      --ik-in-edge: 650ms;
+      --ik-stagger: 90ms;
+
+      color-scheme: light;
+    }
+
+    html[data-theme='night'] {
+      --ik-bg: #121211;
+      --ik-plate: #1a1917;
+      --ik-node: #201f1c;
+
+      --ik-ink-1: #eae7df;
+      --ik-ink-2: #a9a498;
+      --ik-ink-3: #7a7568;
+      --ik-ink-inverse: #1a1917;
+
+      --ik-line: rgba(234, 231, 223, 0.16);
+      --ik-line-strong: rgba(234, 231, 223, 0.38);
+      --ik-grid-dot: rgba(234, 231, 223, 0.08);
+
+      --ik-clay: #d98a6c;
+      --ik-olive: #9daf7e;
+      --ik-slate: #8fa8c8;
+      --ik-plum: #b98cae;
+
+      --ik-clay-tint: rgba(217, 138, 108, 0.12);
+      --ik-olive-tint: rgba(157, 175, 126, 0.12);
+      --ik-slate-tint: rgba(143, 168, 200, 0.12);
+      --ik-plum-tint: rgba(185, 140, 174, 0.12);
+
+      color-scheme: dark;
+    }
+
+    /* ============================================================
+       Page layout
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--ik-bg);
+      color: var(--ik-ink-1);
+      font-family: var(--ik-sans);
+      -webkit-font-smoothing: antialiased;
+      transition: background 280ms var(--ik-ease), color 280ms var(--ik-ease);
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 64px 40px 88px;
+    }
+
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 16px 32px;
+      padding-bottom: 36px;
+      margin-bottom: 48px;
+      border-bottom: 1px solid var(--ik-line);
+    }
+
+    .masthead-copy {
+      min-width: 0;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      font: 500 10.5px/1.4 var(--ik-mono);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ik-ink-3);
+    }
+
+    .masthead h1 {
+      margin: 0;
+      font: 600 46px/1.08 var(--ik-serif);
+      letter-spacing: -0.01em;
+      color: var(--ik-ink-1);
+    }
+
+    .lede {
+      margin: 14px 0 0;
+      max-width: 660px;
+      font: 400 14.5px/1.65 var(--ik-sans);
+      color: var(--ik-ink-2);
+    }
+
+    .toggle {
+      display: inline-flex;
+      padding: 3px;
+      border: 1px solid var(--ik-line);
+      border-radius: 999px;
+      background: var(--ik-plate);
+      gap: 2px;
+      transition: background 280ms var(--ik-ease), border-color 280ms var(--ik-ease);
+    }
+
+    .toggle button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ik-ink-2);
+      font: 500 10.5px/1 var(--ik-mono);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background var(--ik-tick) var(--ik-ease), color var(--ik-tick) var(--ik-ease);
+    }
+
+    .toggle button[aria-pressed='true'] {
+      background: var(--ik-ink-1);
+      color: var(--ik-ink-inverse);
+    }
+
+    .stage + .stage {
+      margin-top: 56px;
+    }
+
+    .figcap {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--ik-line);
+      font: 500 10.5px/1.4 var(--ik-mono);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ik-ink-3);
+    }
+
+    .plate {
+      background: var(--ik-plate);
+      border: 1px solid var(--ik-line);
+      border-radius: var(--ik-radius-plate);
+      padding: 36px 32px;
+      background-image: radial-gradient(var(--ik-grid-dot) 1px, transparent 1px);
+      background-size: 18px 18px;
+      transition: background-color 280ms var(--ik-ease), border-color 280ms var(--ik-ease);
+    }
+
+    .plate svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .colophon {
+      margin-top: 64px;
+      padding-top: 20px;
+      border-top: 1px solid var(--ik-line);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font: 500 10.5px/1.5 var(--ik-mono);
+      letter-spacing: 0.08em;
+      color: var(--ik-ink-3);
+    }
+
+    /* ============================================================
+       inkflow SVG visual language (§8 & §9)
+       ============================================================ */
+    .nk-node {
+      cursor: pointer;
+    }
+
+    .nk-node rect,
+    .nk-node polygon {
+      fill: var(--ik-node);
+      stroke: var(--ik-line-strong);
+      stroke-width: var(--ik-stroke);
+      transition: fill 0.35s var(--ik-ease), stroke 0.35s var(--ik-ease);
+    }
+
+    .nk-node--solid rect { fill: var(--ik-ink-1); stroke: var(--ik-ink-1); }
+    .nk-node--accent rect { fill: var(--ik-clay); stroke: var(--ik-clay); }
+    .nk-node--olive rect { fill: var(--ik-olive-tint); stroke: var(--ik-olive); }
+    .nk-node--slate rect { fill: var(--ik-slate-tint); stroke: var(--ik-slate); }
+    .nk-node--plum rect { fill: var(--ik-plum-tint); stroke: var(--ik-plum); }
+    .nk-node--ghost rect { fill: transparent; stroke: var(--ik-line-strong); stroke-dasharray: 4 4; }
+
+    .nk-tag {
+      font: 500 9px var(--ik-mono);
+      letter-spacing: 0.12em;
+      fill: var(--ik-ink-3);
+      text-transform: uppercase;
+    }
+
+    .nk-node--accent .nk-tag,
+    .nk-node--solid .nk-tag {
+      fill: var(--ik-ink-inverse);
+      opacity: 0.78;
+    }
+
+    .nk-label {
+      font: 500 13.5px var(--ik-sans);
+      fill: var(--ik-ink-1);
+    }
+
+    .nk-node--solid .nk-label,
+    .nk-node--accent .nk-label {
+      fill: var(--ik-ink-inverse);
+    }
+
+    .nk-sub {
+      font: 400 12px var(--ik-sans);
+      fill: var(--ik-ink-2);
+    }
+
+    .nk-pill {
+      font: 500 10.5px var(--ik-mono);
+      letter-spacing: 0.14em;
+      fill: var(--ik-ink-inverse);
+      text-transform: uppercase;
+    }
+
+    .nk-edge {
+      fill: none;
+      stroke: var(--ik-line-strong);
+      stroke-width: var(--ik-stroke);
+      transition: stroke 0.35s var(--ik-ease), opacity var(--ik-tick) var(--ik-ease);
+    }
+
+    .nk-edge--accent {
+      stroke: var(--ik-clay);
+      stroke-width: 1.5;
+    }
+
+    .nk-edge--dashed {
+      stroke-dasharray: 4 4;
+    }
+
+    .nk-edge.nk-lit {
+      stroke: var(--ik-clay);
+      marker-end: url(#ar-clay);
+    }
+
+    .nk-note-wire {
+      fill: none;
+      stroke: var(--ik-line);
+      stroke-width: var(--ik-stroke);
+      stroke-dasharray: 4 4;
+    }
+
+    .nk-note {
+      font: 500 10px var(--ik-mono);
+      letter-spacing: 0.04em;
+      fill: var(--ik-ink-2);
+    }
+
+    .nk-cap {
+      font: 500 10px var(--ik-mono);
+      letter-spacing: 0.06em;
+      fill: var(--ik-ink-3);
+    }
+
+    .nk-cap--clay {
+      fill: var(--ik-clay);
+    }
+
+    .nk-chip {
+      fill: var(--ik-plate);
+      transition: fill 280ms var(--ik-ease);
+    }
+
+    .nk-cluster rect {
+      fill: transparent;
+      stroke: var(--ik-line);
+      stroke-width: var(--ik-stroke);
+      stroke-dasharray: 5 5;
+    }
+
+    .nk-cluster-label {
+      font: 500 9.5px var(--ik-mono);
+      letter-spacing: 0.14em;
+      fill: var(--ik-ink-3);
+      text-transform: uppercase;
+    }
+
+    .nk-rule {
+      stroke: var(--ik-line);
+      stroke-width: 1;
+    }
+
+    /* Entrance choreography */
+    @keyframes nk-in {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes nk-draw {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .nk-node {
+      animation: nk-in var(--ik-in-node) var(--ik-ease) both;
+      animation-delay: calc(140ms + var(--i, 0) * var(--ik-stagger));
+    }
+
+    .nk-edge:not(.nk-edge--dashed) {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: nk-draw var(--ik-in-edge) var(--ik-ease) both;
+      animation-delay: calc(100ms + var(--i, 0) * var(--ik-stagger));
+    }
+
+    .nk-edge.nk-edge--dashed {
+      animation: nk-in var(--ik-in-edge) var(--ik-ease) both;
+      animation-delay: calc(100ms + var(--i, 0) * var(--ik-stagger));
+    }
+
+    .nk-node,
+    .nk-edge,
+    .nk-capgroup {
+      transition: opacity var(--ik-tick) var(--ik-ease), stroke 0.35s var(--ik-ease);
+    }
+
+    .chart.is-focus .nk-node:not(.nk-lit),
+    .chart.is-focus .nk-edge:not(.nk-lit),
+    .chart.is-focus .nk-capgroup:not(.nk-lit) {
+      opacity: 0.22;
+    }
+
+    @media (max-width: 720px) {
+      .page { padding: 32px 18px 56px; }
+      .masthead { grid-template-columns: 1fr; align-items: start; margin-bottom: 32px; padding-bottom: 24px; }
+      .masthead h1 { font-size: 34px; }
+      .plate { padding: 20px 14px; border-radius: 14px; }
+      .figcap { flex-direction: column; gap: 4px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .nk-node, .nk-edge { animation: none !important; }
+      .nk-edge:not(.nk-edge--dashed) { stroke-dasharray: none; stroke-dashoffset: 0; }
+    }
+
+    @media print {
+      .toggle { display: none; }
+      .nk-node, .nk-edge { animation: none !important; opacity: 1 !important; }
+      .nk-edge:not(.nk-edge--dashed) { stroke-dasharray: none; stroke-dashoffset: 0; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <marker id="ar-ink" viewBox="0 0 8 8" refX="6.2" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+        <path d="M1.2 1 L6.4 4 L1.2 7" fill="none" stroke="var(--ik-line-strong)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+      <marker id="ar-clay" viewBox="0 0 8 8" refX="6.2" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+        <path d="M1.2 1 L6.4 4 L1.2 7" fill="none" stroke="var(--ik-clay)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+  </svg>
+
+  <div class="page">
+    <header class="masthead">
+      <div class="masthead-copy">
+        <p class="eyebrow">INKFLOW · TECHNICAL DIAGRAM STUDY · AGENT SERIES</p>
+        <h1>Coding Agent 定位与修改闭环</h1>
+        <p class="lede">配合《Coding Agent 快速定位与修改实战》的三张架构图：悬停任意节点可高亮邻接路径，右上角切换 Paper / Night 双主题。</p>
+      </div>
+      <div class="toggle" role="group" aria-label="Theme">
+        <button id="t-paper" type="button" aria-pressed="true">Paper</button>
+        <button id="t-night" type="button" aria-pressed="false">Night</button>
+      </div>
+    </header>
+
+    <!-- Fig. 01 -->
+    <section class="stage">
+      <div class="figcap">
+        <span>Fig. 01 — 代码定位的两条路径</span>
+        <span>LR · 盲扫膨胀 VS 渐进收敛</span>
+      </div>
+      <div class="plate">
+        <svg class="chart" id="chart-a" viewBox="0 0 960 392" role="img" aria-labelledby="ta">
+          <title id="ta">代码定位的两条路径：盲扫膨胀 vs 渐进收敛</title>
+
+          <!-- Clusters -->
+          <g class="nk-cluster">
+            <text class="nk-cluster-label" x="184" y="20">PATH A · 盲扫与推测性并行（高复利税）</text>
+            <rect x="176" y="30" width="760" height="148" rx="14"/>
+          </g>
+          <g class="nk-cluster">
+            <text class="nk-cluster-label" x="184" y="216">PATH B · 渐进式收敛定位（PROGRESSIVE DISCLOSURE）</text>
+            <rect x="176" y="226" width="760" height="148" rx="14"/>
+          </g>
+
+          <!-- Edges -->
+          <path class="nk-edge" data-edge data-a="task" data-b="a1" pathLength="1" style="--i:1" d="M 124 186 H 140 Q 148 186 148 178 V 96 Q 148 88 156 88 H 190" marker-end="url(#ar-ink)"/>
+          <path class="nk-edge" data-edge data-a="task" data-b="b1" pathLength="1" style="--i:1" d="M 124 186 H 140 Q 148 186 148 194 V 276 Q 148 284 156 284 H 190" marker-end="url(#ar-ink)"/>
+
+          <path class="nk-edge" data-edge data-a="a1" data-b="a2" pathLength="1" style="--i:2" d="M 350 88 H 380" marker-end="url(#ar-ink)"/>
+          <path class="nk-edge" data-edge data-a="a2" data-b="a3" pathLength="1" style="--i:3" d="M 540 88 H 570" marker-end="url(#ar-ink)"/>
+          <path class="nk-edge" data-edge data-a="a3" data-b="a4" pathLength="1" style="--i:4" d="M 730 88 H 760" marker-end="url(#ar-ink)"/>
+
+          <path class="nk-edge" data-edge data-a="b1" data-b="b2" pathLength="1" style="--i:2" d="M 350 284 H 380" marker-end="url(#ar-ink)"/>
+          <path class="nk-edge" data-edge data-a="b2" data-b="b3" pathLength="1" style="--i:3" d="M 540 284 H 570" marker-end="url(#ar-ink)"/>
+          <path class="nk-edge nk-edge--accent" data-edge data-a="b3" data-b="b4" pathLength="1" style="--i:4" d="M 730 284 H 760" marker-end="url(#ar-clay)"/>
+
+          <!-- Annotations -->
+          <path class="nk-note-wire" d="M 462 114 V 132 Q 462 140 470 140 H 834 Q 842 140 842 132 V 114"/>
+          <rect class="nk-chip" x="496" y="131" width="316" height="18" rx="4"/>
+          <text class="nk-note" x="654" y="143.5" text-anchor="middle">多轮复利税：早期读入的噪声每轮重复 Prefill</text>
+          <text class="nk-note" x="556" y="348" text-anchor="middle">先缩空间再读切片：只让高信噪比证据进入上下文窗口</text>
+
+          <!-- Nodes -->
+          <g class="nk-node nk-node--solid" data-node="task" style="--i:0">
+            <rect x="12" y="168" width="112" height="36" rx="18"/>
+            <text class="nk-pill" x="68" y="190" text-anchor="middle">USER TASK</text>
+          </g>
+
+          <g class="nk-node nk-node--ghost" data-node="a1" style="--i:1">
+            <rect x="194" y="62" width="156" height="52" rx="10"/>
+            <text class="nk-tag" x="272" y="82" text-anchor="middle">BLIND WALK</text>
+            <text class="nk-label" x="272" y="99" text-anchor="middle">递归扫描全目录</text>
+          </g>
+          <g class="nk-node nk-node--ghost" data-node="a2" style="--i:2">
+            <rect x="384" y="62" width="156" height="52" rx="10"/>
+            <text class="nk-tag" x="462" y="82" text-anchor="middle">BULK READ</text>
+            <text class="nk-label" x="462" y="99" text-anchor="middle">并行读多个整文件</text>
+          </g>
+          <g class="nk-node nk-node--ghost" data-node="a3" style="--i:3">
+            <rect x="574" y="62" width="156" height="52" rx="10"/>
+            <text class="nk-tag" x="652" y="82" text-anchor="middle">CONTEXT ROT</text>
+            <text class="nk-label" x="652" y="99" text-anchor="middle">无关代码残留历史</text>
+          </g>
+          <g class="nk-node" data-node="a4" style="--i:4">
+            <rect x="764" y="62" width="156" height="52" rx="10"/>
+            <text class="nk-tag" x="842" y="82" text-anchor="middle">COST · 15K+ TOK</text>
+            <text class="nk-label" x="842" y="99" text-anchor="middle">改两行高额消耗</text>
+          </g>
+
+          <g class="nk-node nk-node--slate" data-node="b1" style="--i:1">
+            <rect x="194" y="258" width="156" height="52" rx="10"/>
+            <text class="nk-tag" x="272" y="278" text-anchor="middle">MAP</text>
+            <text class="nk-label" x="272" y="295" text-anchor="middle">查模块入口地图</text>
+          </g>
+          <g class="nk-node nk-node--slate" data-node="b2" style="--i:2">
+            <rect x="384" y="258" width="156" height="52" rx="10"/>
+            <text class="nk-tag" x="462" y="278" text-anchor="middle">LEXICAL</text>
+            <text class="nk-label" x="462" y="295" text-anchor="middle">rg 精准命中行号</text>
+          </g>
+          <g class="nk-node nk-node--olive" data-node="b3" style="--i:3">
+            <rect x="574" y="258" width="156" height="52" rx="10"/>
+            <text class="nk-tag" x="652" y="278" text-anchor="middle">SLICE READ</text>
+            <text class="nk-label" x="652" y="295" text-anchor="middle">按行切片读 40 行</text>
+          </g>
+          <g class="nk-node nk-node--accent" data-node="b4" style="--i:4">
+            <rect x="764" y="258" width="156" height="52" rx="10"/>
+            <text class="nk-tag" x="842" y="278" text-anchor="middle">COST · ~1.5K TOK</text>
+            <text class="nk-label" x="842" y="295" text-anchor="middle">局部替换与轻校验</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Fig. 02 -->
+    <section class="stage">
+      <div class="figcap">
+        <span>Fig. 02 — 代码定位三层检索原语</span>
+        <span>TB · 结构地图 / 词法 / 语义图谱 &amp; RAG 边界</span>
+      </div>
+      <div class="plate">
+        <svg class="chart" id="chart-b" viewBox="0 0 920 462" role="img" aria-labelledby="tb">
+          <title id="tb">代码定位三层检索原语与向量 RAG 边界</title>
+
+          <!-- Clusters -->
+          <g class="nk-cluster">
+            <text class="nk-cluster-label" x="36" y="84">EXACT LOCALIZATION FUNNEL（主定位链路）</text>
+            <rect x="28" y="94" width="460" height="292" rx="14"/>
+          </g>
+          <g class="nk-cluster">
+            <text class="nk-cluster-label" x="608" y="84">EMBEDDING RAG · 辅助初筛边界</text>
+            <rect x="600" y="94" width="284" height="292" rx="14"/>
+          </g>
+
+          <!-- Edges -->
+          <path class="nk-edge" data-edge data-a="query" data-b="l1" pathLength="1" style="--i:1" d="M 258 56 V 108" marker-end="url(#ar-ink)"/>
+          <path class="nk-edge" data-edge data-a="l1" data-b="l2" pathLength="1" style="--i:2" d="M 258 168 V 208" marker-end="url(#ar-ink)"/>
+          <path class="nk-edge" data-edge data-a="l2" data-b="l3" pathLength="1" style="--i:3" d="M 258 268 V 308" marker-end="url(#ar-ink)"/>
+          <path class="nk-edge nk-edge--accent" data-edge data-a="l3" data-b="slice" pathLength="1" style="--i:4" d="M 258 368 V 410" marker-end="url(#ar-clay)"/>
+          <path class="nk-edge nk-edge--dashed" data-edge data-a="rag1" data-b="l1" style="--i:3" d="M 618 140 H 466" marker-end="url(#ar-ink)"/>
+
+          <!-- Edge chips -->
+          <g class="nk-capgroup" data-cap-a="l1" data-cap-b="l2">
+            <rect class="nk-chip" x="270" y="179" width="112" height="17" rx="4"/>
+            <text class="nk-cap" x="326" y="191" text-anchor="middle">锁定模块后搜字面</text>
+          </g>
+          <g class="nk-capgroup" data-cap-a="l2" data-cap-b="l3">
+            <rect class="nk-chip" x="270" y="279" width="112" height="17" rx="4"/>
+            <text class="nk-cap" x="326" y="291" text-anchor="middle">高频词改查引用链</text>
+          </g>
+          <g class="nk-capgroup" data-cap-a="l3" data-cap-b="slice">
+            <rect class="nk-chip" x="270" y="382" width="96" height="17" rx="4"/>
+            <text class="nk-cap" x="318" y="394" text-anchor="middle">命中精确行号</text>
+          </g>
+          <g class="nk-capgroup" data-cap-a="rag1" data-cap-b="l1">
+            <rect class="nk-chip" x="504" y="131" width="80" height="17" rx="4"/>
+            <text class="nk-cap" x="544" y="143" text-anchor="middle">仅做候选提示</text>
+          </g>
+
+          <!-- Nodes -->
+          <g class="nk-node nk-node--solid" data-node="query" style="--i:0">
+            <rect x="178" y="20" width="160" height="36" rx="18"/>
+            <text class="nk-pill" x="258" y="42" text-anchor="middle">LOCATE TARGET</text>
+          </g>
+
+          <g class="nk-node nk-node--slate" data-node="l1" style="--i:1">
+            <rect x="54" y="112" width="408" height="56" rx="10"/>
+            <text class="nk-tag" x="258" y="132" text-anchor="middle">L1 · STRUCTURAL MAP（宏观导航）</text>
+            <text class="nk-label" x="258" y="151" text-anchor="middle">AGENTS.md 入口地图 + Tree-sitter Repo Map</text>
+          </g>
+
+          <g class="nk-node nk-node--olive" data-node="l2" style="--i:2">
+            <rect x="54" y="212" width="408" height="56" rx="10"/>
+            <text class="nk-tag" x="258" y="232" text-anchor="middle">L2 · LEXICAL SEARCH（词法精确）</text>
+            <text class="nk-label" x="258" y="251" text-anchor="middle">git grep / ripgrep · 零索引跳过忽略目录</text>
+          </g>
+
+          <g class="nk-node" data-node="l3" style="--i:3">
+            <rect x="54" y="312" width="408" height="56" rx="10"/>
+            <text class="nk-tag" x="258" y="332" text-anchor="middle">L3 · SEMANTIC GRAPH（语义图谱）</text>
+            <text class="nk-label" x="258" y="351" text-anchor="middle">LSP Definition / References + AST 解析</text>
+          </g>
+
+          <g class="nk-node nk-node--accent" data-node="slice" style="--i:4">
+            <rect x="138" y="414" width="240" height="36" rx="18"/>
+            <text class="nk-pill" x="258" y="436" text-anchor="middle">SLICE READ · 局部切片读取</text>
+          </g>
+
+          <!-- RAG boundary nodes -->
+          <g class="nk-node nk-node--ghost" data-node="rag1" style="--i:2">
+            <rect x="618" y="112" width="248" height="56" rx="10"/>
+            <text class="nk-tag" x="742" y="132" text-anchor="middle">LIMIT 01 · 语义模糊</text>
+            <text class="nk-label" x="742" y="151" text-anchor="middle">易混入相似的历史废弃代码</text>
+          </g>
+          <g class="nk-node nk-node--ghost" data-node="rag2" style="--i:3">
+            <rect x="618" y="212" width="248" height="56" rx="10"/>
+            <text class="nk-tag" x="742" y="232" text-anchor="middle">LIMIT 02 · 索引陈旧</text>
+            <text class="nk-label" x="742" y="251" text-anchor="middle">代码高频改动导致向量滞后</text>
+          </g>
+          <g class="nk-node nk-node--ghost" data-node="rag3" style="--i:4">
+            <rect x="618" y="312" width="248" height="56" rx="10"/>
+            <text class="nk-tag" x="742" y="332" text-anchor="middle">ROLE · 正确角色</text>
+            <text class="nk-label" x="742" y="351" text-anchor="middle">仅作超大型仓库的模糊初筛</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Fig. 03 -->
+    <section class="stage">
+      <div class="figcap">
+        <span>Fig. 03 — 分层验证闭环与读取深度边界</span>
+        <span>LR · 回边快验 &amp; 防隧道视野决策矩阵</span>
+      </div>
+      <div class="plate">
+        <svg class="chart" id="chart-c" viewBox="0 0 960 430" role="img" aria-labelledby="tc">
+          <title id="tc">分层验证闭环与防隧道视野的三档读取边界</title>
+
+          <!-- Section A header -->
+          <text class="nk-cluster-label" x="24" y="20">A · 分层验证闭环（TIERED VERIFICATION LOOP）</text>
+
+          <!-- Section A edges -->
+          <path class="nk-edge" data-edge data-a="patch" data-b="v1" pathLength="1" style="--i:1" d="M 180 76 H 216" marker-end="url(#ar-ink)"/>
+          <path class="nk-edge" data-edge data-a="v1" data-b="gate" pathLength="1" style="--i:2" d="M 390 76 H 422" marker-end="url(#ar-ink)"/>
+          <path class="nk-edge" data-edge data-a="gate" data-b="v2" pathLength="1" style="--i:3" d="M 524 76 H 584" marker-end="url(#ar-ink)"/>
+          <path class="nk-edge" data-edge data-a="v2" data-b="v3" pathLength="1" style="--i:4" d="M 748 76 H 784" marker-end="url(#ar-ink)"/>
+          <path class="nk-edge nk-edge--accent" data-edge data-a="gate" data-b="patch" pathLength="1" style="--i:3" d="M 476 114 C 476 164, 420 170, 289 170 C 158 170, 102 164, 102 106" marker-end="url(#ar-clay)"/>
+
+          <!-- Section A chips -->
+          <g class="nk-capgroup" data-cap-a="gate" data-cap-b="v2">
+            <rect class="nk-chip" x="536" y="67" width="36" height="17" rx="4"/>
+            <text class="nk-cap" x="554" y="79" text-anchor="middle">PASS</text>
+          </g>
+          <g class="nk-capgroup" data-cap-a="gate" data-cap-b="patch">
+            <rect class="nk-chip" x="186" y="161" width="206" height="18" rx="4"/>
+            <text class="nk-cap nk-cap--clay" x="289" y="173.5" text-anchor="middle">FAIL · 秒级回退修正，不跑全构建</text>
+          </g>
+
+          <!-- Section A nodes -->
+          <g class="nk-node nk-node--solid" data-node="patch" style="--i:0">
+            <rect x="24" y="50" width="156" height="52" rx="10"/>
+            <text class="nk-tag" x="102" y="70" text-anchor="middle">PATCH</text>
+            <text class="nk-label" x="102" y="87" text-anchor="middle">局部锚点替换</text>
+          </g>
+          <g class="nk-node nk-node--olive" data-node="v1" style="--i:1">
+            <rect x="220" y="50" width="170" height="52" rx="10"/>
+            <text class="nk-tag" x="305" y="70" text-anchor="middle">L1 · FAST CHECK</text>
+            <text class="nk-label" x="305" y="87" text-anchor="middle">单文件编译 / 单测</text>
+          </g>
+          <g class="nk-node" data-node="gate" style="--i:2">
+            <polygon points="476,38 524,76 476,114 428,76"/>
+            <text class="nk-label" x="476" y="80.5" text-anchor="middle">通过?</text>
+          </g>
+          <g class="nk-node nk-node--slate" data-node="v2" style="--i:3">
+            <rect x="588" y="50" width="160" height="52" rx="10"/>
+            <text class="nk-tag" x="668" y="70" text-anchor="middle">L2 · MODULE</text>
+            <text class="nk-label" x="668" y="87" text-anchor="middle">类型与关联测试</text>
+          </g>
+          <g class="nk-node nk-node--accent" data-node="v3" style="--i:4">
+            <rect x="788" y="50" width="148" height="52" rx="10"/>
+            <text class="nk-tag" x="862" y="70" text-anchor="middle">L3 · PRE-MERGE</text>
+            <text class="nk-label" x="862" y="87" text-anchor="middle">全量构建与审计</text>
+          </g>
+
+          <!-- Divider -->
+          <line class="nk-rule" x1="24" y1="206" x2="936" y2="206"/>
+
+          <!-- Section B header -->
+          <text class="nk-cluster-label" x="24" y="234">B · 防止“隧道视野”的三档读取边界（READ DEPTH DECISION MATRIX）</text>
+
+          <!-- Section B Tier cards -->
+          <g class="nk-node nk-node--olive" data-node="tier1" style="--i:5">
+            <rect x="24" y="252" width="284" height="156" rx="10"/>
+            <text class="nk-tag" x="166" y="276" text-anchor="middle">TIER 1 · 声明式孤立改动</text>
+            <text class="nk-label" x="166" y="298" text-anchor="middle">开关 · 文案 · 样式 Token</text>
+            <line class="nk-rule" x1="48" y1="314" x2="284" y2="314"/>
+            <text class="nk-sub" x="166" y="340" text-anchor="middle">读取：grep + 40 行局部切片</text>
+            <text class="nk-sub" x="166" y="366" text-anchor="middle">校验：L1 单文件编译 / 语法检查</text>
+            <text class="nk-tag" x="166" y="390" text-anchor="middle">RISK · LOW</text>
+          </g>
+
+          <g class="nk-node nk-node--slate" data-node="tier2" style="--i:6">
+            <rect x="338" y="252" width="284" height="156" rx="10"/>
+            <text class="nk-tag" x="480" y="276" text-anchor="middle">TIER 2 · 单模块行为改动</text>
+            <text class="nk-label" x="480" y="298" text-anchor="middle">组件状态机 · 表单校验逻辑</text>
+            <line class="nk-rule" x1="362" y1="314" x2="598" y2="314"/>
+            <text class="nk-sub" x="480" y="340" text-anchor="middle">读取：完整文件 + 直接调用契约</text>
+            <text class="nk-sub" x="480" y="366" text-anchor="middle">校验：L1 + L2 模块单测与类型</text>
+            <text class="nk-tag" x="480" y="390" text-anchor="middle">RISK · MEDIUM</text>
+          </g>
+
+          <g class="nk-node" data-node="tier3" style="--i:7">
+            <rect x="652" y="252" width="284" height="156" rx="10"/>
+            <text class="nk-tag" x="794" y="276" text-anchor="middle">TIER 3 · 跨模块契约改动</text>
+            <text class="nk-label" x="794" y="298" text-anchor="middle">共享状态 · Schema · 生命周期</text>
+            <line class="nk-rule" x1="676" y1="314" x2="912" y2="314"/>
+            <text class="nk-sub" x="794" y="340" text-anchor="middle">读取：LSP 拉全引用与核心不变量</text>
+            <text class="nk-sub" x="794" y="366" text-anchor="middle">校验：L2 + L3 集成测试与全构建</text>
+            <text class="nk-tag" x="794" y="390" text-anchor="middle">RISK · HIGH · 禁止盲目省读</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <footer class="colophon">
+      <span>RENDERED WITH INKFLOW VISUAL LANGUAGE · PAPER / NIGHT</span>
+      <span>HOVER ANY NODE TO ISOLATE ADJACENCY</span>
+    </footer>
+  </div>
+
+  <script>
+    document.querySelectorAll('.chart').forEach((chart) => {
+      const edges = Array.from(chart.querySelectorAll('[data-edge]'));
+      const caps = Array.from(chart.querySelectorAll('.nk-capgroup'));
+      const lit = new Set();
+      const litNode = (id) => {
+        const el = chart.querySelector('[data-node="' + id + '"]');
+        if (el) { el.classList.add('nk-lit'); lit.add(el); }
+      };
+      const clear = () => {
+        chart.classList.remove('is-focus');
+        lit.forEach((el) => el.classList.remove('nk-lit'));
+        lit.clear();
+      };
+      const highlight = (id) => {
+        clear();
+        chart.classList.add('is-focus');
+        litNode(id);
+        edges.forEach((edge) => {
+          if (edge.dataset.a === id || edge.dataset.b === id) {
+            edge.classList.add('nk-lit');
+            lit.add(edge);
+            litNode(edge.dataset.a === id ? edge.dataset.b : edge.dataset.a);
+          }
+        });
+        caps.forEach((cap) => {
+          if (cap.dataset.capA === id || cap.dataset.capB === id) {
+            cap.classList.add('nk-lit');
+            lit.add(cap);
+          }
+        });
+      };
+      chart.querySelectorAll('[data-node]').forEach((node) => {
+        node.addEventListener('pointerenter', () => highlight(node.dataset.node));
+      });
+      chart.addEventListener('pointerleave', clear);
+    });
+
+    const root = document.documentElement;
+    const bp = document.getElementById('t-paper');
+    const bn = document.getElementById('t-night');
+    const setTheme = (t) => {
+      root.dataset.theme = t;
+      bp.setAttribute('aria-pressed', String(t === 'paper'));
+      bn.setAttribute('aria-pressed', String(t === 'night'));
+    };
+    bp.addEventListener('click', () => setTheme('paper'));
+    bn.addEventListener('click', () => setTheme('night'));
+  </script>
+</body>
+</html>

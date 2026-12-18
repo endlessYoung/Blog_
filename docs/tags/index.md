@@ -6,7 +6,7 @@ hideArticleMeta: true
 
 # 标签
 
-共 **26** 个核心标签（收录 3 篇及以上文章），覆盖 **251** 篇文章：
+共 **26** 个核心标签（收录 3 篇及以上文章），覆盖 **252** 篇文章：
 
 - [android（154）](/tags/android/)
 - [kotlin（33）](/tags/kotlin/)
@@ -18,9 +18,9 @@ hideArticleMeta: true
 - [Activity（6）](/tags/Activity/)
 - [RecyclerView（6）](/tags/RecyclerView/)
 - [数据结构和算法（5）](/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E5%92%8C%E7%AE%97%E6%B3%95/)
+- [agent（5）](/tags/agent/)
 - [Framework（5）](/tags/Framework/)
 - [并发（4）](/tags/%E5%B9%B6%E5%8F%91/)
-- [agent（4）](/tags/agent/)
 - [App（4）](/tags/App/)
 - [Binder（4）](/tags/Binder/)
 - [Handler（4）](/tags/Handler/)

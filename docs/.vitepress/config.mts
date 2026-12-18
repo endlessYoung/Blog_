@@ -1248,6 +1248,7 @@ html:not(.dark) {
             { text: '可观测性', link: '/Agent/可观测性' },
             { text: 'Agent 安全', link: '/Agent/Agent安全' },
             { text: 'Context Engineering 与上下文压缩实战', link: '/Agent/AgentContextEngineering与上下文压缩实战' },
+            { text: 'Coding Agent 快速定位与修改实战', link: '/Agent/CodingAgent快速定位与修改实战' },
           ],
         },
       ],
