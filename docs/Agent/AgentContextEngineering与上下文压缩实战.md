@@ -69,11 +69,7 @@ Transformer 自回归推理分为 **Prefill（预填充）** 与 **Decode（逐 
 
 为了让前缀命中率在多轮执行中保持稳定，可以将单次请求上下文固定拆分为三段：
 
-```mermaid
-flowchart LR
-    A["1. 静态前缀层: 固定 Tool Schema + System 规则 + 项目规范"] --> B["2. 会话稳定层 (Append-Only): 已固化历史消息 + 缓存断点"]
-    B --> C["3. 动态后缀层: 实时时间 + 本轮检索片段 + 最新用户输入"]
-```
+<InkflowDiagram id="agent-context-layers" />
 
 只有把变化频率最低的内容放在最前方，把每轮都会变的上下文压在最末尾，前面的静态层和已提交历史层才能持续命中缓存。
 
@@ -278,12 +274,7 @@ class ContextBudgetManager:
 
 **Subagent 上下文隔离**解决的正是这个问题：
 
-```mermaid
-flowchart TB
-    Main["主 Agent (高信噪比决策上下文)"] -->|"下发明确调研边界与输出 Schema"| Sub["Subagent (独立沙箱上下文)"]
-    Sub -->|"多轮 grep / 读文件 / 试错 (过程噪音隔离在内)"| Sub
-    Sub -->|"仅返回: 结论 + 关键文件行号 + 证据片段"| Main
-```
+<InkflowDiagram id="agent-subagent-isolation" />
 
 主 Agent 把“摸排某个模块调用链”委派给拥有独立上下文窗口的 Subagent。Subagent 内部可以消耗 40,000 个 Token 去翻阅源码和日志，任务结束时只向主 Agent 返回一份 400 Token 的结构化结论（文件路径、符号名、关键行为和未决疑问）。主 Agent 既拿到了精确证据，又完全没有被探索过程中的中间垃圾污染自己的前缀缓存。
 

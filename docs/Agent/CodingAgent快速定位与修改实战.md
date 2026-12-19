@@ -24,7 +24,7 @@ created: 2026-12-18
 
 一次标准的 Coding Agent 任务由四个阶段串成循环：**定位（Locate）→ 采样读取（Read）→ 局部编辑（Patch）→ 验证反馈（Verify）**。多数团队直觉上以为“多读一个 800 行文件顶多浪费一次输入费用”，但在多轮工具循环里，定位阶段的冗余读取会产生两层叠加税。
 
-![AI 代码定位的两条路径：盲扫膨胀与渐进收敛对比](./assets/coding-agent-localization/blind-walk-vs-progressive-narrowing.svg)
+<InkflowDiagram id="coding-agent-paths" />
 
 ### 1.1 多轮前缀复利税与注意力稀释
 
@@ -146,7 +146,7 @@ export const UI_FEATURES = {
 
 普林斯顿团队在 **SWE-agent**（NeurIPS 2024）中提出的 **ACI（Agent-Computer Interface）** 揭示了一个关键事实：在底层 LLM 完全不变的前提下，仅仅把原始 Linux 命令封装成面向模型特性的“分页窗口浏览 + 摘要式搜索 + 语法检查兜底编辑”接口，SWE-bench 解决率就能产生数量级跃升。随后 **Agentless**（Xia et al., 2024）进一步证明：把无约束的自由循环改成严格的**层级定位（文件级 → 类/函数级 → 精确编辑行）**，在许多缺陷修复任务上能用低得多的成本获得更高的定位精度。
 
-![代码定位三层检索原语与向量 RAG 适用边界](./assets/coding-agent-localization/code-retrieval-funnel.svg)
+<InkflowDiagram id="coding-agent-funnel" />
 
 ### 3.1 为什么代码精准定位里 `ripgrep` 经常打赢向量 RAG？
 
@@ -184,7 +184,7 @@ export const UI_FEATURES = {
 
 快速找到第 281 行只是上半场；真正拖垮开发体验的，常常是下半场的两类返工：**补丁格式错位导致重写整个文件**，以及**每改两行就跑一次耗时一分钟的全量构建**。
 
-![分层验证闭环与防隧道视野的三档读取边界](./assets/coding-agent-localization/edit-verify-loop-matrix.svg)
+<InkflowDiagram id="coding-agent-verify" />
 
 ### 4.1 编辑原语取舍：为什么局部锚点替换优于全文件重写与纯行号 Diff
 

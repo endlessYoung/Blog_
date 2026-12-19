@@ -35,17 +35,7 @@ created: 2026-12-06
 
 `JobSupport` 内部的典型状态流转如下：
 
-```mermaid
-stateDiagram-v2
-    [*] --> New: "CoroutineStart.LAZY 创建"
-    [*] --> Active: "默认立即启动"
-    New --> Active: "start() / join()"
-    Active --> Completing: "自身协程体执行完毕 (等待子 Job)"
-    Completing --> Completed: "全部子 Job 完成"
-    Active --> Cancelling: "cancel() 或子协程未捕获异常"
-    Completing --> Cancelling: "子协程未捕获异常"
-    Cancelling --> Cancelled: "全部子 Job 结束并完成清理"
-```
+<InkflowDiagram id="kotlin-job-lifecycle" />
 
 ::: info 为什么 `Completing` 阶段仍可能转为 `Cancelling`
 很多开发者误以为父协程的 lambda 执行到末尾大括号就结束了。实际上，只要还有子协程处于 `Active`，父 `Job` 就一直处于 `Completing` 状态。若某个子协程在此时抛出未捕获异常，父 `Job` 依然会被拉入 `Cancelling`，并取消其他尚未结束的兄弟协程。
@@ -257,25 +247,7 @@ suspend fun Call.awaitResponse(): Response =
 
 先看两种父节点在收到子协程异常时的决策差异：
 
-```mermaid
-flowchart TD
-    subgraph Normal["普通 Job / coroutineScope"]
-        P1["父 Job (Active)"]
-        C1["子协程 A: 正常执行"]
-        C2["子协程 B: 抛出 IOException"]
-        C2 -->|"1. childCancelled(IOException) 返回 true"| P1
-        P1 -->|"2. 取消自身及兄弟 A"| C1
-        P1 -->|"3. 等 A/B 收尾后向上抛出或交给根处理器"| H1["调用方 / 根 CEH"]
-    end
-
-    subgraph Supervisor["SupervisorJob / supervisorScope"]
-        P2["SupervisorJob (Active)"]
-        S1["子协程 A: 继续正常运行"]
-        S2["子协程 B: 抛出 IOException"]
-        S2 -->|"1. childCancelled() 返回 false (不向上取消)"| P2
-        S2 -->|"2. 子协程 B 作为独立异常根自行处理"| H2["子协程自身的 CEH 或 Deferred.await()"]
-    end
-```
+<InkflowDiagram id="kotlin-job-vs-supervisor" />
 
 核心区别就在于父 `Job` 的 `childCancelled(cause: Throwable): Boolean` 方法：
 

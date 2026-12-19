@@ -4,7 +4,8 @@ import { useData, useRoute, useRouter, withBase } from 'vitepress'
 import { prefetchKatex, prefetchPage } from '../reading/prefetch'
 import { provideAnimatedAppearanceToggle } from '../appearanceTransition'
 import { initImageViewer } from '../imageViewer'
-import { initMermaid } from '../mermaid'
+// 原 Mermaid 客户端渲染入口已停用（正文图表统一改为可交互 InkflowDiagram）
+// import { initMermaid } from '../mermaid'
 import { bindCatalogTransitions } from '../manual/motion'
 import { applyWorld } from '../reading/world'
 import { normPath } from '../reading/catalog'
@@ -131,7 +132,7 @@ onMounted(() => {
   window.addEventListener('scroll', onScroll, { passive: true })
   window.addEventListener('keydown', onKey)
   window.addEventListener('pointerover', onPointerOver, { passive: true })
-  nextTick(() => initMermaid())
+  // nextTick(() => initMermaid())
   const idle = window.requestIdleCallback || ((cb: () => void) => window.setTimeout(cb, 1))
   idle(() => { if (isHome.value) prefetchKatex() })
 })
@@ -152,7 +153,7 @@ watch(() => route.path, (to, from) => {
   nextTick(() => {
     const saved = scrollPositions[route.path]
     window.scrollTo(0, saved !== undefined ? saved : 0)
-    initMermaid()
+    // initMermaid()
   })
 })
 </script>

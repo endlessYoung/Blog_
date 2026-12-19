@@ -83,16 +83,7 @@ if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
 
 每次窗口首次附着（`ViewRootImpl.dispatchApplyInsets`）或系统栏、软键盘状态发生变化时，`WindowInsets` 会从 `DecorView` 开始递归调用 `ViewGroup.dispatchApplyWindowInsets(insets)`，逐层传递给子 View。
 
-```mermaid
-flowchart TD
-    A["ViewRootImpl.dispatchApplyInsets"] --> B["DecorView.dispatchApplyWindowInsets"]
-    B --> C["Root ViewGroup"]
-    C --> D["子视图 A: TopToolbar"]
-    C --> E["子视图 B: BottomBar / FragmentContainer"]
-    D -->|"返回 CONSUMED"| F{"系统版本分界"}
-    F -->|"API <= 29: 停止向后续兄弟分发"| G["子视图 B 收不到 WindowInsets"]
-    F -->|"API >= 30: 每个子视图独立接收副本"| H["子视图 B 正常收到原始 WindowInsets"]
-```
+<InkflowDiagram id="android-window-insets-dispatch" />
 
 在这个分发模型中，`OnApplyWindowInsetsListener` 的返回值具有决定性语义：
 

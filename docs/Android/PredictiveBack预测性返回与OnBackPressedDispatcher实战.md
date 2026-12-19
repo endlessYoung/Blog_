@@ -57,15 +57,7 @@ created: 2026-12-01
 
 从 `androidx.activity:activity:1.6.0` 开始，`OnBackPressedDispatcher` 在 API 33+ 设备上通过内部方法 `updateBackInvokedCallbackState()` 与窗口的 `OnBackInvokedDispatcher` 保持同步，整体流转如下：
 
-```mermaid
-flowchart LR
-    A["新增 / 移除回调或切换 isEnabled"] --> B["OnBackPressedDispatcher 计算 hasEnabledCallbacks()"]
-    B --> C{"是否存在至少一个 enabled 回调?"}
-    C -- "true (且尚未向系统注册)" --> D["向 Window OnBackInvokedDispatcher 注册 PRIORITY_DEFAULT 回调"]
-    C -- "false (且此前已向系统注册)" --> E["从 Window OnBackInvokedDispatcher 注销回调"]
-    D --> F["用户侧滑返回: 走应用内 OnBackPressedCallback 进度与拦截"]
-    E --> G["用户侧滑返回: 系统直接播放回桌面 / 跨 Activity 预览动画"]
-```
+<InkflowDiagram id="android-predictive-back" />
 
 核心逻辑可以概括为：AndroidX 并不会把每个 `OnBackPressedCallback` 一对一注册给系统窗口，而是自己维护一个聚合代理 `OnBackInvokedCallback`（在 Android 14+ 上实际是 `OnBackAnimationCallback`），并以 `OnBackInvokedDispatcher.PRIORITY_DEFAULT` 优先级注册给窗口。
 

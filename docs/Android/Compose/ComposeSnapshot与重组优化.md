@@ -59,14 +59,7 @@ Compose 的组合（Composition）允许在后台线程并发执行，而主线�
 
 整个应用进程共享一个根快照 `GlobalSnapshot`。在后台协程或事件回调中修改状态后，重组并不会在赋值的那一行代码同步发生，而是经过一条异步调度链路：
 
-```mermaid
-flowchart LR
-    A["修改 MutableState.value"] --> B["当前 Snapshot 写入新 StateRecord 并触发 writeObserver"]
-    B --> C["Snapshot.sendApplyNotifications() 或子快照 apply()"]
-    C --> D["GlobalSnapshot 触发已注册的 applyObserver"]
-    D --> E["Recomposer 将读取过该 State 的 RecomposeScope 标记为 invalid"]
-    E --> F["等待下一个 VSYNC 信号到来时执行局部重组"]
-```
+<InkflowDiagram id="compose-snapshot-pipeline" />
 
 在标准 Android 环境中，`AndroidUiDispatcher` 会在合适的时机调用 `Snapshot.sendApplyNotifications()`，将全局快照上累积的变更集合通知给 `Recomposer` 注册的 `applyObserver`。`Recomposer` 根据先前记录的 `StateObject -> Set<RecomposeScopeImpl>` 映射关系，仅把受影响的作用域标脏，等待下一帧 `MonotonicFrameClock` 到来时统一刷新。
 
@@ -149,23 +142,7 @@ inline fun Column(
 
 由于使用了 `inline` 关键字，Kotlin 编译器在编译时会把 `Column` 的函数体连同 `content` Lambda 直接平铺内联进调用方 `ProfileScreen` 的字节码中。**`inline` 函数不会生成独立的可重启 `RecomposeScope`**。因此，在 `Column` 内部读取 `scrollProgress` 的操作，直接归属到了外层非内联函数 `ProfileScreen` 的作用域上。
 
-```mermaid
-flowchart TD
-    subgraph Wrong["内联容器陷阱：直接读取 State"]
-        S1["ProfileScreen (RecomposeScope)"] --> C1["inline Column (无独立 Scope)"]
-        C1 --> H1["HeavyAvatarHeader"]
-        C1 --> T1["Text(scrollProgress) 读取状态"]
-        C1 --> B1["ArticleBodyList"]
-    end
-
-    subgraph Right["作用域下沉：封装独立非 inline 组件"]
-        S2["ProfileScreen (RecomposeScope)"] --> C2["inline Column"]
-        C2 --> H2["HeavyAvatarHeader"]
-        C2 --> P2["ProgressBadge { scrollProgress } (独立 RecomposeScope)"]
-        P2 --> T2["Text(...) 仅在此处读取 State"]
-        C2 --> B2["ArticleBodyList"]
-    end
-```
+<InkflowDiagram id="compose-recompose-scope-sink" />
 
 解决方式非常直接：把状态读取下沉到一个**独立的小粒度非 `inline` Composable 函数**中，或者通过 Lambda 延迟读取，让 `ProfileScreen` 自身不再触碰 `scrollProgress.value`：
 

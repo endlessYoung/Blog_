@@ -1,0 +1,930 @@
+/* ============================================================
+   inkflow · canonical design tokens & SVG visual language
+   Synced with endlessYoung/inkflow (paper / night)
+   ============================================================ */
+
+.ik-stage {
+  --ik-bg: #f2efe7;
+  --ik-plate: #fbf9f4;
+  --ik-node: #fffdf9;
+
+  --ik-ink-1: #1f1d18;
+  --ik-ink-2: #4a463d;
+  --ik-ink-3: #6c675b;
+  --ik-ink-inverse: #fbf9f4;
+
+  --ik-line: rgba(35, 33, 28, 0.18);
+  --ik-line-strong: rgba(35, 33, 28, 0.42);
+  --ik-grid-dot: rgba(35, 33, 28, 0.1);
+
+  --ik-clay: #c4674a;
+  --ik-olive: #6e7d4f;
+  --ik-slate: #5b7595;
+  --ik-plum: #8e6584;
+
+  --ik-clay-tint: rgba(196, 103, 74, 0.1);
+  --ik-olive-tint: rgba(110, 125, 79, 0.1);
+  --ik-slate-tint: rgba(91, 117, 149, 0.1);
+  --ik-plum-tint: rgba(142, 101, 132, 0.1);
+
+  --ik-serif: 'Source Serif 4', 'Songti SC', Georgia, serif;
+  --ik-sans: 'Inter', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', system-ui, sans-serif;
+  --ik-mono: 'JetBrains Mono', 'Cascadia Code', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', ui-monospace, monospace;
+
+  --ik-radius-node: 10px;
+  --ik-radius-plate: 14px;
+  --ik-stroke: 1.25px;
+
+  --ik-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ik-tick: 220ms;
+  --ik-in-node: 700ms;
+  --ik-in-edge: 650ms;
+  --ik-stagger: 90ms;
+
+  position: relative;
+  margin: 28px 0;
+  color: var(--ik-ink-1);
+  font-family: var(--ik-sans);
+}
+
+.ik-stage[data-ik-theme='night'] {
+  --ik-bg: #121211;
+  --ik-plate: #1a1917;
+  --ik-node: #201f1c;
+
+  --ik-ink-1: #f2efe7;
+  --ik-ink-2: #cfc9bd;
+  --ik-ink-3: #b0aa9e;
+  --ik-ink-inverse: #1a1917;
+
+  --ik-line: rgba(234, 231, 223, 0.16);
+  --ik-line-strong: rgba(234, 231, 223, 0.38);
+  --ik-grid-dot: rgba(234, 231, 223, 0.08);
+
+  --ik-clay: #d98a6c;
+  --ik-olive: #9daf7e;
+  --ik-slate: #8fa8c8;
+  --ik-plum: #b98cae;
+
+  --ik-clay-tint: rgba(217, 138, 108, 0.12);
+  --ik-olive-tint: rgba(157, 175, 126, 0.12);
+  --ik-slate-tint: rgba(143, 168, 200, 0.12);
+  --ik-plum-tint: rgba(185, 140, 174, 0.12);
+}
+
+/* Editorial figcap header */
+.ik-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--man-line, var(--ik-line));
+}
+
+.ik-caption {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  min-width: 0;
+  font: 500 11px/1.4 var(--ik-mono);
+  letter-spacing: 0.08em;
+  color: var(--man-fg-3, var(--ik-ink-3));
+}
+
+.ik-fig-num {
+  color: var(--accent, var(--ik-clay));
+  text-transform: uppercase;
+}
+
+.ik-fig-title {
+  color: var(--man-fg, var(--ik-ink-1));
+  font-family: var(--ik-sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.ik-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.ik-meta {
+  font: 500 10px/1 var(--ik-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--man-fg-3, var(--ik-ink-3));
+}
+
+.ik-toggle {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--ik-line);
+  border-radius: 999px;
+  background: var(--ik-plate);
+  gap: 2px;
+  transition: background 280ms var(--ik-ease), border-color 280ms var(--ik-ease);
+}
+
+.ik-toggle button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ik-ink-2);
+  font: 500 9.5px/1 var(--ik-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background var(--ik-tick) var(--ik-ease), color var(--ik-tick) var(--ik-ease);
+}
+
+.ik-toggle button[aria-pressed='true'] {
+  background: var(--ik-ink-1);
+  color: var(--ik-ink-inverse);
+}
+
+.ik-export-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 25px;
+  padding: 0 9px;
+  border: 1px solid var(--ik-line);
+  border-radius: 999px;
+  background: var(--ik-plate);
+  color: var(--ik-ink-2);
+  font: 500 9.5px/1 var(--ik-mono);
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: border-color var(--ik-tick) var(--ik-ease), color var(--ik-tick) var(--ik-ease), background var(--ik-tick) var(--ik-ease);
+}
+
+.ik-export-btn:hover {
+  border-color: var(--ik-line-strong);
+  color: var(--ik-ink-1);
+}
+
+/* Plate card */
+.ik-plate {
+  position: relative;
+  background: var(--ik-plate);
+  border: 1px solid var(--ik-line);
+  border-radius: var(--ik-radius-plate);
+  padding: 18px 12px 16px;
+  background-image: radial-gradient(var(--ik-grid-dot) 1px, transparent 1px);
+  background-size: 18px 18px;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ik-plate svg.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ik-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  font: 500 10px/1.4 var(--ik-mono);
+  letter-spacing: 0.06em;
+  color: var(--man-fg-3, var(--ik-ink-3));
+}
+
+/* ============================================================
+   inkflow SVG visual language (§8 & §9)
+   ============================================================ */
+.ik-plate .nk-node {
+  cursor: pointer;
+}
+
+.ik-plate .nk-node rect,
+.ik-plate .nk-node polygon,
+.ik-plate .nk-node circle {
+  fill: var(--ik-node);
+  stroke: var(--ik-line-strong);
+  stroke-width: var(--ik-stroke);
+}
+
+.ik-plate .nk-node--solid rect,
+.ik-plate .nk-node--solid circle {
+  fill: var(--ik-ink-1);
+  stroke: var(--ik-ink-1);
+}
+
+.ik-plate .nk-node--accent rect,
+.ik-plate .nk-node--accent circle {
+  fill: var(--ik-clay);
+  stroke: var(--ik-clay);
+}
+
+.ik-plate .nk-node--olive rect,
+.ik-plate .nk-node--olive polygon {
+  fill: var(--ik-olive-tint);
+  stroke: var(--ik-olive);
+}
+
+.ik-plate .nk-node--slate rect,
+.ik-plate .nk-node--slate polygon {
+  fill: var(--ik-slate-tint);
+  stroke: var(--ik-slate);
+}
+
+.ik-plate .nk-node--plum rect,
+.ik-plate .nk-node--plum polygon {
+  fill: var(--ik-plum-tint);
+  stroke: var(--ik-plum);
+}
+
+.ik-plate .nk-node--ghost rect,
+.ik-plate .nk-node--ghost polygon,
+.ik-plate .nk-node--ghost circle {
+  fill: transparent;
+  stroke: var(--ik-line-strong);
+  stroke-dasharray: 4 4;
+}
+
+.ik-plate .nk-tag {
+  font: 600 11px var(--ik-mono);
+  letter-spacing: 0.06em;
+  fill: var(--ik-ink-3);
+  text-transform: uppercase;
+}
+
+.ik-plate .nk-node--accent .nk-tag,
+.ik-plate .nk-node--solid .nk-tag {
+  fill: var(--ik-ink-inverse);
+  opacity: 0.86;
+}
+
+.ik-plate .nk-label {
+  font: 600 14.5px var(--ik-sans);
+  fill: var(--ik-ink-1);
+}
+
+.ik-plate .nk-node--solid .nk-label,
+.ik-plate .nk-node--accent .nk-label {
+  fill: var(--ik-ink-inverse);
+}
+
+.ik-plate .nk-sub {
+  font: 400 13px var(--ik-sans);
+  fill: var(--ik-ink-2);
+}
+
+.ik-plate .nk-node--solid .nk-sub,
+.ik-plate .nk-node--accent .nk-sub {
+  fill: var(--ik-ink-inverse);
+  opacity: 0.9;
+}
+
+.ik-plate .nk-pill {
+  font: 600 12px var(--ik-mono);
+  letter-spacing: 0.08em;
+  fill: var(--ik-ink-inverse);
+  text-transform: uppercase;
+}
+
+.ik-plate .nk-pill--outline {
+  fill: var(--ik-ink-2);
+}
+
+.ik-plate .nk-edge {
+  fill: none;
+  stroke: var(--ik-line-strong);
+  stroke-width: var(--ik-stroke);
+  transition: stroke 0.35s var(--ik-ease), opacity var(--ik-tick) var(--ik-ease);
+}
+
+.ik-plate .nk-edge--accent {
+  stroke: var(--ik-clay);
+  stroke-width: 1.5;
+}
+
+.ik-plate .nk-edge--dashed {
+  stroke-dasharray: 4 4;
+}
+
+.ik-plate .nk-edge--thick {
+  stroke-width: 2;
+}
+
+.ik-plate .nk-edge.nk-lit {
+  stroke: var(--ik-clay);
+}
+
+.ik-plate .nk-note-wire {
+  fill: none;
+  stroke: var(--ik-line);
+  stroke-width: var(--ik-stroke);
+  stroke-dasharray: 4 4;
+}
+
+.ik-plate .nk-note {
+  font: 500 12.5px var(--ik-mono);
+  letter-spacing: 0.02em;
+  fill: var(--ik-ink-2);
+}
+
+.ik-plate .nk-cap {
+  font: 500 11.5px var(--ik-mono);
+  letter-spacing: 0.02em;
+  fill: var(--ik-ink-2);
+}
+
+.ik-plate .nk-cap--clay {
+  fill: var(--ik-clay);
+}
+
+.ik-plate .nk-cap--olive {
+  fill: var(--ik-olive);
+}
+
+.ik-plate .nk-chip {
+  fill: var(--ik-plate);
+}
+
+.ik-plate .nk-cluster rect {
+  fill: transparent;
+  stroke: var(--ik-line);
+  stroke-width: var(--ik-stroke);
+  stroke-dasharray: 5 5;
+}
+
+.ik-plate .nk-cluster-label {
+  font: 600 12px var(--ik-mono);
+  letter-spacing: 0.06em;
+  fill: var(--ik-ink-2);
+  text-transform: uppercase;
+}
+
+.ik-plate .nk-rule {
+  stroke: var(--ik-line);
+  stroke-width: 1;
+}
+
+/* Choreographed entrance triggered when scrolled into view */
+@keyframes ik-nk-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ik-nk-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.ik-plate.is-armed .nk-node {
+  opacity: 0;
+}
+
+.ik-plate.is-armed .nk-edge:not(.nk-edge--dashed) {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.ik-plate.is-armed .nk-edge.nk-edge--dashed {
+  opacity: 0;
+}
+
+.ik-plate.is-revealed .nk-node {
+  animation: ik-nk-in var(--ik-in-node) var(--ik-ease) both;
+  animation-delay: calc(100ms + var(--i, 0) * var(--ik-stagger));
+}
+
+.ik-plate.is-revealed .nk-edge:not(.nk-edge--dashed) {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: ik-nk-draw var(--ik-in-edge) var(--ik-ease) both;
+  animation-delay: calc(80ms + var(--i, 0) * var(--ik-stagger));
+}
+
+.ik-plate.is-revealed .nk-edge.nk-edge--dashed {
+  animation: ik-nk-in var(--ik-in-edge) var(--ik-ease) both;
+  animation-delay: calc(80ms + var(--i, 0) * var(--ik-stagger));
+}
+
+.ik-plate .nk-node,
+.ik-plate .nk-edge,
+.ik-plate .nk-capgroup {
+  transition: opacity var(--ik-tick) var(--ik-ease), stroke 0.35s var(--ik-ease);
+}
+
+.ik-plate .chart.is-focus .nk-node:not(.nk-lit),
+.ik-plate .chart.is-focus .nk-edge:not(.nk-lit),
+.ik-plate .chart.is-focus .nk-capgroup:not(.nk-lit) {
+  opacity: 0.22;
+}
+
+/* Right-click context menu (Teleported to body) */
+.ik-ctx-menu {
+  position: fixed;
+  z-index: 2147483200;
+  min-width: 216px;
+  padding: 6px;
+  border-radius: 10px;
+  border: 1px solid rgba(35, 33, 28, 0.18);
+  background: #fbf9f4;
+  color: #23211c;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16), 0 2px 6px rgba(0, 0, 0, 0.08);
+  font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei UI', system-ui, sans-serif;
+  user-select: none;
+}
+
+.ik-ctx-menu[data-ik-theme='night'] {
+  border-color: rgba(234, 231, 223, 0.18);
+  background: #201f1c;
+  color: #eae7df;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48), 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.ik-ctx-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background 140ms ease;
+}
+
+.ik-ctx-item:hover:not(:disabled) {
+  background: rgba(196, 103, 74, 0.12);
+}
+
+.ik-ctx-item:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.ik-ctx-tag {
+  font: 500 10px/1 'JetBrains Mono', ui-monospace, monospace;
+  letter-spacing: 0.06em;
+  opacity: 0.62;
+  text-transform: uppercase;
+}
+
+.ik-ctx-sep {
+  height: 1px;
+  margin: 5px 4px;
+  background: rgba(138, 133, 120, 0.24);
+}
+
+/* Inline status toast */
+.ik-toast {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  z-index: 4;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--ik-ink-1);
+  color: var(--ik-ink-inverse);
+  font: 500 11px/1.3 var(--ik-mono);
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+.ik-toast-enter-active,
+.ik-toast-leave-active {
+  transition: opacity 200ms var(--ik-ease), transform 200ms var(--ik-ease);
+}
+
+.ik-toast-enter-from,
+.ik-toast-leave-to {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+/* Fullscreen interactive lightbox (isolated from .ik-stage margin/position) */
+.ik-modal {
+  --ik-bg: #f2efe7;
+  --ik-plate: #fbf9f4;
+  --ik-node: #fffdf9;
+  --ik-ink-1: #1f1d18;
+  --ik-ink-2: #4a463d;
+  --ik-ink-3: #6c675b;
+  --ik-ink-inverse: #fbf9f4;
+  --ik-line: rgba(35, 33, 28, 0.18);
+  --ik-line-strong: rgba(35, 33, 28, 0.42);
+  --ik-grid-dot: rgba(35, 33, 28, 0.1);
+  --ik-clay: #c4674a;
+  --ik-olive: #6e7d4f;
+  --ik-slate: #5b7595;
+  --ik-plum: #8e6584;
+  --ik-clay-tint: rgba(196, 103, 74, 0.1);
+  --ik-olive-tint: rgba(110, 125, 79, 0.1);
+  --ik-slate-tint: rgba(91, 117, 149, 0.1);
+  --ik-plum-tint: rgba(142, 101, 132, 0.1);
+  --ik-serif: 'Source Serif 4', 'Songti SC', Georgia, serif;
+  --ik-sans: 'Inter', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', system-ui, sans-serif;
+  --ik-mono: 'JetBrains Mono', 'Cascadia Code', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', ui-monospace, monospace;
+  --ik-stroke: 1.25px;
+  --ik-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ik-tick: 220ms;
+
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  z-index: 2147483150;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(6, 7, 10, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  overscroll-behavior: contain;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ik-modal[data-ik-theme='night'] {
+  --ik-bg: #121211;
+  --ik-plate: #1a1917;
+  --ik-node: #201f1c;
+  --ik-ink-1: #f2efe7;
+  --ik-ink-2: #cfc9bd;
+  --ik-ink-3: #b0aa9e;
+  --ik-ink-inverse: #1a1917;
+  --ik-line: rgba(234, 231, 223, 0.16);
+  --ik-line-strong: rgba(234, 231, 223, 0.38);
+  --ik-grid-dot: rgba(234, 231, 223, 0.08);
+  --ik-clay: #d98a6c;
+  --ik-olive: #9daf7e;
+  --ik-slate: #8fa8c8;
+  --ik-plum: #b98cae;
+  --ik-clay-tint: rgba(217, 138, 108, 0.12);
+  --ik-olive-tint: rgba(157, 175, 126, 0.12);
+  --ik-slate-tint: rgba(143, 168, 200, 0.12);
+  --ik-plum-tint: rgba(185, 140, 174, 0.12);
+}
+
+.ik-dialog {
+  display: flex;
+  flex-direction: column;
+  width: min(1320px, calc(100vw - 48px));
+  height: min(86vh, 860px);
+  border-radius: 20px;
+  border: 1.5px solid rgba(35, 33, 28, 0.28);
+  background: var(--ik-plate);
+  color: var(--ik-ink-1);
+  outline: none;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.42),
+    0 28px 80px rgba(0, 0, 0, 0.56),
+    0 8px 24px rgba(0, 0, 0, 0.30);
+  overflow: hidden;
+}
+
+.ik-modal[data-ik-theme='night'] .ik-dialog {
+  border-color: rgba(234, 231, 223, 0.32);
+  box-shadow:
+    0 0 0 1px rgba(234, 231, 223, 0.10),
+    0 32px 90px rgba(0, 0, 0, 0.78),
+    0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.ik-dialog-head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--ik-line);
+  background: var(--ik-bg);
+}
+
+.ik-dialog-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  font-family: var(--ik-sans);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ik-ink-1);
+}
+
+.ik-dialog-title .ik-fig-num {
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--ik-clay-tint);
+  color: var(--ik-clay);
+  font: 600 11px/1 var(--ik-mono);
+  letter-spacing: 0.08em;
+}
+
+.ik-dialog-hint {
+  margin-left: 4px;
+  font: 500 11px/1 var(--ik-mono);
+  color: var(--ik-ink-3);
+}
+
+.ik-dialog-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ik-dialog-zoom {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border: 1px solid var(--ik-line-strong);
+  border-radius: 999px;
+  background: var(--ik-plate);
+  gap: 2px;
+}
+
+.ik-dialog-zbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 26px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ik-ink-2);
+  font: 500 11px/1 var(--ik-mono);
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.ik-dialog-zbtn:hover {
+  background: var(--ik-clay-tint);
+  color: var(--ik-ink-1);
+}
+
+.ik-dialog-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--ik-line-strong);
+  border-radius: 999px;
+  background: var(--ik-plate);
+  color: var(--ik-ink-1);
+  font: 500 11px/1 var(--ik-mono);
+  cursor: pointer;
+  transition: border-color 120ms ease, color 120ms ease;
+}
+
+.ik-dialog-btn:hover:not(:disabled) {
+  border-color: var(--ik-clay);
+  color: var(--ik-clay);
+}
+
+.ik-dialog-btn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.ik-dialog-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid var(--ik-line-strong);
+  border-radius: 50%;
+  background: var(--ik-plate);
+  color: var(--ik-ink-1);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 120ms ease, color 120ms ease;
+}
+
+.ik-dialog-close:hover {
+  background: var(--ik-clay);
+  border-color: var(--ik-clay);
+  color: var(--ik-ink-inverse);
+}
+
+.ik-dialog-canvas {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 28px;
+  background: var(--ik-plate);
+  background-image: radial-gradient(var(--ik-grid-dot) 1px, transparent 1px);
+  background-size: 18px 18px;
+  cursor: grab;
+  touch-action: none;
+}
+
+.ik-dialog-canvas.is-dragging {
+  cursor: grabbing;
+}
+
+.ik-dialog-viewport {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  transform-origin: center center;
+}
+
+.ik-dialog-viewport svg.chart {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  overflow: visible;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Modal SVG visual rules (mirror .ik-plate rules inside .ik-dialog-canvas) */
+.ik-dialog-canvas .nk-node { cursor: pointer; }
+.ik-dialog-canvas .nk-node rect,
+.ik-dialog-canvas .nk-node polygon,
+.ik-dialog-canvas .nk-node circle { fill: var(--ik-node); stroke: var(--ik-line-strong); stroke-width: var(--ik-stroke); }
+.ik-dialog-canvas .nk-node--solid rect,
+.ik-dialog-canvas .nk-node--solid circle { fill: var(--ik-ink-1); stroke: var(--ik-ink-1); }
+.ik-dialog-canvas .nk-node--accent rect,
+.ik-dialog-canvas .nk-node--accent circle { fill: var(--ik-clay); stroke: var(--ik-clay); }
+.ik-dialog-canvas .nk-node--olive rect,
+.ik-dialog-canvas .nk-node--olive polygon { fill: var(--ik-olive-tint); stroke: var(--ik-olive); }
+.ik-dialog-canvas .nk-node--slate rect,
+.ik-dialog-canvas .nk-node--slate polygon { fill: var(--ik-slate-tint); stroke: var(--ik-slate); }
+.ik-dialog-canvas .nk-node--plum rect,
+.ik-dialog-canvas .nk-node--plum polygon { fill: var(--ik-plum-tint); stroke: var(--ik-plum); }
+.ik-dialog-canvas .nk-node--ghost rect,
+.ik-dialog-canvas .nk-node--ghost polygon,
+.ik-dialog-canvas .nk-node--ghost circle { fill: transparent; stroke: var(--ik-line-strong); stroke-dasharray: 4 4; }
+.ik-dialog-canvas .nk-tag { font: 600 11px var(--ik-mono); letter-spacing: 0.06em; fill: var(--ik-ink-3); text-transform: uppercase; }
+.ik-dialog-canvas .nk-node--accent .nk-tag,
+.ik-dialog-canvas .nk-node--solid .nk-tag { fill: var(--ik-ink-inverse); opacity: 0.86; }
+.ik-dialog-canvas .nk-label { font: 600 14.5px var(--ik-sans); fill: var(--ik-ink-1); }
+.ik-dialog-canvas .nk-node--solid .nk-label,
+.ik-dialog-canvas .nk-node--accent .nk-label { fill: var(--ik-ink-inverse); }
+.ik-dialog-canvas .nk-sub { font: 400 13px var(--ik-sans); fill: var(--ik-ink-2); }
+.ik-dialog-canvas .nk-node--solid .nk-sub,
+.ik-dialog-canvas .nk-node--accent .nk-sub { fill: var(--ik-ink-inverse); opacity: 0.9; }
+.ik-dialog-canvas .nk-pill { font: 600 12px var(--ik-mono); letter-spacing: 0.08em; fill: var(--ik-ink-inverse); text-transform: uppercase; }
+.ik-dialog-canvas .nk-pill--outline { fill: var(--ik-ink-2); }
+.ik-dialog-canvas .nk-edge { fill: none; stroke: var(--ik-line-strong); stroke-width: var(--ik-stroke); transition: stroke 0.35s var(--ik-ease), opacity var(--ik-tick) var(--ik-ease); }
+.ik-dialog-canvas .nk-edge--accent { stroke: var(--ik-clay); stroke-width: 1.5; }
+.ik-dialog-canvas .nk-edge--dashed { stroke-dasharray: 4 4; }
+.ik-dialog-canvas .nk-edge--thick { stroke-width: 2; }
+.ik-dialog-canvas .nk-edge.nk-lit { stroke: var(--ik-clay); }
+.ik-dialog-canvas .nk-note-wire { fill: none; stroke: var(--ik-line); stroke-width: var(--ik-stroke); stroke-dasharray: 4 4; }
+.ik-dialog-canvas .nk-note { font: 500 12.5px var(--ik-mono); letter-spacing: 0.02em; fill: var(--ik-ink-2); }
+.ik-dialog-canvas .nk-cap { font: 500 11.5px var(--ik-mono); letter-spacing: 0.02em; fill: var(--ik-ink-2); }
+.ik-dialog-canvas .nk-cap--clay { fill: var(--ik-clay); }
+.ik-dialog-canvas .nk-cap--olive { fill: var(--ik-olive); }
+.ik-dialog-canvas .nk-chip { fill: var(--ik-plate); }
+.ik-dialog-canvas .nk-cluster rect { fill: transparent; stroke: var(--ik-line); stroke-width: var(--ik-stroke); stroke-dasharray: 5 5; }
+.ik-dialog-canvas .nk-cluster-label { font: 600 12px var(--ik-mono); letter-spacing: 0.06em; fill: var(--ik-ink-2); text-transform: uppercase; }
+.ik-dialog-canvas .nk-rule { stroke: var(--ik-line); stroke-width: 1; }
+.ik-dialog-canvas .nk-node,
+.ik-dialog-canvas .nk-edge,
+.ik-dialog-canvas .nk-capgroup { transition: opacity var(--ik-tick) var(--ik-ease), stroke 0.35s var(--ik-ease); }
+.ik-dialog-canvas .chart.is-focus .nk-node:not(.nk-lit),
+.ik-dialog-canvas .chart.is-focus .nk-edge:not(.nk-lit),
+.ik-dialog-canvas .chart.is-focus .nk-capgroup:not(.nk-lit) { opacity: 0.22; }
+
+.ik-dialog-foot {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 20px;
+  border-top: 1px solid var(--ik-line);
+  background: var(--ik-bg);
+  font: 500 10.5px/1.3 var(--ik-mono);
+  letter-spacing: 0.05em;
+  color: var(--ik-ink-3);
+}
+
+.ik-modal-enter-active,
+.ik-modal-leave-active {
+  transition: opacity 200ms var(--ik-ease);
+}
+
+.ik-modal-enter-active .ik-dialog,
+.ik-modal-leave-active .ik-dialog {
+  transition: transform 220ms var(--ik-ease), opacity 200ms var(--ik-ease);
+}
+
+.ik-modal-enter-from,
+.ik-modal-leave-to {
+  opacity: 0;
+}
+
+.ik-modal-enter-from .ik-dialog,
+.ik-modal-leave-to .ik-dialog {
+  transform: scale(0.96);
+  opacity: 0;
+}
+
+@media (max-width: 720px) {
+  .ik-modal {
+    padding: 12px;
+  }
+  .ik-dialog {
+    width: calc(100vw - 24px);
+    height: 88vh;
+    border-radius: 16px;
+  }
+  .ik-dialog-hint {
+    display: none;
+  }
+  .ik-dialog-head {
+    padding: 12px 14px;
+  }
+  .ik-dialog-canvas {
+    padding: 14px 12px;
+  }
+}
+
+@media (max-width: 720px) {
+  .ik-plate {
+    padding: 18px 12px 16px;
+    border-radius: 12px;
+  }
+  .ik-meta {
+    display: none;
+  }
+  .ik-foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-plate .nk-node,
+  .ik-plate .nk-edge {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+  .ik-plate .nk-edge:not(.nk-edge--dashed) {
+    stroke-dasharray: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
+
+@media print {
+  .ik-toggle,
+  .ik-export-btn,
+  .ik-foot {
+    display: none !important;
+  }
+  .ik-plate .nk-node,
+  .ik-plate .nk-edge {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+  .ik-plate .nk-edge:not(.nk-edge--dashed) {
+    stroke-dasharray: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}

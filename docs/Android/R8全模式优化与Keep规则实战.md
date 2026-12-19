@@ -26,14 +26,7 @@ R8 并不会凭空判断哪些类有用，它以一组**入口点（Entry Points
 2. **各依赖库随 AAR 携带的规则（`consumerProguardFiles`）**：三方库在打包时把自身必需的 Keep 规则打进 AAR 的 `proguard.txt`，宿主构建时会自动合并。
 3. **项目自身的 `proguard-rules.pro` 与默认规则文件**：例如 AGP 提供的 `proguard-android-optimize.txt`。
 
-```mermaid
-flowchart LR
-    A["输入: .class + aapt_rules.txt + consumerProguardFiles"] --> B["1. Tree Shaking 可达性裁剪"]
-    B --> C["2. 全程序优化: 内联 / 类合并 / 去虚拟化"]
-    C --> D["3. 标识符混淆 + 生成 mapping.txt"]
-    D --> E["4. D8 脱糖与 DEX 字节码生成"]
-    E --> F["输出: classes.dex + 诊断报告"]
-```
+<InkflowDiagram id="android-r8-pipeline" />
 
 ### 1.2 全程序优化到底改写了什么
 

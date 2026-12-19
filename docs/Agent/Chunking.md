@@ -139,18 +139,7 @@ Fixed-Size 的问题在于"在哪儿切"完全不管语义。Recursive Chunking 
 2. 如果某个片段超过 Chunk Size，对该片段递归使用下一级分隔符再切
 3. 直到所有片段 ≤ Chunk Size，或到达最低优先级
 
-```Mermaid
-flowchart TD
-    A[输入文本] --> B{用 \n\n 切分}
-    B -->|片段 ≤ chunk_size| C[保留为 Chunk]
-    B -->|片段 > chunk_size| D{用 \n 切分}
-    D -->|片段 ≤ chunk_size| C
-    D -->|片段 > chunk_size| E{用 。切分}
-    E -->|片段 ≤ chunk_size| C
-    E -->|片段 > chunk_size| F[... 逐级下降 ...]
-    F --> G[最终按字符数硬切]
-    G --> C
-```
+<InkflowDiagram id="agent-chunking-recursive" />
 
 | 维度       | 评价                                             |
 | ---------- | ------------------------------------------------ |
@@ -174,17 +163,7 @@ flowchart TD
 3. 计算相邻句子的余弦相似度
 4. 在相似度**骤降**的位置切一刀 —— 那通常就是话题切换点
 
-```Mermaid
-flowchart LR
-    S1[句1: Camera2 架构介绍...] --> E1[向量1]
-    S2[句2: CameraDevice 负责...] --> E2[向量2]
-    S3[句3: OpenGL ES 是图形库...] --> E3[向量3]
-    S4[句4: Shader 编程涉及...] --> E4[向量4]
-
-    E1 ---|相似度 0.92| E2
-    E2 ---|相似度 0.35 骤降| E3
-    E3 ---|相似度 0.88| E4
-```
+<InkflowDiagram id="agent-chunking-semantic" />
 
 **示例对比：**
 

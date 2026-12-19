@@ -35,17 +35,7 @@ created: 2026-12-05
 
 一次典型的阻塞 I/O 流转过程如下：
 
-```mermaid
-flowchart TD
-    A["虚拟线程被提交到调度器"] --> B["Mount: 绑定到空闲 Carrier Thread"]
-    B --> C["执行 Java 业务代码, 遇到 socket.read 等阻塞点"]
-    C --> D["JDK 底层将阻塞点适配为非阻塞事件注册到 Poller"]
-    D --> E["Continuation.yield: 冻结调用栈并拷贝到堆上 StackChunk"]
-    E --> F["Unmount: Carrier Thread 立即释放去执行其他虚拟线程"]
-    F --> G["Poller 收到内核 epoll / kqueue 就绪通知"]
-    G --> H["将虚拟线程重新投递到调度器队列"]
-    H --> I["Mount 到任意空闲 Carrier Thread 并恢复栈帧继续执行"]
-```
+<InkflowDiagram id="java-virtual-thread-mount" />
 
 有三个工程细节容易被忽略：
 

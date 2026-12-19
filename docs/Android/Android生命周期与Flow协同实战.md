@@ -48,14 +48,7 @@ class TrackingActivity : AppCompatActivity() {
 
 原因在于它们底层使用的是 `PausingDispatcher` 与 `DispatchQueue`，实现的是**挂起调度器而非取消协程**：
 
-```mermaid
-flowchart LR
-    A["Activity 进入 ON_STOP"] --> B["LifecycleController 标记 DispatchQueue 为 paused"]
-    B --> C["PausingDispatcher.isDispatchNeeded 返回 true"]
-    C --> D["下游 collect 的恢复回调被压入队列等待"]
-    D --> E["上游 callbackFlow / channelFlow 协程仍处于 Active"]
-    E --> F["回调监听未注销, 缓冲区持续堆积数据"]
-```
+<InkflowDiagram id="android-flow-pause-trap" />
 
 当页面低于 `STARTED` 状态时，`PausingDispatcher` 只是把下游协程恢复后要执行的任务放进队列暂停，**上游生产者协程既没有收到 `CancellationException`，也不会执行 `finally` 或 `awaitClose` 释放资源**。如果上游是带缓冲的 `Channel` 或高频数据流，后台期间积压的事件还会在页面回到前台的瞬间集中爆发；如果上游是冷流，硬件监听或网络连接在后台其实一直挂着。
 
@@ -181,24 +174,7 @@ fun OrderDetailRoute(
 
 `SharingStarted.WhileSubscribed(stopTimeoutMillis = 5_000)` 内部依赖 `MutableSharedFlow.subscriptionCount`（当前活跃订阅者数量）驱动状态转移。当订阅者数量变化时，它的决策时间线如下图所示：
 
-```mermaid
-sequenceDiagram
-    participant UI as Activity / Fragment
-    participant WS as WhileSubscribed(5000)
-    participant Up as 上游冷流 (Room / Repo)
-
-    UI->>WS: ON_START 开始 collect (count: 0 -> 1)
-    WS->>Up: 启动上游收集协程
-    Note over UI,Up: 场景 A：屏幕旋转 / 配置变更 (耗时约 200ms)
-    UI->>WS: ON_STOP 取消 collect (count: 1 -> 0)
-    WS->>WS: 启动 5000ms 延迟计时器，暂不取消上游
-    UI->>WS: 新实例 ON_START 重新 collect (count: 0 -> 1)
-    WS->>WS: 取消 5000ms 计时器，保持上游不断开
-    Note over UI,Up: 场景 B：用户按 Home 退到后台 (> 5000ms)
-    UI->>WS: ON_STOP 取消 collect (count: 1 -> 0)
-    WS->>WS: 5000ms 到期，count 仍为 0
-    WS->>Up: 取消上游流，释放监听与资源
-```
+<InkflowDiagram id="android-flow-while-subscribed" />
 
 这个设计同时兼顾了两个相互冲突的工程需求：
 

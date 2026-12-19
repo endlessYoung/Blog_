@@ -1,4 +1,5 @@
 import '@fontsource-variable/space-grotesk'
+import { defineAsyncComponent } from 'vue'
 import Theme from 'vitepress/theme'
 import './manual/manual.css'
 import './shell/shell.css'
@@ -17,6 +18,8 @@ import FeedRoomLab from './manual/feed/FeedRoomLab.vue'
 import FeedQuiz from './manual/feed/FeedQuiz.vue'
 import { readAccent } from './manual/motion'
 
+const InkflowDiagram = defineAsyncComponent(() => import('./inkflow/InkflowDiagram.vue'))
+
 if (typeof document !== 'undefined') {
   const root = document.documentElement
   root.classList.add('manual')
@@ -34,5 +37,6 @@ export default {
     app.component('FeedStrategyLab', FeedStrategyLab)
     app.component('FeedRoomLab', FeedRoomLab)
     app.component('FeedQuiz', FeedQuiz)
+    app.component('InkflowDiagram', InkflowDiagram)
   },
 }

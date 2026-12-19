@@ -519,11 +519,10 @@ export default defineConfig({
         const rawInfo = token.info ? String(token.info) : ''
         const info = rawInfo.split(/\s+/).find(Boolean) || ''
 
-        // Mermaid 图表：HTML 转义后放入 div。
-        // 浏览器不会解析 &lt; &gt; 为真实标签，textContent 读回时恢复原始代码。
-        if (info.toLowerCase() === 'mermaid' || info.toLowerCase() === 'mmd') {
-          return `<div class="mermaid"><pre>${md.utils.escapeHtml(token.content)}</pre></div>`
-        }
+        // 原 Mermaid 渲染入口已停用（正文图表已迁移为可交互 InkflowDiagram 组件，先保留注释备查）
+        // if (info.toLowerCase() === 'mermaid' || info.toLowerCase() === 'mmd') {
+        //   return `<div class="mermaid"><pre>${md.utils.escapeHtml(token.content)}</pre></div>`
+        // }
 
         const html = fence ? fence(tokens, idx, options, env, self) : self.renderToken(tokens, idx, options)
 
