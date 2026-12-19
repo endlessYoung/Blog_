@@ -55,7 +55,7 @@ hideArticleMeta: true
 - [获取位置信息](/Android/%E8%8E%B7%E5%8F%96%E4%BD%8D%E7%BD%AE%E4%BF%A1%E6%81%AF.html) — 在安卓中获取位置信息以及后台位置信息通常使用 FusedLocationProviderClient 和 LocationManager。为了在后台获取位置信息，需要结合使用位置服务、WorkManager 或 JobScheduler 等后台任务管理工具来确?
 - [深入理解crash问题](/Android/%E6%B7%B1%E5%85%A5%E7%90%86%E8%A7%A3crash%E9%97%AE%E9%A2%98.html) — 首先，明确崩溃的类型。崩溃问题通常可以分为以下几类：
 - [为什么主线程可以直接new Handler](/Android/%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%BB%E7%BA%BF%E7%A8%8B%E5%8F%AF%E4%BB%A5%E7%9B%B4%E6%8E%A5new%20Handler.html) — 在 Android 中，Handler 是用来处理线程之间的消息通信和异步操作的一个重要工具，通常它用于在非主线程（如后台线程）中发送消息或执行任务，并确保这些任务最终在主线程中执行。对于 Handler 的使用，有一个重要的问题是为什么在 主线程 中可以直接?
-- [Handler.postDelayed()消息时间准确吗](/Android/Handler.postDelayed()%E6%B6%88%E6%81%AF%E6%97%B6%E9%97%B4%E5%87%86%E7%A1%AE%E5%90%97.html) — Handler.postDelayed() 方法用于在延迟一定时间后执行一个任务，它是 Android 中常用的延时执行操作的方式。尽管这种方法在许多场景中非常实用，但它的时间准确性和可靠性可能会受到多种因素的影响。
+- [Handler.postDelayed()消息时间准确吗](</Android/Handler.postDelayed()%E6%B6%88%E6%81%AF%E6%97%B6%E9%97%B4%E5%87%86%E7%A1%AE%E5%90%97.html>) — Handler.postDelayed() 方法用于在延迟一定时间后执行一个任务，它是 Android 中常用的延时执行操作的方式。尽管这种方法在许多场景中非常实用，但它的时间准确性和可靠性可能会受到多种因素的影响。
 - [实现定时循环](/Android/%E5%AE%9E%E7%8E%B0%E5%AE%9A%E6%97%B6%E5%BE%AA%E7%8E%AF.html) — 使用 Handler 的 postDelay(Runnable, delayMillis) 方法实现定时任务。 该方法适用于需要在主线程或其他线程中处理短时间间隔任务的场景，例如更新UI或轻量级任务。
 - [帧率和卡顿监控方案](/Android/%E5%B8%A7%E7%8E%87%E5%92%8C%E5%8D%A1%E9%A1%BF%E7%9B%91%E6%8E%A7%E6%96%B9%E6%A1%88.html) — 监控应用的帧率 FPS 是评估应用指标和发现卡顿问题的重要指标。常用的监控应用的FPS的方法有：
 - [Notification从发送到显示的流程简析](/Android/Notification%E4%BB%8E%E5%8F%91%E9%80%81%E5%88%B0%E6%98%BE%E7%A4%BA%E7%9A%84%E6%B5%81%E7%A8%8B%E7%AE%80%E6%9E%90.html) — Notificatio主要由三部分组成：发送/更新/取消通知的应用app、系统通知服务、NotificationManagerService 和 通知监听器 NotificationListenerService。应用可以调用 NotificationMana?
@@ -77,7 +77,7 @@ hideArticleMeta: true
 - [ActivityManagerService](/Android/ActivityManagerService.html) — AMS 是Android提供的一个用于管理Activity运行状态的系统进程，也是编写APK应用时使用最频繁的系统服务。
 - [StartActivity之后发生了什么](/Android/StartActivity%E4%B9%8B%E5%90%8E%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88.html) — 由于Android系统是基于Linux的，原则上说它的应用程序并不只是APK这一种类型，换句话说，所有Linux支持的应用程序都可以通过一定方式运行在Android系统上（比如一些系统级的应用程序）
 - [Thread类](/Android/Thread%E7%B1%BB.html) — 首先要区分线程和线程类的概念。线程是操作系统CPU资源分配的调度单元，属于抽象的范畴，而线程类实际上是可执行的代码。
-- [ActivityThread线程(UI主线程)](/Android/ActivityThread%E7%BA%BF%E7%A8%8B(UI%E4%B8%BB%E7%BA%BF%E7%A8%8B).html) — 区别： 普通线程只需要prepare就可以了，而主线程使用的是prepareMainLooper。 prepareMainLooper虽然也需要调用prepare方法，其特殊之处在于该线程不允许退出。除此之外没有本质的区别。 普通线程生成一个与Looper绑定?
+- [ActivityThread线程(UI主线程)](</Android/ActivityThread%E7%BA%BF%E7%A8%8B(UI%E4%B8%BB%E7%BA%BF%E7%A8%8B).html>) — 区别： 普通线程只需要prepare就可以了，而主线程使用的是prepareMainLooper。 prepareMainLooper虽然也需要调用prepare方法，其特殊之处在于该线程不允许退出。除此之外没有本质的区别。 普通线程生成一个与Looper绑定?
 - [AndroidTest编译Provider冲突问题](/Android/AndroidTest%E7%BC%96%E8%AF%91Provider%E5%86%B2%E7%AA%81%E9%97%AE%E9%A2%98.html) — 安装AndroidTest的apk时报错信息：
 - [Android进程和线程](/Android/Android%E8%BF%9B%E7%A8%8B%E5%92%8C%E7%BA%BF%E7%A8%8B.html) — 进程是程序的一个运行实例，以区别于“程序”这一静态的概念；而线程则是CPU调度的基本单位。当前大部分的操作系统都支持多任务运行，这一特性让用户感到计算机好像可以是同时处理很多事情。在只有一个CPU核心的情况下，这种“同时”是一种假象。它是操作系统可以采用分时的?
 - [Handler、MessageQueue和Looper](/Android/Handler%E3%80%81MessageQueue%E5%92%8CLooper.html) — Looper不断获取MessageQueue中的一个Message，然后交给Handler来处理。

@@ -49,9 +49,13 @@ for (const file of walk(docs)) {
   groups.set(root, list)
 }
 
+function mdUrl(url) {
+  return /[()\s]/.test(url) ? `<${url}>` : url
+}
+
 function articleLines(articles) {
   return [...articles].sort((a, b) => a.title.localeCompare(b.title, 'zh-CN'))
-    .map((a) => `- [${a.title}](${a.url})${a.description ? ` — ${a.description}` : ''}`)
+    .map((a) => `- [${a.title}](${mdUrl(a.url)})${a.description ? ` — ${a.description}` : ''}`)
 }
 
 const archive = [

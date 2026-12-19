@@ -585,5 +585,6 @@
   "Android/PendingIntent跨进程令牌与匹配机制.md": "2026-12-11",
   "Ai/KVCache与PagedAttention推理机制.md": "2026-12-15",
   "Android/Compose/Compose与View混排生命周期与复用机制.md": "2026-12-17",
-  "Java/JVM堆外内存OOM与G1大对象排查.md": "2026-12-18"
+  "Java/JVM堆外内存OOM与G1大对象排查.md": "2026-12-18",
+  "Agent/CodingAgent快速定位与修改实战.md": "2026-12-18"
 }

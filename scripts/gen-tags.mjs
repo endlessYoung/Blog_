@@ -44,6 +44,10 @@ function pageLink(rel) {
   return '/' + normalized.split('/').map(encodeURIComponent).join('/')
 }
 
+function mdUrl(url) {
+  return /[()\s]/.test(url) ? `<${url}>` : url
+}
+
 const INDEX_STOP = new Set([
   'a', 'an', 'the', 'of', 'and', 'or', 'to', 'for', 'with', 'from', 'in', 'on',
   'by', 'new', 'getting', 'started', 'example', 'examples', 'markdown',
@@ -134,7 +138,7 @@ for (const t of tags) {
     '',
     `共 **${t.items.length}** 篇文章：`,
     '',
-    ...t.items.map((a) => `- [${a.title}](${a.link})${a.description ? ` — ${a.description}` : ''}`),
+    ...t.items.map((a) => `- [${a.title}](${mdUrl(a.link)})${a.description ? ` — ${a.description}` : ''}`),
     '',
   ]
   fs.writeFileSync(path.join(dir, 'index.md'), lines.join('\n'), 'utf-8')
