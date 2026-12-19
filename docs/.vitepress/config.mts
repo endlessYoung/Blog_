@@ -4,6 +4,7 @@ import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from '
 import { join, relative } from 'path'
 import { Feed } from 'feed'
 import { stampManualHtml } from '../../scripts/stamp-manual-html.mjs'
+import { watermarkPlugin } from '../../scripts/watermark/vite-plugin.mjs'
 import { scrollyMarkdown } from './theme/manual/scrollyMarkdown'
 
 // Match source files and sitemap URLs using the same directory-index convention.
@@ -486,9 +487,19 @@ export default defineConfig({
         const token = tokens[idx]
         token.attrSet('loading', 'lazy')
         token.attrSet('decoding', 'async')
+        let src = token.attrGet('src') || ''
+        const optOutHash = /#no-watermark$/i.test(src)
+        if (optOutHash) {
+          src = src.replace(/#no-watermark$/i, '')
+          token.attrSet('src', src)
+        }
+        const optOut = optOutHash || env?.frontmatter?.watermark === false
+        if (optOut && env?.relativePath && src && !/^(?:https?:|data:|\/\/|\/)/i.test(src)) {
+          const sep = src.includes('?') ? '&' : '?'
+          token.attrSet('src', `${src}${sep}nowm`)
+        }
         const currentAlt = (token.content || token.attrGet('alt') || '').trim()
         if (!currentAlt || currentAlt === 'alt text') {
-          const src = token.attrGet('src') || ''
           const filename = src.split('/').pop()?.split('#')[0]?.split('?')[0]?.replace(/\.[^.]+$/, '') || ''
           const fallbackAlt = decodeURIComponent(filename) || env.title || "Endlessyoung's Blog 技术插图"
           token.attrSet('alt', fallbackAlt)
@@ -802,6 +813,7 @@ html:not(.dark) {
     writeFileSync(join(siteConfig.outDir, 'feed.xml'), feed.rss2(), 'utf-8')
   },
   vite: {
+    plugins: [watermarkPlugin()],
     build: {
       // Large lazy chunks (local search index / async AI search) stay above the
       // default limit; the eager theme bundle is split via async components.

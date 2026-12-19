@@ -40,6 +40,14 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Restore watermark cache
+        uses: actions/cache@v4
+        with:
+          path: docs/.vitepress/cache/watermark
+          key: watermark-${{ runner.os }}-${{ hashFiles('scripts/watermark/**') }}
+          restore-keys: |
+            watermark-${{ runner.os }}-
+
       - name: Build with VitePress
         run: pnpm docs:build
 
